@@ -1,0 +1,46 @@
+# leetgo credentials (never commit these)
+.leetgo/cookies.json
+.leetgo/session.json
+
+# Videos — never push to GitHub
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.avi
+*.m4v
+neetcode-videos/
+
+# Large binaries
+*.zip
+*.tar.gz
+
+# Go
+*.test
+*.out
+
+# Java
+*.class
+*.jar
+*.war
+target/
+.gradle/
+build/
+out/
+
+# Swift
+.build/
+*.xcodeproj
+*.xcworkspace
+.swiftpm/
+DerivedData/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.idea/
+.vscode/settings.json
+*.iml
