@@ -71,5 +71,5 @@ go run ./ai loop -l bigtech|backend|startup|ios|senior|api
 
 - The plan is ambitious. Mark days done only when they're done; it waits for you.
 - leetgo runs Go locally; Swift runs on LeetCode's servers (Run on LeetCode / Submit).
-- The Go code here is tested. The Swift code wasn't compiled when this repo was built; if `swift test` fails to compile, that's your first ticket (or ask Claude).
+- Everything is tested in CI on every push (Go on Linux, Swift on macOS). If CI goes red on your branch, `docs/GIT.md` #23 covers reading the failure.
 - "Staff level" here means passing staff-style interviews. Being a staff engineer comes from years of owning real systems.
