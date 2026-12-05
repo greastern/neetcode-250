@@ -1,0 +1,1745 @@
+{
+ "lc1929": {
+  "insight": "Allocate 2n and copy twice, or append the slice to itself",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Go: append(nums, nums...) may alias if capacity allows; Swift: nums + nums is fine",
+  "followup": "Do it in place if the input had spare capacity"
+ },
+ "lc217": {
+  "insight": "Hash set: return true the first time an element is already present",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Sorting is O(n log n) and mutates input; mention the trade-off",
+  "followup": "What if memory is O(1)? (sort first)"
+ },
+ "lc242": {
+  "insight": "Count characters of s, subtract counts of t, all zero means anagram; early exit if lengths differ",
+  "time": "O(n)",
+  "space": "O(1) for 26 letters",
+  "pitfalls": "Forgetting the length check; Unicode input needs a map not an array",
+  "followup": "Input contains Unicode characters"
+ },
+ "lc1": {
+  "insight": "One pass with a map from value to index; check target-x before inserting x",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Using the same element twice; inserting before checking",
+  "followup": "Return all pairs / input is sorted"
+ },
+ "lc14": {
+  "insight": "Compare characters column by column against the first string, or sort and compare first and last",
+  "time": "O(total chars)",
+  "space": "O(1)",
+  "pitfalls": "Index out of range on shorter strings; empty array",
+  "followup": "Very many strings, repeated queries (trie)"
+ },
+ "lc27": {
+  "insight": "Write pointer k: copy every element != val to nums[k], return k",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Returning wrong count; trying to delete from the slice",
+  "followup": "Order doesn't matter: swap with the end to reduce writes"
+ },
+ "lc169": {
+  "insight": "Boyer-Moore voting: candidate and counter; majority survives cancellation",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Using a map is O(n) space; explain why voting works",
+  "followup": "No guaranteed majority: verify with a second pass"
+ },
+ "lc705": {
+  "insight": "Array of buckets with chaining (or boolean array for bounded keys); hash = key mod size",
+  "time": "O(1) average",
+  "space": "O(n)",
+  "pitfalls": "Not handling collisions; remove not deleting from chain",
+  "followup": "Load factor and resizing"
+ },
+ "lc706": {
+  "insight": "Buckets of key/value pairs with chaining; update existing key on put",
+  "time": "O(1) average",
+  "space": "O(n)",
+  "pitfalls": "Put not overwriting an existing key; remove",
+  "followup": "Resize when load factor grows"
+ },
+ "lc49": {
+  "insight": "Group by a key: sorted string or 26-count signature, map key to list",
+  "time": "O(n\u00b7k log k) or O(n\u00b7k)",
+  "space": "O(n\u00b7k)",
+  "pitfalls": "Go: arrays [26]int are valid map keys, slices are not; Swift: use [Int] or String key",
+  "followup": "Very long strings: count signature beats sorting"
+ },
+ "lc912": {
+  "insight": "Merge sort (stable, O(n log n) worst) or heap sort; quicksort needs random pivot",
+  "time": "O(n log n)",
+  "space": "O(n) merge / O(1) heap",
+  "pitfalls": "Naive quicksort is O(n\u00b2) on sorted input",
+  "followup": "Which sort is stable and why does it matter"
+ },
+ "lc75": {
+  "insight": "Dutch national flag: low, mid, high pointers; swap 0s to front, 2s to back",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Incrementing mid after swapping with high",
+  "followup": "Generalise to k colours"
+ },
+ "lc347": {
+  "insight": "Count with a map, then bucket sort by frequency (index = count) or a size-k min-heap",
+  "time": "O(n) bucket / O(n log k) heap",
+  "space": "O(n)",
+  "pitfalls": "Sorting all entries is O(n log n); state why bucket is linear",
+  "followup": "Stream of elements; k changes"
+ },
+ "lc271": {
+  "insight": "Length-prefix each string: \"5#hello\"; decode by reading length up to '#'",
+  "time": "O(total length)",
+  "space": "O(1) extra",
+  "pitfalls": "Delimiter-only encoding breaks when strings contain the delimiter",
+  "followup": "Binary data; very large inputs"
+ },
+ "lc304": {
+  "insight": "2-D prefix sums with an extra row/column of zeros; inclusion-exclusion per query",
+  "time": "O(1) query, O(mn) build",
+  "space": "O(mn)",
+  "pitfalls": "Off-by-one with the padded prefix array",
+  "followup": "Matrix updates between queries (Fenwick tree)"
+ },
+ "lc238": {
+  "insight": "Prefix products left to right, then suffix products right to left in the same output array",
+  "time": "O(n)",
+  "space": "O(1) extra",
+  "pitfalls": "Using division (zeros break it); allocating two extra arrays",
+  "followup": "Handle zeros if division were allowed"
+ },
+ "lc36": {
+  "insight": "Sets for each row, column and 3x3 box; box index = (r/3)*3 + c/3",
+  "time": "O(81)",
+  "space": "O(81)",
+  "pitfalls": "Wrong box index; checking '.' cells",
+  "followup": "Solve the sudoku (backtracking)"
+ },
+ "lc128": {
+  "insight": "Put all in a set; only start counting at numbers with no x-1 in the set",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Sorting is O(n log n); counting from every element is O(n\u00b2)",
+  "followup": "Stream of numbers (union-find)"
+ },
+ "lc122": {
+  "insight": "Sum every positive day-to-day difference",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Overthinking with DP; explain why greedy is optimal",
+  "followup": "With a transaction fee or cooldown"
+ },
+ "lc229": {
+  "insight": "Extended Boyer-Moore with two candidates, then verify counts",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Skipping the verification pass; candidate handling order",
+  "followup": "Generalise to n/k"
+ },
+ "lc560": {
+  "insight": "Prefix sum plus a map of prefix counts; count += seen[sum-k]; seen[0]=1",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Sliding window fails with negatives; forgetting seen[0]=1",
+  "followup": "Longest subarray with sum k"
+ },
+ "lc41": {
+  "insight": "Use the array itself as a hash: place each x in 1..n at index x-1 by swapping, then scan",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Infinite swap loop on duplicates; off-by-one",
+  "followup": "Explain why the answer is at most n+1"
+ },
+ "lc344": {
+  "insight": "Two pointers from both ends swapping",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Swift strings: need an array of Characters",
+  "followup": "Reverse words in a sentence"
+ },
+ "lc125": {
+  "insight": "Two pointers skipping non-alphanumerics, compare lowercase",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Allocating a cleaned string costs O(n) space; index bounds while skipping",
+  "followup": "Allow deleting one character (680)"
+ },
+ "lc680": {
+  "insight": "Two pointers; on first mismatch try skipping left or right and check the rest is a palindrome",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Recursing for every mismatch makes it exponential",
+  "followup": "Allow k deletions"
+ },
+ "lc1768": {
+  "insight": "Two indexes alternate; append the leftover of the longer string",
+  "time": "O(n+m)",
+  "space": "O(n+m)",
+  "pitfalls": "String concatenation in a loop; use a builder",
+  "followup": "Merge k strings"
+ },
+ "lc88": {
+  "insight": "Fill from the back: three pointers from the ends of both arrays",
+  "time": "O(m+n)",
+  "space": "O(1)",
+  "pitfalls": "Filling from the front overwrites nums1",
+  "followup": "Merge k sorted arrays"
+ },
+ "lc26": {
+  "insight": "Slow pointer for the next unique slot, fast pointer scans",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Returning count off by one; empty array",
+  "followup": "Allow at most two duplicates"
+ },
+ "lc167": {
+  "insight": "Two pointers at both ends; move left if sum is small, right if large",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Using a hash map wastes O(n) space; 1-based indices",
+  "followup": "What if the input weren't sorted"
+ },
+ "lc15": {
+  "insight": "Sort; fix i, two-pointer on the rest; skip duplicates for i and for the inner pointers",
+  "time": "O(n\u00b2)",
+  "space": "O(1) or O(n) for sort",
+  "pitfalls": "Duplicate triplets; not skipping duplicates after a match",
+  "followup": "kSum generalisation"
+ },
+ "lc18": {
+  "insight": "Sort, two nested loops then two pointers, skip duplicates at every level",
+  "time": "O(n\u00b3)",
+  "space": "O(1)",
+  "pitfalls": "Integer overflow in sums; duplicate quadruplets",
+  "followup": "Generalise to kSum recursively"
+ },
+ "lc189": {
+  "insight": "Reverse whole array, then reverse first k and the rest; k %= n",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Forgetting k %= n; extra array uses O(n)",
+  "followup": "Rotate left / cyclic replacements"
+ },
+ "lc11": {
+  "insight": "Two pointers from both ends; move the shorter side inward",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "O(n\u00b2) brute force; explain why moving the taller side never helps",
+  "followup": "Proof of correctness"
+ },
+ "lc881": {
+  "insight": "Sort; pair heaviest with lightest if they fit, always move the heavy pointer",
+  "time": "O(n log n)",
+  "space": "O(1)",
+  "pitfalls": "Trying to pack more than two per boat",
+  "followup": "Boats carry up to 3 people"
+ },
+ "lc42": {
+  "insight": "Two pointers with leftMax and rightMax; process the side with the smaller max",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Prefix/suffix arrays are O(n) space (fine as a first step); off-by-one",
+  "followup": "Explain the stack-based alternative"
+ },
+ "lc219": {
+  "insight": "Sliding window set of size k, or map from value to last index",
+  "time": "O(n)",
+  "space": "O(k)",
+  "pitfalls": "Window size off by one (indices differ by at most k)",
+  "followup": "Values within t of each other (220)"
+ },
+ "lc121": {
+  "insight": "Track the minimum price so far and best profit",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Selling before buying; O(n\u00b2) brute force",
+  "followup": "Multiple transactions (122, 309)"
+ },
+ "lc3": {
+  "insight": "Sliding window with a set or last-index map; shrink left past the duplicate",
+  "time": "O(n)",
+  "space": "O(charset)",
+  "pitfalls": "Moving left backwards when using last-index map (use max)",
+  "followup": "At most k distinct characters"
+ },
+ "lc424": {
+  "insight": "Window valid while length - maxFreq <= k; maxFreq never needs to decrease",
+  "time": "O(n)",
+  "space": "O(26)",
+  "pitfalls": "Recomputing maxFreq each time; explaining why stale maxFreq is fine",
+  "followup": "Explain the stale maxFreq trick precisely"
+ },
+ "lc567": {
+  "insight": "Fixed window of len(s1) with 26-count arrays; compare or track matches",
+  "time": "O(n)",
+  "space": "O(26)",
+  "pitfalls": "Recomparing whole arrays without explanation (fine: 26 is constant)",
+  "followup": "Return all start indices (438)"
+ },
+ "lc209": {
+  "insight": "Variable window: expand right, shrink left while sum >= target",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Fails with negatives (state the assumption)",
+  "followup": "O(n log n) prefix + binary search version"
+ },
+ "lc658": {
+  "insight": "Binary search the left edge of the window in [0, n-k]; compare x-arr[mid] vs arr[mid+k]-x",
+  "time": "O(log(n-k) + k)",
+  "space": "O(1)",
+  "pitfalls": "Wrong comparison direction on ties",
+  "followup": "Use a heap or two pointers and compare"
+ },
+ "lc76": {
+  "insight": "Window with need-counts and formed counter; shrink while all requirements are met",
+  "time": "O(n+m)",
+  "space": "O(charset)",
+  "pitfalls": "Comparing whole maps each step; duplicates in t",
+  "followup": "Return all minimum windows"
+ },
+ "lc239": {
+  "insight": "Monotonic deque of indices, decreasing values; pop front when out of window",
+  "time": "O(n)",
+  "space": "O(k)",
+  "pitfalls": "Storing values not indices; heap is O(n log k)",
+  "followup": "Sliding window median"
+ },
+ "lc682": {
+  "insight": "Stack of scores; handle +, D, C cases",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Parsing negatives",
+  "followup": "Undo operations"
+ },
+ "lc20": {
+  "insight": "Stack of opening brackets; map closing to opening",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Popping an empty stack; leftovers at the end",
+  "followup": "Minimum additions to make valid"
+ },
+ "lc225": {
+  "insight": "One queue: after push, rotate the previous n-1 elements behind the new one",
+  "time": "push O(n), pop O(1)",
+  "space": "O(n)",
+  "pitfalls": "Using a stack (defeats the purpose)",
+  "followup": "Make pop O(n) instead"
+ },
+ "lc232": {
+  "insight": "Two stacks: push to in; pop from out, refilling from in only when out is empty",
+  "time": "amortized O(1)",
+  "space": "O(n)",
+  "pitfalls": "Refilling on every pop; explain amortized analysis",
+  "followup": "Thread safety"
+ },
+ "lc155": {
+  "insight": "Stack of (value, current min) pairs, or a second min stack",
+  "time": "O(1)",
+  "space": "O(n)",
+  "pitfalls": "Min stack must handle duplicates of the min",
+  "followup": "Max stack with popMax"
+ },
+ "lc150": {
+  "insight": "Stack of numbers; on an operator pop two (order matters) and push the result",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Operand order for - and /; truncation toward zero",
+  "followup": "Convert infix to postfix"
+ },
+ "lc735": {
+  "insight": "Stack; incoming negative destroys smaller positives on top; equal sizes both explode",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Missing the equal-size case; positive incoming never collides",
+  "followup": "Count of collisions"
+ },
+ "lc739": {
+  "insight": "Monotonic decreasing stack of indices; pop while current is warmer",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Storing temperatures instead of indices; O(n\u00b2) brute force",
+  "followup": "Next warmer in a circular array"
+ },
+ "lc901": {
+  "insight": "Monotonic stack of (price, span); merge spans of smaller prices",
+  "time": "amortized O(1)",
+  "space": "O(n)",
+  "pitfalls": "Rescanning history each call",
+  "followup": "Span of lower prices instead"
+ },
+ "lc853": {
+  "insight": "Sort by position descending; compute arrival times; a fleet forms when a car's time <= the one ahead",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "pitfalls": "Integer division of times; sorting the wrong direction",
+  "followup": "Return the size of each fleet"
+ },
+ "lc71": {
+  "insight": "Split on '/', use a stack: skip \"\" and \".\", pop on \"..\"",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Popping an empty stack at root; joining result",
+  "followup": "Relative paths with a cwd"
+ },
+ "lc394": {
+  "insight": "Two stacks (counts and strings) or recursion; multi-digit counts",
+  "time": "O(output)",
+  "space": "O(output)",
+  "pitfalls": "Multi-digit numbers; nested brackets",
+  "followup": "Output size limits"
+ },
+ "lc895": {
+  "insight": "Map value->freq and map freq->stack; track max freq",
+  "time": "O(1)",
+  "space": "O(n)",
+  "pitfalls": "Not decrementing maxFreq when its stack empties",
+  "followup": "Pop least frequent instead"
+ },
+ "lc84": {
+  "insight": "Monotonic increasing stack of indices; on pop, width extends to current index",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Width computation off by one; flush the stack at the end",
+  "followup": "Maximal rectangle in a matrix (85)"
+ },
+ "lc704": {
+  "insight": "Classic binary search with lo <= hi or lo < hi template",
+  "time": "O(log n)",
+  "space": "O(1)",
+  "pitfalls": "mid overflow (lo+(hi-lo)/2); infinite loops",
+  "followup": "First/last occurrence of target"
+ },
+ "lc35": {
+  "insight": "Lower bound: first index with nums[i] >= target",
+  "time": "O(log n)",
+  "space": "O(1)",
+  "pitfalls": "Returning mid instead of lo",
+  "followup": "Duplicates in input"
+ },
+ "lc374": {
+  "insight": "Binary search on 1..n using the guess API",
+  "time": "O(log n)",
+  "space": "O(1)",
+  "pitfalls": "Overflow in mid",
+  "followup": "Ternary search? Why not"
+ },
+ "lc69": {
+  "insight": "Binary search largest x with x*x <= n",
+  "time": "O(log n)",
+  "space": "O(1)",
+  "pitfalls": "Overflow of x*x; returning lo vs hi",
+  "followup": "Newton's method"
+ },
+ "lc74": {
+  "insight": "Treat the matrix as a sorted array: index i maps to (i/cols, i%cols)",
+  "time": "O(log mn)",
+  "space": "O(1)",
+  "pitfalls": "Wrong mapping",
+  "followup": "Rows and columns sorted separately (240)"
+ },
+ "lc875": {
+  "insight": "Binary search on speed 1..max(piles); hours = sum ceil(p/k)",
+  "time": "O(n log max)",
+  "space": "O(1)",
+  "pitfalls": "Ceil division; overflow of total hours",
+  "followup": "Explain monotonicity of the predicate"
+ },
+ "lc1011": {
+  "insight": "Binary search capacity in [max(w), sum(w)]; simulate days greedily",
+  "time": "O(n log sum)",
+  "space": "O(1)",
+  "pitfalls": "Low bound must be max weight",
+  "followup": "Split array largest sum (410) is the same problem"
+ },
+ "lc153": {
+  "insight": "Binary search comparing mid with right end",
+  "time": "O(log n)",
+  "space": "O(1)",
+  "pitfalls": "Comparing with left end breaks on unrotated arrays",
+  "followup": "With duplicates (154)"
+ },
+ "lc33": {
+  "insight": "Binary search; decide which half is sorted, then whether target lies in it",
+  "time": "O(log n)",
+  "space": "O(1)",
+  "pitfalls": "Boundary conditions with <= vs <",
+  "followup": "With duplicates (81)"
+ },
+ "lc81": {
+  "insight": "Like 33 but when nums[lo]==nums[mid]==nums[hi], shrink both ends",
+  "time": "O(log n) avg, O(n) worst",
+  "space": "O(1)",
+  "pitfalls": "Not explaining the worst case",
+  "followup": "Return index"
+ },
+ "lc981": {
+  "insight": "Map key -> list of (timestamp, value) appended in order; binary search latest <= t",
+  "time": "set O(1), get O(log n)",
+  "space": "O(n)",
+  "pitfalls": "Linear scan on get",
+  "followup": "Timestamps not increasing"
+ },
+ "lc410": {
+  "insight": "Binary search the answer in [max, sum]; greedy count of subarrays",
+  "time": "O(n log sum)",
+  "space": "O(1)",
+  "pitfalls": "Same off-by-ones as 1011",
+  "followup": "DP solution and its complexity"
+ },
+ "lc4": {
+  "insight": "Binary search a partition of the smaller array so left halves have half the elements",
+  "time": "O(log min(m,n))",
+  "space": "O(1)",
+  "pitfalls": "Edge sentinels (\u00b1inf); odd/even total",
+  "followup": "Kth smallest of two arrays"
+ },
+ "lc1095": {
+  "insight": "Find peak with binary search, then binary search ascending part, then descending",
+  "time": "O(log n)",
+  "space": "O(1)",
+  "pitfalls": "Too many API calls; cache get(mid)",
+  "followup": "Minimise API calls"
+ },
+ "lc206": {
+  "insight": "Iterative: prev, cur, next pointers; or recursion",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Losing the next pointer",
+  "followup": "Reverse in groups of k (25)"
+ },
+ "lc21": {
+  "insight": "Dummy head, take the smaller node each step, attach leftover",
+  "time": "O(n+m)",
+  "space": "O(1)",
+  "pitfalls": "Forgetting the leftover tail",
+  "followup": "Merge k lists (23)"
+ },
+ "lc141": {
+  "insight": "Floyd's slow/fast pointers",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Nil checks on fast.next",
+  "followup": "Find the cycle start (142)"
+ },
+ "lc143": {
+  "insight": "Find middle, reverse second half, merge alternately",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Not cutting the first half; cycles",
+  "followup": "Do it recursively"
+ },
+ "lc19": {
+  "insight": "Two pointers n apart with a dummy head",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Removing the head (needs dummy)",
+  "followup": "One pass only"
+ },
+ "lc138": {
+  "insight": "Map old->new nodes in two passes, or interleave copies",
+  "time": "O(n)",
+  "space": "O(n) or O(1)",
+  "pitfalls": "Random pointing to nil",
+  "followup": "O(1) extra space interleaving"
+ },
+ "lc2": {
+  "insight": "Add digit by digit with carry; dummy head; leftover carry",
+  "time": "O(max(m,n))",
+  "space": "O(max(m,n))",
+  "pitfalls": "Final carry; unequal lengths",
+  "followup": "Digits stored most significant first (445)"
+ },
+ "lc287": {
+  "insight": "Floyd's cycle detection treating values as next pointers",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Modifying the array or using a set violates constraints",
+  "followup": "Prove a cycle must exist"
+ },
+ "lc92": {
+  "insight": "Walk to node before left, then reverse the sublist with head insertion",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Reconnecting both ends; left == 1",
+  "followup": "Reverse every k-group"
+ },
+ "lc622": {
+  "insight": "Fixed array with head index and count (or tail); wrap with modulo",
+  "time": "O(1)",
+  "space": "O(k)",
+  "pitfalls": "Full vs empty ambiguity",
+  "followup": "Thread-safe version"
+ },
+ "lc146": {
+  "insight": "Hash map to nodes of a doubly linked list; move to front on get/put; evict tail",
+  "time": "O(1)",
+  "space": "O(capacity)",
+  "pitfalls": "Not updating the map on eviction; forgetting to move on get",
+  "followup": "Make it thread-safe; TTL"
+ },
+ "lc460": {
+  "insight": "Map key->node, map freq->doubly linked list, track minFreq",
+  "time": "O(1)",
+  "space": "O(capacity)",
+  "pitfalls": "Updating minFreq on new insert (resets to 1)",
+  "followup": "Ties broken by recency"
+ },
+ "lc23": {
+  "insight": "Min-heap of list heads, or divide and conquer merging pairs",
+  "time": "O(N log k)",
+  "space": "O(k)",
+  "pitfalls": "Pushing nil nodes into the heap",
+  "followup": "External merge of huge files"
+ },
+ "lc25": {
+  "insight": "Count k nodes, reverse them, connect to the recursively processed rest",
+  "time": "O(n)",
+  "space": "O(1) iterative",
+  "pitfalls": "Leftover group with fewer than k nodes stays as is",
+  "followup": "Reverse leftover too"
+ },
+ "lc94": {
+  "insight": "Recursion, or iterative with a stack: go left, visit, go right",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "Iterative version mistakes",
+  "followup": "Morris traversal O(1) space"
+ },
+ "lc144": {
+  "insight": "Stack: push right then left",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "Push order",
+  "followup": "Morris"
+ },
+ "lc145": {
+  "insight": "Two stacks, or reverse a modified preorder (root, right, left)",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "Order mistakes",
+  "followup": "Single stack with last-visited pointer"
+ },
+ "lc226": {
+  "insight": "Swap children recursively (or BFS)",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "Swapping after recursing incorrectly",
+  "followup": "Iterative version"
+ },
+ "lc104": {
+  "insight": "1 + max(depth(left), depth(right)); or BFS level count",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "Counting edges vs nodes",
+  "followup": "Minimum depth (111) pitfalls"
+ },
+ "lc543": {
+  "insight": "DFS returns height; update global best with left+right heights",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "Diameter may not pass through root",
+  "followup": "Return the path"
+ },
+ "lc110": {
+  "insight": "DFS returns height or -1 if unbalanced, short-circuit",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "Computing height repeatedly is O(n\u00b2)",
+  "followup": "Why O(n\u00b2) for the naive approach"
+ },
+ "lc100": {
+  "insight": "Recursive comparison of value and both subtrees",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "Nil handling order",
+  "followup": "Iterative BFS version"
+ },
+ "lc572": {
+  "insight": "For each node, check sameTree; or serialize and substring search",
+  "time": "O(m\u00b7n) / O(m+n)",
+  "space": "O(h)",
+  "pitfalls": "Serialization without null markers gives false matches",
+  "followup": "Linear-time version with hashing/KMP"
+ },
+ "lc235": {
+  "insight": "Walk from root: both smaller go left, both larger go right, else current is LCA",
+  "time": "O(h)",
+  "space": "O(1)",
+  "pitfalls": "Using the general binary-tree LCA (works but misses the BST property)",
+  "followup": "LCA in a general binary tree (236)"
+ },
+ "lc701": {
+  "insight": "Walk down by comparison to a nil slot and attach",
+  "time": "O(h)",
+  "space": "O(1) iterative",
+  "pitfalls": "Rebalancing is not required: say so",
+  "followup": "Insert into a balanced tree"
+ },
+ "lc450": {
+  "insight": "Find node; 0/1 child: replace; 2 children: replace with inorder successor and delete it",
+  "time": "O(h)",
+  "space": "O(h)",
+  "pitfalls": "Losing subtrees; successor deletion",
+  "followup": "Iterative version"
+ },
+ "lc102": {
+  "insight": "BFS with level size loop",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Mixing levels without size snapshot",
+  "followup": "Zigzag order (103)"
+ },
+ "lc199": {
+  "insight": "BFS take last of each level, or DFS right-first with depth",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Only following right children",
+  "followup": "Left side view"
+ },
+ "lc427": {
+  "insight": "Recursive divide into quadrants; leaf if all same",
+  "time": "O(n\u00b2 log n) or O(n\u00b2) with prefix sums",
+  "space": "O(log n)",
+  "pitfalls": "Merging uniform quadrants",
+  "followup": "Prefix sums to check uniformity in O(1)"
+ },
+ "lc1448": {
+  "insight": "DFS carrying max on path",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "Updating max before comparing",
+  "followup": "Count paths with max condition"
+ },
+ "lc98": {
+  "insight": "DFS with (low, high) bounds, or inorder must be strictly increasing",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "Only comparing with immediate children; int min/max bounds",
+  "followup": "Recover a BST with two swapped nodes"
+ },
+ "lc230": {
+  "insight": "Inorder traversal, stop at k",
+  "time": "O(h+k)",
+  "space": "O(h)",
+  "pitfalls": "Full traversal when not needed",
+  "followup": "Frequent queries with inserts (augment with sizes)"
+ },
+ "lc105": {
+  "insight": "Preorder gives root; map inorder value->index to split; recurse with indices",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Slicing arrays each call makes it O(n\u00b2)",
+  "followup": "Postorder + inorder (106)"
+ },
+ "lc337": {
+  "insight": "DFS returns (rob this, skip this) pair",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "Memo by node pointer works but explain the pair approach",
+  "followup": "Return the chosen nodes"
+ },
+ "lc1325": {
+  "insight": "Postorder: delete children first, then delete self if leaf with target",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "Preorder misses newly created leaves",
+  "followup": "Return the deleted count"
+ },
+ "lc124": {
+  "insight": "DFS returns best single-branch gain (clamped at 0); update global with left+right+node",
+  "time": "O(n)",
+  "space": "O(h)",
+  "pitfalls": "All negative values; returning a two-branch path upward",
+  "followup": "Return the path itself"
+ },
+ "lc297": {
+  "insight": "Preorder with null markers; decode with an index/queue",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Ambiguity without separators or null markers",
+  "followup": "Compact format, BST-specific encoding"
+ },
+ "lc703": {
+  "insight": "Min-heap of size k; top is the kth largest",
+  "time": "O(log k) per add",
+  "space": "O(k)",
+  "pitfalls": "Max-heap of everything",
+  "followup": "Remove elements too"
+ },
+ "lc1046": {
+  "insight": "Max-heap; pop two, push difference",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "pitfalls": "Go: negate values or Less with >; Swift: no heap, implement it",
+  "followup": "Last stone weight II (DP)"
+ },
+ "lc973": {
+  "insight": "Max-heap of size k by distance, or quickselect",
+  "time": "O(n log k) / O(n) avg",
+  "space": "O(k)",
+  "pitfalls": "Square root not needed",
+  "followup": "Stream of points"
+ },
+ "lc215": {
+  "insight": "Quickselect (random pivot) or min-heap of size k",
+  "time": "O(n) avg / O(n log k)",
+  "space": "O(1) / O(k)",
+  "pitfalls": "Quickselect worst case; pivot choice",
+  "followup": "Kth largest in a stream (703)"
+ },
+ "lc621": {
+  "insight": "Count frequencies; (maxFreq-1)*(n+1) + count of max tasks, at least len(tasks); or heap simulation",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Formula without explaining it",
+  "followup": "Output the schedule"
+ },
+ "lc355": {
+  "insight": "Map user->follows set, user->tweets with timestamps; merge latest via heap",
+  "time": "O(F log F) per feed",
+  "space": "O(users+tweets)",
+  "pitfalls": "Following yourself; unfollow non-followed",
+  "followup": "Scale to millions (fan-out on write)"
+ },
+ "lc1834": {
+  "insight": "Sort tasks by enqueue time; min-heap by (processing, index); advance time when idle",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "pitfalls": "Jumping time when heap empty",
+  "followup": "Multiple CPUs"
+ },
+ "lc767": {
+  "insight": "Max-heap by count; place most frequent, hold back previous; impossible if max > (n+1)/2",
+  "time": "O(n log 26)",
+  "space": "O(26)",
+  "pitfalls": "Not checking impossibility early",
+  "followup": "Distance k apart"
+ },
+ "lc1405": {
+  "insight": "Max-heap by count; take the top unless it would make three in a row, then take the second",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Ending early when the second is empty",
+  "followup": "Generalise to more letters"
+ },
+ "lc1094": {
+  "insight": "Sort events (or difference array over max location); track passengers",
+  "time": "O(n log n) / O(n+L)",
+  "space": "O(n)",
+  "pitfalls": "Dropping off and picking up at the same point order",
+  "followup": "Return the first overloaded point"
+ },
+ "lc295": {
+  "insight": "Max-heap for lower half, min-heap for upper half; rebalance sizes",
+  "time": "O(log n) add, O(1) median",
+  "space": "O(n)",
+  "pitfalls": "Rebalancing after each insert; even count median",
+  "followup": "Numbers in a small range (counting); remove elements"
+ },
+ "lc502": {
+  "insight": "Sort by capital; push affordable profits into max-heap; take k best",
+  "time": "O(n log n + k log n)",
+  "space": "O(n)",
+  "pitfalls": "Not stopping when nothing is affordable",
+  "followup": "Explain greedy optimality"
+ },
+ "lc1863": {
+  "insight": "Backtracking over subsets accumulating XOR, or OR of all << (n-1)",
+  "time": "O(2^n) / O(n)",
+  "space": "O(n)",
+  "pitfalls": "Using sum instead of xor",
+  "followup": "Explain the bit trick"
+ },
+ "lc78": {
+  "insight": "Backtracking include/exclude, or iterative doubling",
+  "time": "O(n\u00b72^n)",
+  "space": "O(n)",
+  "pitfalls": "Appending the shared slice (copy before saving)",
+  "followup": "With duplicates (90)"
+ },
+ "lc39": {
+  "insight": "Backtracking with start index; reuse allowed so recurse on same index",
+  "time": "O(2^t) roughly",
+  "space": "O(t)",
+  "pitfalls": "Duplicate combinations from not using start index",
+  "followup": "Count only (DP)"
+ },
+ "lc40": {
+  "insight": "Sort; skip duplicates at the same depth; each number once",
+  "time": "O(2^n)",
+  "space": "O(n)",
+  "pitfalls": "Skipping duplicates across depths instead of within",
+  "followup": "Sum to target with each number at most k times"
+ },
+ "lc77": {
+  "insight": "Backtracking from start index with pruning when not enough remain",
+  "time": "O(k\u00b7C(n,k))",
+  "space": "O(k)",
+  "pitfalls": "No pruning",
+  "followup": "Iterative lexicographic generation"
+ },
+ "lc46": {
+  "insight": "Backtracking with a used array, or swapping in place",
+  "time": "O(n\u00b7n!)",
+  "space": "O(n)",
+  "pitfalls": "Copying the current permutation before saving",
+  "followup": "With duplicates (47)"
+ },
+ "lc90": {
+  "insight": "Sort; skip duplicates at the same recursion level",
+  "time": "O(n\u00b72^n)",
+  "space": "O(n)",
+  "pitfalls": "Skipping duplicates wrongly",
+  "followup": "Iterative approach"
+ },
+ "lc47": {
+  "insight": "Sort; skip if same as previous and previous not used",
+  "time": "O(n\u00b7n!)",
+  "space": "O(n)",
+  "pitfalls": "Wrong duplicate-skipping condition",
+  "followup": "Next permutation (31)"
+ },
+ "lc22": {
+  "insight": "Backtracking with open and close counts; close only if close < open",
+  "time": "O(4^n/sqrt(n))",
+  "space": "O(n)",
+  "pitfalls": "Generating all and filtering",
+  "followup": "Count only (Catalan numbers)"
+ },
+ "lc79": {
+  "insight": "DFS from each cell, mark visited in place, restore after",
+  "time": "O(m\u00b7n\u00b74^L)",
+  "space": "O(L)",
+  "pitfalls": "Not restoring the cell; bounds",
+  "followup": "Many words (212 with a trie)"
+ },
+ "lc131": {
+  "insight": "Backtracking over cut positions; precompute palindrome table",
+  "time": "O(n\u00b72^n)",
+  "space": "O(n\u00b2)",
+  "pitfalls": "Recomputing palindromes",
+  "followup": "Minimum cuts (132)"
+ },
+ "lc17": {
+  "insight": "Backtracking over digit-letter map",
+  "time": "O(4^n\u00b7n)",
+  "space": "O(n)",
+  "pitfalls": "Empty input should return empty list",
+  "followup": "Iterative BFS"
+ },
+ "lc473": {
+  "insight": "Sort descending; backtrack assigning sticks to 4 sides; prune equal-sum sides",
+  "time": "O(4^n)",
+  "space": "O(n)",
+  "pitfalls": "No pruning times out",
+  "followup": "Bitmask DP"
+ },
+ "lc698": {
+  "insight": "Backtrack filling buckets; sort descending; skip empty-bucket symmetry",
+  "time": "O(k^n)",
+  "space": "O(n)",
+  "pitfalls": "Symmetric states explode without pruning",
+  "followup": "Bitmask DP O(n\u00b72^n)"
+ },
+ "lc51": {
+  "insight": "Row by row placement with sets for columns and both diagonals (r-c, r+c)",
+  "time": "O(n!)",
+  "space": "O(n)",
+  "pitfalls": "Diagonal index math",
+  "followup": "Count only (52)"
+ },
+ "lc52": {
+  "insight": "Same as 51 but count; bitmasks make it fast",
+  "time": "O(n!)",
+  "space": "O(n)",
+  "pitfalls": "Building boards when only counting",
+  "followup": "Bitmask version"
+ },
+ "lc140": {
+  "insight": "Backtracking with memo on start index, using a word set",
+  "time": "O(2^n) worst output",
+  "space": "O(n\u00b72^n)",
+  "pitfalls": "No memo; exponential output warn",
+  "followup": "Only check if possible (139)"
+ },
+ "lc208": {
+  "insight": "Node with children map or array of 26 and an end flag",
+  "time": "O(L)",
+  "space": "O(total chars)",
+  "pitfalls": "Search vs startsWith difference",
+  "followup": "Delete a word"
+ },
+ "lc211": {
+  "insight": "Trie; on '.' DFS into all children",
+  "time": "O(L) to O(26^L)",
+  "space": "O(total chars)",
+  "pitfalls": "Recursion with index bounds",
+  "followup": "Many wildcards performance"
+ },
+ "lc2707": {
+  "insight": "DP over index: dp[i] = min(dp[i+1]+1, dp[j+1] for words matching s[i..j]); trie speeds up matching",
+  "time": "O(n\u00b2) with trie",
+  "space": "O(n + dict)",
+  "pitfalls": "Substring building each step is slow",
+  "followup": "Return the split"
+ },
+ "lc212": {
+  "insight": "Trie of words; DFS from each cell following trie; remove found words / prune leaves",
+  "time": "O(m\u00b7n\u00b74^L)",
+  "space": "O(total chars)",
+  "pitfalls": "Duplicate results; not pruning causes timeout",
+  "followup": "Explain why trie beats per-word search"
+ },
+ "lc463": {
+  "insight": "For each land cell add 4 minus 2 per land neighbour (count right and down)",
+  "time": "O(mn)",
+  "space": "O(1)",
+  "pitfalls": "Double counting shared edges",
+  "followup": "Multiple islands"
+ },
+ "lc953": {
+  "insight": "Map letter->rank; compare each adjacent pair at the first differing char; prefix rule",
+  "time": "O(total chars)",
+  "space": "O(1)",
+  "pitfalls": "\"apple\" vs \"app\" prefix case",
+  "followup": "Derive the order (269)"
+ },
+ "lc997": {
+  "insight": "Count trust in and out degrees; judge has in=n-1 and out=0",
+  "time": "O(n+e)",
+  "space": "O(n)",
+  "pitfalls": "n=1 with no trust is judge 1",
+  "followup": "Celebrity problem with knows() API"
+ },
+ "lc200": {
+  "insight": "DFS/BFS flood fill, marking visited",
+  "time": "O(mn)",
+  "space": "O(mn)",
+  "pitfalls": "Recursion depth on large grids (BFS or iterative)",
+  "followup": "Union-find; count distinct shapes"
+ },
+ "lc695": {
+  "insight": "DFS returning area",
+  "time": "O(mn)",
+  "space": "O(mn)",
+  "pitfalls": "Not marking visited before recursing",
+  "followup": "Perimeter or largest after flipping one cell"
+ },
+ "lc133": {
+  "insight": "DFS/BFS with map old->clone",
+  "time": "O(V+E)",
+  "space": "O(V)",
+  "pitfalls": "Infinite loop without map",
+  "followup": "Clone a directed graph with cycles"
+ },
+ "lc286": {
+  "insight": "Multi-source BFS from all gates",
+  "time": "O(mn)",
+  "space": "O(mn)",
+  "pitfalls": "BFS from each room is O((mn)\u00b2)",
+  "followup": "Return the nearest gate id"
+ },
+ "lc994": {
+  "insight": "Multi-source BFS from all rotten oranges, count minutes; check leftovers",
+  "time": "O(mn)",
+  "space": "O(mn)",
+  "pitfalls": "Off-by-one on minutes; fresh oranges unreachable",
+  "followup": "Oranges rot at different speeds"
+ },
+ "lc417": {
+  "insight": "Reverse BFS/DFS from each ocean's border; intersect reachable sets",
+  "time": "O(mn)",
+  "space": "O(mn)",
+  "pitfalls": "Flowing downhill instead of uphill in reverse",
+  "followup": "Three oceans"
+ },
+ "lc130": {
+  "insight": "Mark border-connected O's as safe, flip the rest, restore safe",
+  "time": "O(mn)",
+  "space": "O(mn)",
+  "pitfalls": "Flipping border regions",
+  "followup": "Count enclosed regions"
+ },
+ "lc752": {
+  "insight": "BFS over 4-digit states with deadends set; neighbours are \u00b11 per wheel",
+  "time": "O(10^4\u00b78)",
+  "space": "O(10^4)",
+  "pitfalls": "Start is a deadend; wraparound",
+  "followup": "Bidirectional BFS"
+ },
+ "lc207": {
+  "insight": "Topological sort (Kahn's) or DFS cycle detection with three colours",
+  "time": "O(V+E)",
+  "space": "O(V+E)",
+  "pitfalls": "Two-colour visited misses cycles vs revisits",
+  "followup": "Return the order (210)"
+ },
+ "lc210": {
+  "insight": "Kahn's algorithm, output order; empty if cycle",
+  "time": "O(V+E)",
+  "space": "O(V+E)",
+  "pitfalls": "Returning partial order when there's a cycle",
+  "followup": "All valid orders"
+ },
+ "lc261": {
+  "insight": "n-1 edges and connected (union-find or DFS)",
+  "time": "O(V+E)",
+  "space": "O(V)",
+  "pitfalls": "Checking only for cycles, not connectivity",
+  "followup": "Directed graph version"
+ },
+ "lc1462": {
+  "insight": "Topological order propagating prerequisite sets, or Floyd\u2013Warshall reachability",
+  "time": "O(n\u00b3) or O(n\u00b2+...)",
+  "space": "O(n\u00b2)",
+  "pitfalls": "BFS per query is slow with many queries",
+  "followup": "Bitsets"
+ },
+ "lc323": {
+  "insight": "Union-find with path compression, or DFS count",
+  "time": "O(V+E\u00b7\u03b1)",
+  "space": "O(V)",
+  "pitfalls": "Forgetting isolated nodes",
+  "followup": "Dynamic edge additions (union-find shines)"
+ },
+ "lc684": {
+  "insight": "Union-find; first edge joining already-connected nodes",
+  "time": "O(E\u00b7\u03b1)",
+  "space": "O(V)",
+  "pitfalls": "1-based node labels",
+  "followup": "Directed version (685)"
+ },
+ "lc721": {
+  "insight": "Union-find over emails (or graph of emails) then group and sort",
+  "time": "O(N log N)",
+  "space": "O(N)",
+  "pitfalls": "Merging by name instead of email",
+  "followup": "Stream of new accounts"
+ },
+ "lc399": {
+  "insight": "Graph with weighted edges a->b = value, b->a = 1/value; DFS/BFS product; or weighted union-find",
+  "time": "O(Q\u00b7(V+E))",
+  "space": "O(V+E)",
+  "pitfalls": "Unknown variables return -1; a/a",
+  "followup": "Many queries (union-find with weights)"
+ },
+ "lc310": {
+  "insight": "Trim leaves layer by layer (topological peel) until 1-2 nodes remain",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "BFS from every node is O(n\u00b2)",
+  "followup": "Prove at most two centres"
+ },
+ "lc127": {
+  "insight": "BFS over words; neighbours via wildcard patterns map (h*t)",
+  "time": "O(N\u00b7L\u00b2)",
+  "space": "O(N\u00b7L\u00b2)",
+  "pitfalls": "Comparing every pair is O(N\u00b2\u00b7L)",
+  "followup": "Return the paths (126); bidirectional BFS"
+ },
+ "lc1631": {
+  "insight": "Dijkstra where path cost is max edge so far; or binary search + BFS",
+  "time": "O(mn log mn)",
+  "space": "O(mn)",
+  "pitfalls": "Summing instead of max",
+  "followup": "Union-find over sorted edges"
+ },
+ "lc743": {
+  "insight": "Dijkstra from k; answer is max distance, -1 if unreachable",
+  "time": "O(E log V)",
+  "space": "O(V+E)",
+  "pitfalls": "Not skipping stale heap entries",
+  "followup": "Bellman-Ford when negatives"
+ },
+ "lc1584": {
+  "insight": "Prim's with a heap (dense graph: O(n\u00b2) array version) or Kruskal",
+  "time": "O(n\u00b2 log n) / O(n\u00b2)",
+  "space": "O(n\u00b2)",
+  "pitfalls": "Building all edges for Kruskal costs memory; explain choice",
+  "followup": "Why O(n\u00b2) Prim is best here"
+ },
+ "lc787": {
+  "insight": "Bellman-Ford limited to k+1 rounds (copy distances per round), or BFS by stops",
+  "time": "O(k\u00b7E)",
+  "space": "O(V)",
+  "pitfalls": "Not copying the array per round lets paths exceed k stops",
+  "followup": "Dijkstra with (cost, stops) state"
+ },
+ "lc332": {
+  "insight": "Hierholzer's algorithm: DFS with lexicographically sorted adjacency, post-order append, reverse",
+  "time": "O(E log E)",
+  "space": "O(E)",
+  "pitfalls": "Greedy without backtracking fails",
+  "followup": "Prove an Eulerian path exists"
+ },
+ "lc778": {
+  "insight": "Dijkstra or min-heap on max elevation along the path; or binary search + BFS",
+  "time": "O(n\u00b2 log n)",
+  "space": "O(n\u00b2)",
+  "pitfalls": "Using sum of elevations",
+  "followup": "Union-find by elevation"
+ },
+ "lc269": {
+  "insight": "Build edges from first differing char of adjacent words; topological sort; invalid if prefix comes after the longer word",
+  "time": "O(total chars)",
+  "space": "O(1) alphabet",
+  "pitfalls": "Missing the prefix invalid case; letters with no edges",
+  "followup": "Multiple valid orders"
+ },
+ "lc1489": {
+  "insight": "Kruskal; edge critical if excluding it raises MST weight; pseudo-critical if forcing it keeps weight",
+  "time": "O(E\u00b2 \u03b1)",
+  "space": "O(V)",
+  "pitfalls": "Disconnected graph when excluding",
+  "followup": "Faster approach with bridges"
+ },
+ "lc2392": {
+  "insight": "Two independent topological sorts (rows and columns), place numbers accordingly",
+  "time": "O(k + E)",
+  "space": "O(k\u00b2)",
+  "pitfalls": "Cycles in either order means empty",
+  "followup": "Explain why they're independent"
+ },
+ "lc2709": {
+  "insight": "Union-find connecting indices through shared prime factors (sieve)",
+  "time": "O(n log max)",
+  "space": "O(max)",
+  "pitfalls": "Value 1 is isolated; pairwise gcd is O(n\u00b2)",
+  "followup": "Count components"
+ },
+ "lc70": {
+  "insight": "Fibonacci: ways(n) = ways(n-1) + ways(n-2)",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Plain recursion is exponential",
+  "followup": "Steps of 1..k; matrix exponentiation"
+ },
+ "lc746": {
+  "insight": "dp[i] = cost[i] + min(dp[i-1], dp[i-2]); answer min of last two",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Top is beyond the last step",
+  "followup": "Return the path"
+ },
+ "lc1137": {
+  "insight": "Three rolling variables",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Base cases",
+  "followup": "Matrix exponentiation"
+ },
+ "lc198": {
+  "insight": "dp = max(rob prev+cur, skip)",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Greedy alternate houses fails",
+  "followup": "Circular (213); tree (337)"
+ },
+ "lc213": {
+  "insight": "Run house robber on [0..n-2] and [1..n-1], take max",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "n == 1",
+  "followup": "Return chosen houses"
+ },
+ "lc5": {
+  "insight": "Expand around every centre (odd and even)",
+  "time": "O(n\u00b2)",
+  "space": "O(1)",
+  "pitfalls": "Missing even-length centres",
+  "followup": "Manacher's O(n)"
+ },
+ "lc647": {
+  "insight": "Expand around centres, count",
+  "time": "O(n\u00b2)",
+  "space": "O(1)",
+  "pitfalls": "Even centres",
+  "followup": "Count distinct palindromes"
+ },
+ "lc91": {
+  "insight": "dp[i] from one digit (not '0') and two digits (10..26)",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Leading zeros; '0' handling",
+  "followup": "With '*' wildcard (639)"
+ },
+ "lc322": {
+  "insight": "Unbounded knapsack: dp[a] = min(dp[a-c]+1)",
+  "time": "O(amount\u00b7coins)",
+  "space": "O(amount)",
+  "pitfalls": "Greedy fails for arbitrary coins; unreachable = -1",
+  "followup": "Count ways (518)"
+ },
+ "lc152": {
+  "insight": "Track max and min product ending here (negatives flip)",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Zeros reset",
+  "followup": "Return the subarray"
+ },
+ "lc139": {
+  "insight": "dp[i] true if some word ends at i with dp[i-len] true; word set",
+  "time": "O(n\u00b2\u00b7L) or O(n\u00b7W)",
+  "space": "O(n)",
+  "pitfalls": "Substring creation cost; memoising recursion",
+  "followup": "Return all sentences (140)"
+ },
+ "lc300": {
+  "insight": "Patience sorting: tails array with binary search",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "pitfalls": "O(n\u00b2) DP is fine first but mention n log n",
+  "followup": "Reconstruct the sequence"
+ },
+ "lc416": {
+  "insight": "Subset sum to total/2 with a 1-D boolean dp iterating sums downward",
+  "time": "O(n\u00b7sum)",
+  "space": "O(sum)",
+  "pitfalls": "Iterating upward reuses items; odd total",
+  "followup": "Bitset optimisation"
+ },
+ "lc377": {
+  "insight": "dp[t] = sum dp[t - x] over x (order matters: outer loop over target)",
+  "time": "O(target\u00b7n)",
+  "space": "O(target)",
+  "pitfalls": "Loop order confusion with Coin Change II; overflow",
+  "followup": "Negative numbers allowed?"
+ },
+ "lc279": {
+  "insight": "dp[n] = 1 + min dp[n - k\u00b2]; or BFS",
+  "time": "O(n\u00b7sqrt n)",
+  "space": "O(n)",
+  "pitfalls": "Greedy largest square fails",
+  "followup": "Lagrange's four-square theorem"
+ },
+ "lc343": {
+  "insight": "dp or math: split into 3s as much as possible",
+  "time": "O(n) / O(1)",
+  "space": "O(n) / O(1)",
+  "pitfalls": "n = 2, 3 special cases",
+  "followup": "Prove why 3s"
+ },
+ "lc62": {
+  "insight": "dp[r][c] = dp[r-1][c] + dp[r][c-1], 1-D row rolling",
+  "time": "O(mn)",
+  "space": "O(n)",
+  "pitfalls": "Base row/column",
+  "followup": "Combinatorics C(m+n-2, m-1)"
+ },
+ "lc63": {
+  "insight": "Same with obstacles set to 0; start blocked",
+  "time": "O(mn)",
+  "space": "O(n)",
+  "pitfalls": "Obstacle at start or in first row/column",
+  "followup": "Count with k obstacles removable"
+ },
+ "lc64": {
+  "insight": "dp min of top and left plus cell, in place or rolling row",
+  "time": "O(mn)",
+  "space": "O(n)",
+  "pitfalls": "First row/column initialisation",
+  "followup": "Return the path"
+ },
+ "lc1143": {
+  "insight": "dp[i][j] = dp[i-1][j-1]+1 if equal else max of neighbours",
+  "time": "O(mn)",
+  "space": "O(min(m,n))",
+  "pitfalls": "Index offsets",
+  "followup": "Print the LCS; edit distance relation"
+ },
+ "lc1049": {
+  "insight": "Partition into two groups minimising difference: subset sum up to total/2",
+  "time": "O(n\u00b7sum)",
+  "space": "O(sum)",
+  "pitfalls": "Not seeing the reduction",
+  "followup": "Why it equals 416-style"
+ },
+ "lc309": {
+  "insight": "States: hold, sold, rest",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Cooldown transitions",
+  "followup": "With k transactions"
+ },
+ "lc518": {
+  "insight": "Unbounded knapsack counting combinations: outer loop coins, inner amount",
+  "time": "O(n\u00b7amount)",
+  "space": "O(amount)",
+  "pitfalls": "Loop order counts permutations instead",
+  "followup": "Permutations version (377)"
+ },
+ "lc494": {
+  "insight": "Reduce to subset sum: P = (target + total)/2, check parity and bounds; or memo DFS",
+  "time": "O(n\u00b7sum)",
+  "space": "O(sum)",
+  "pitfalls": "Negative target; parity check",
+  "followup": "Return expressions"
+ },
+ "lc97": {
+  "insight": "dp[i][j] whether s3[:i+j] interleaves s1[:i], s2[:j]",
+  "time": "O(mn)",
+  "space": "O(n)",
+  "pitfalls": "Length check first",
+  "followup": "Return the interleaving"
+ },
+ "lc877": {
+  "insight": "DP on intervals: dp[i][j] = max(piles[i] - dp[i+1][j], piles[j] - dp[i][j-1]); Alice always wins",
+  "time": "O(n\u00b2)",
+  "space": "O(n)",
+  "pitfalls": "Explain the math shortcut only after the DP",
+  "followup": "Score difference"
+ },
+ "lc1140": {
+  "insight": "Memo DFS on (index, M) with suffix sums",
+  "time": "O(n\u00b3)",
+  "space": "O(n\u00b2)",
+  "pitfalls": "Not using suffix sums",
+  "followup": "Bottom-up version"
+ },
+ "lc72": {
+  "insight": "Classic edit distance DP with insert, delete, replace",
+  "time": "O(mn)",
+  "space": "O(min(m,n))",
+  "pitfalls": "Base cases for empty strings",
+  "followup": "Return the operations"
+ },
+ "lc1406": {
+  "insight": "dp[i] = max over taking 1..3 stones of sum - dp[i+k]; compare with 0",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Difference DP sign conventions",
+  "followup": "Take up to k stones"
+ },
+ "lc329": {
+  "insight": "DFS with memo from each cell (strictly increasing means no cycles), or topological sort",
+  "time": "O(mn)",
+  "space": "O(mn)",
+  "pitfalls": "No memo; visited set unnecessary because strictly increasing",
+  "followup": "Return the path"
+ },
+ "lc115": {
+  "insight": "dp[i][j] = dp[i-1][j] (+ dp[i-1][j-1] if chars equal)",
+  "time": "O(mn)",
+  "space": "O(n)",
+  "pitfalls": "Overflow; iterate j backwards for 1-D",
+  "followup": "Count distinct subsequences of s (940)"
+ },
+ "lc312": {
+  "insight": "Interval DP: choose the LAST balloon to burst in (l, r) with padded 1s",
+  "time": "O(n\u00b3)",
+  "space": "O(n\u00b2)",
+  "pitfalls": "Choosing first balloon makes subproblems dependent",
+  "followup": "Explain why \"last\" works"
+ },
+ "lc10": {
+  "insight": "DP on (i, j) with '*' meaning zero or more of the previous char",
+  "time": "O(mn)",
+  "space": "O(mn)",
+  "pitfalls": "'*' zero case; empty pattern",
+  "followup": "Wildcard matching (44)"
+ },
+ "lc860": {
+  "insight": "Greedy change with counts of 5 and 10; prefer giving a 10 for 20",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Giving three 5s first loses later",
+  "followup": "Arbitrary bill values"
+ },
+ "lc53": {
+  "insight": "Kadane: current = max(x, current + x)",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "All negatives",
+  "followup": "Return indices; divide and conquer version"
+ },
+ "lc918": {
+  "insight": "Max of normal Kadane and total - min subarray; if all negative return max element",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "All-negative case",
+  "followup": "Return the subarray"
+ },
+ "lc978": {
+  "insight": "Track the length of up and down alternating runs",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Equal neighbours reset",
+  "followup": "Longest zigzag subsequence"
+ },
+ "lc55": {
+  "insight": "Track farthest reachable index; fail if i > farthest",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "DP is O(n\u00b2)",
+  "followup": "Minimum jumps (45)"
+ },
+ "lc45": {
+  "insight": "BFS-like greedy: current window end and farthest; jump when reaching end",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Counting a jump at the last index",
+  "followup": "Return the jump path"
+ },
+ "lc1871": {
+  "insight": "Sliding window count of reachable positions in [i-maxJump, i-minJump] (prefix sums or BFS with pointer)",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "O(n\u00b7k) scanning",
+  "followup": "Explain the window bounds"
+ },
+ "lc134": {
+  "insight": "If total gas >= total cost, the start is after the last point where the tank went negative",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "O(n\u00b2) simulation",
+  "followup": "Proof of the greedy"
+ },
+ "lc846": {
+  "insight": "Sort counts; from the smallest card start groups of consecutive values",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "pitfalls": "Not decrementing correctly; n % groupSize check",
+  "followup": "Streaming input"
+ },
+ "lc649": {
+  "insight": "Two queues of indices; the smaller index bans the other and re-enters with index + n",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Counting bans without order",
+  "followup": "Prove the greedy"
+ },
+ "lc1899": {
+  "insight": "Keep only triplets that don't exceed target in any position; check all three targets are covered",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Using triplets that exceed target",
+  "followup": "Return the chosen triplets"
+ },
+ "lc763": {
+  "insight": "Last index of each char; extend partition end; cut when i == end",
+  "time": "O(n)",
+  "space": "O(26)",
+  "pitfalls": "Not precomputing last indices",
+  "followup": "Minimise the max part size"
+ },
+ "lc678": {
+  "insight": "Track the range of possible open counts [lo, hi]",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Clamping lo at 0",
+  "followup": "DP alternative"
+ },
+ "lc135": {
+  "insight": "Two passes: left-to-right then right-to-left taking max",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Single pass misses descending runs",
+  "followup": "O(1) space slope counting"
+ },
+ "lc252": {
+  "insight": "Sort by start, check each start >= previous end",
+  "time": "O(n log n)",
+  "space": "O(1)",
+  "pitfalls": "Touching meetings are fine (half-open)",
+  "followup": "Minimum rooms (253)"
+ },
+ "lc57": {
+  "insight": "Add intervals before, merge overlapping with newInterval, add after",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Merging boundaries (touching counts as overlap)",
+  "followup": "Insert many intervals"
+ },
+ "lc56": {
+  "insight": "Sort by start, merge when start <= last end",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "pitfalls": "Not updating the end with max",
+  "followup": "Stream of intervals"
+ },
+ "lc435": {
+  "insight": "Sort by end; greedily keep earliest-ending; count removals",
+  "time": "O(n log n)",
+  "space": "O(1)",
+  "pitfalls": "Sorting by start needs a different rule",
+  "followup": "Explain why sort by end works"
+ },
+ "lc253": {
+  "insight": "Sort starts and ends separately (two pointers) or min-heap of end times",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "pitfalls": "Ties: end before start when equal",
+  "followup": "Return room assignments"
+ },
+ "lc2402": {
+  "insight": "Min-heap of free rooms by number and heap of busy (endTime, room); delay meetings when none free",
+  "time": "O(m log n)",
+  "space": "O(n)",
+  "pitfalls": "Delayed meetings keep their duration; ties on end time",
+  "followup": "Return the schedule"
+ },
+ "lc1851": {
+  "insight": "Sort intervals and queries; push intervals with start <= q into min-heap by size; pop ones ending before q",
+  "time": "O((n+q) log n)",
+  "space": "O(n+q)",
+  "pitfalls": "Answering in original order",
+  "followup": "Online queries"
+ },
+ "lc2807": {
+  "insight": "Walk list inserting gcd(a, b) between neighbours",
+  "time": "O(n log V)",
+  "space": "O(1)",
+  "pitfalls": "Advancing past the inserted node",
+  "followup": "Delete nodes instead"
+ },
+ "lc168": {
+  "insight": "Repeatedly n-- then n % 26 to letter, n /= 26",
+  "time": "O(log n)",
+  "space": "O(1)",
+  "pitfalls": "Off-by-one (no zero digit)",
+  "followup": "Reverse: title to number (171)"
+ },
+ "lc1071": {
+  "insight": "If s1+s2 != s2+s1 there's no answer; else prefix of length gcd(len1, len2)",
+  "time": "O(m+n)",
+  "space": "O(m+n)",
+  "pitfalls": "Brute force checking every prefix",
+  "followup": "Prove the concatenation test"
+ },
+ "lc867": {
+  "insight": "New matrix cols x rows; out[c][r] = in[r][c]",
+  "time": "O(mn)",
+  "space": "O(mn)",
+  "pitfalls": "Assuming square",
+  "followup": "In-place for square matrices"
+ },
+ "lc202": {
+  "insight": "Detect cycle in digit-square sequence with a set or Floyd",
+  "time": "O(log n)",
+  "space": "O(1) with Floyd",
+  "pitfalls": "Infinite loop without cycle detection",
+  "followup": "Why the sequence is bounded"
+ },
+ "lc66": {
+  "insight": "Add from the end with carry; all 9s needs a new leading 1",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "All-9s case",
+  "followup": "Add two numbers as arrays"
+ },
+ "lc13": {
+  "insight": "Add values; subtract when a smaller value precedes a larger",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Lookahead bounds",
+  "followup": "Integer to Roman (12)"
+ },
+ "lc48": {
+  "insight": "Transpose then reverse each row (clockwise)",
+  "time": "O(n\u00b2)",
+  "space": "O(1)",
+  "pitfalls": "Transposing the whole matrix twice (swap only upper triangle)",
+  "followup": "Counter-clockwise"
+ },
+ "lc54": {
+  "insight": "Shrinking boundaries top, bottom, left, right",
+  "time": "O(mn)",
+  "space": "O(1)",
+  "pitfalls": "Single row or column duplicates",
+  "followup": "Spiral matrix II (generate)"
+ },
+ "lc73": {
+  "insight": "Use the first row and column as markers, with flags for themselves",
+  "time": "O(mn)",
+  "space": "O(1)",
+  "pitfalls": "Overwriting markers before using them",
+  "followup": "Explain O(m+n) space first"
+ },
+ "lc50": {
+  "insight": "Fast exponentiation by squaring; handle negative n",
+  "time": "O(log n)",
+  "space": "O(1) iterative",
+  "pitfalls": "n = minInt overflow on negation",
+  "followup": "Modular exponentiation"
+ },
+ "lc43": {
+  "insight": "Grade-school multiplication into an int array of size m+n",
+  "time": "O(mn)",
+  "space": "O(m+n)",
+  "pitfalls": "Leading zeros; \"0\" result",
+  "followup": "Karatsuba"
+ },
+ "lc2013": {
+  "insight": "Count points; for a query, iterate points sharing x (or all distinct points) as diagonal corners",
+  "time": "O(n) per count",
+  "space": "O(n)",
+  "pitfalls": "Zero-size squares; multiplying counts",
+  "followup": "Rectangles of any shape"
+ },
+ "lc136": {
+  "insight": "XOR all numbers",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Using a map",
+  "followup": "Two singles (260)"
+ },
+ "lc191": {
+  "insight": "n &= n-1 loop, or shift and check",
+  "time": "O(bits)",
+  "space": "O(1)",
+  "pitfalls": "Go: uint32 type; Swift: UInt32 shifts",
+  "followup": "Many calls: lookup table"
+ },
+ "lc338": {
+  "insight": "dp[i] = dp[i >> 1] + (i & 1)",
+  "time": "O(n)",
+  "space": "O(n)",
+  "pitfalls": "Calling popcount each time is O(n log n)",
+  "followup": "dp[i] = dp[i & (i-1)] + 1"
+ },
+ "lc67": {
+  "insight": "Add from the end with carry, build reversed",
+  "time": "O(max(m,n))",
+  "space": "O(max(m,n))",
+  "pitfalls": "String building in a loop",
+  "followup": "Arbitrary base"
+ },
+ "lc190": {
+  "insight": "Shift out the low bit 32 times into result",
+  "time": "O(32)",
+  "space": "O(1)",
+  "pitfalls": "Signed shifts",
+  "followup": "Many calls: byte table"
+ },
+ "lc268": {
+  "insight": "XOR of indices and values, or n(n+1)/2 - sum",
+  "time": "O(n)",
+  "space": "O(1)",
+  "pitfalls": "Sum overflow in other languages",
+  "followup": "Two missing numbers"
+ },
+ "lc371": {
+  "insight": "Add without +: sum = a ^ b, carry = (a & b) << 1, loop; mask to 32 bits for negatives",
+  "time": "O(32)",
+  "space": "O(1)",
+  "pitfalls": "Infinite loop with negatives in languages with arbitrary ints",
+  "followup": "Subtraction"
+ },
+ "lc7": {
+  "insight": "Pop digits, check overflow before multiplying by 10",
+  "time": "O(log x)",
+  "space": "O(1)",
+  "pitfalls": "Overflow checks against 32-bit bounds",
+  "followup": "Without 64-bit integers"
+ },
+ "lc201": {
+  "insight": "Shift both right until equal (common prefix), shift back",
+  "time": "O(32)",
+  "space": "O(1)",
+  "pitfalls": "Looping from left to right is O(range)",
+  "followup": "Bitwise OR of range"
+ }
+}

@@ -1,0 +1,800 @@
+[
+ {
+  "id": "b1",
+  "track": "backend",
+  "topic": "HTTP",
+  "level": 1,
+  "question": "What happens, step by step, when a client calls GET https://api.example.com/shipments/42?",
+  "key_points": [
+   "DNS",
+   "TCP and TLS handshake",
+   "HTTP request and headers",
+   "load balancer",
+   "app server routing",
+   "DB query",
+   "response codes and caching headers"
+  ]
+ },
+ {
+  "id": "b2",
+  "track": "backend",
+  "topic": "HTTP",
+  "level": 1,
+  "question": "Which HTTP methods are idempotent, and why does it matter for retries?",
+  "key_points": [
+   "GET PUT DELETE idempotent, POST not",
+   "retries after timeouts",
+   "idempotency keys for POST"
+  ]
+ },
+ {
+  "id": "b3",
+  "track": "backend",
+  "topic": "APIs",
+  "level": 2,
+  "question": "How would you paginate an API over a table that is constantly receiving inserts?",
+  "key_points": [
+   "offset pagination skips/duplicates on inserts",
+   "cursor/keyset pagination on (created_at,id)",
+   "stable ordering",
+   "opaque cursors"
+  ]
+ },
+ {
+  "id": "b4",
+  "track": "backend",
+  "topic": "Databases",
+  "level": 2,
+  "question": "How does a B-tree index speed up a query, and when does adding an index hurt?",
+  "key_points": [
+   "logarithmic lookups and range scans",
+   "composite index column order",
+   "write amplification",
+   "low selectivity",
+   "covering indexes"
+  ]
+ },
+ {
+  "id": "b5",
+  "track": "backend",
+  "topic": "Databases",
+  "level": 3,
+  "question": "Explain transaction isolation levels and a bug each one prevents.",
+  "key_points": [
+   "read committed (dirty reads)",
+   "repeatable read (non-repeatable reads)",
+   "serializable (write skew/phantoms)",
+   "Postgres MVCC"
+  ]
+ },
+ {
+  "id": "b6",
+  "track": "backend",
+  "topic": "Databases",
+  "level": 3,
+  "question": "Two requests try to book the last seat at the same time. How do you make sure only one wins?",
+  "key_points": [
+   "SELECT FOR UPDATE row lock",
+   "optimistic concurrency with version column",
+   "unique constraints",
+   "conditional updates"
+  ]
+ },
+ {
+  "id": "b7",
+  "track": "backend",
+  "topic": "Distributed systems",
+  "level": 3,
+  "question": "Explain the CAP theorem with a concrete example, and what PACELC adds.",
+  "key_points": [
+   "partition forces choice of C or A",
+   "example of each",
+   "PACELC latency vs consistency when no partition"
+  ]
+ },
+ {
+  "id": "b8",
+  "track": "backend",
+  "topic": "Distributed systems",
+  "level": 3,
+  "question": "What does exactly-once delivery mean in practice with a message queue?",
+  "key_points": [
+   "at-least-once plus idempotent consumers",
+   "dedupe keys",
+   "transactional outbox",
+   "Kafka transactions limits"
+  ]
+ },
+ {
+  "id": "b9",
+  "track": "backend",
+  "topic": "Caching",
+  "level": 2,
+  "question": "Compare cache-aside, write-through and write-back. How do you avoid a cache stampede?",
+  "key_points": [
+   "trade-offs of each",
+   "TTL and invalidation",
+   "stampede: locking/single flight, jittered TTL, early refresh"
+  ]
+ },
+ {
+  "id": "b10",
+  "track": "backend",
+  "topic": "Security",
+  "level": 2,
+  "question": "How do you store passwords and how do you authenticate API requests?",
+  "key_points": [
+   "bcrypt/argon2 with salt",
+   "never plain hash",
+   "API keys vs OAuth/JWT",
+   "token expiry and rotation",
+   "HTTPS"
+  ]
+ },
+ {
+  "id": "b11",
+  "track": "backend",
+  "topic": "Security",
+  "level": 2,
+  "question": "What is SQL injection and how does Go prevent it?",
+  "key_points": [
+   "parameterised queries with database/sql placeholders",
+   "never string concatenation",
+   "least privilege"
+  ]
+ },
+ {
+  "id": "b12",
+  "track": "backend",
+  "topic": "Observability",
+  "level": 2,
+  "question": "A latency alert fires for your service at 2 a.m. Walk me through what you do.",
+  "key_points": [
+   "check dashboards (RED metrics)",
+   "recent deploys",
+   "logs and traces",
+   "mitigate first (rollback)",
+   "then root cause",
+   "post-mortem"
+  ]
+ },
+ {
+  "id": "g1",
+  "track": "backend",
+  "topic": "Go",
+  "level": 1,
+  "question": "What is the difference between an array and a slice in Go, and what can go wrong with append?",
+  "key_points": [
+   "array fixed value type",
+   "slice header pointer len cap",
+   "append may reallocate or share backing array",
+   "aliasing bugs"
+  ]
+ },
+ {
+  "id": "g2",
+  "track": "backend",
+  "topic": "Go",
+  "level": 1,
+  "question": "How do Go maps behave with concurrent access?",
+  "key_points": [
+   "not safe for concurrent writes",
+   "runtime fatal error",
+   "sync.Mutex/RWMutex or sync.Map",
+   "race detector"
+  ]
+ },
+ {
+  "id": "g3",
+  "track": "backend",
+  "topic": "Go",
+  "level": 2,
+  "question": "Explain goroutines and channels. When would you use a mutex instead of a channel?",
+  "key_points": [
+   "lightweight threads scheduled by runtime",
+   "channels for ownership transfer/communication",
+   "mutex for protecting shared state",
+   "deadlocks"
+  ]
+ },
+ {
+  "id": "g4",
+  "track": "backend",
+  "topic": "Go",
+  "level": 2,
+  "question": "What does context.Context do and how should a handler use it?",
+  "key_points": [
+   "cancellation and deadlines propagated",
+   "pass as first param",
+   "check ctx.Done in loops/select",
+   "don't store in structs",
+   "values sparingly"
+  ]
+ },
+ {
+  "id": "g5",
+  "track": "backend",
+  "topic": "Go",
+  "level": 2,
+  "question": "How do errors work in Go? Explain wrapping, errors.Is and errors.As.",
+  "key_points": [
+   "errors are values",
+   "fmt.Errorf with %w",
+   "Is for sentinel, As for types",
+   "don't panic for expected errors"
+  ]
+ },
+ {
+  "id": "g6",
+  "track": "backend",
+  "topic": "Go",
+  "level": 2,
+  "question": "What are interfaces in Go and what does \"accept interfaces, return structs\" mean?",
+  "key_points": [
+   "implicit satisfaction",
+   "small interfaces",
+   "consumer-defined",
+   "nil interface vs interface holding nil pointer gotcha"
+  ]
+ },
+ {
+  "id": "g7",
+  "track": "backend",
+  "topic": "Go",
+  "level": 3,
+  "question": "How would you find and fix a goroutine leak?",
+  "key_points": [
+   "goroutines blocked forever on channels",
+   "pprof goroutine profile",
+   "context cancellation",
+   "closing channels by sender"
+  ]
+ },
+ {
+  "id": "g8",
+  "track": "backend",
+  "topic": "Go",
+  "level": 3,
+  "question": "Explain Go's garbage collector at a high level and how you would reduce GC pressure.",
+  "key_points": [
+   "concurrent mark and sweep",
+   "GOGC",
+   "allocation reduction, sync.Pool, preallocating slices",
+   "escape analysis"
+  ]
+ },
+ {
+  "id": "g9",
+  "track": "backend",
+  "topic": "Go",
+  "level": 2,
+  "question": "What does defer do, and what are its gotchas?",
+  "key_points": [
+   "runs at function return LIFO",
+   "arguments evaluated immediately",
+   "defer in loops",
+   "recover only in deferred functions"
+  ]
+ },
+ {
+  "id": "g10",
+  "track": "backend",
+  "topic": "Go",
+  "level": 3,
+  "question": "When would you use generics in Go and when not?",
+  "key_points": [
+   "type-safe containers and algorithms",
+   "constraints",
+   "avoid when an interface suffices",
+   "readability"
+  ]
+ },
+ {
+  "id": "b13",
+  "track": "backend",
+  "topic": "Architecture",
+  "level": 3,
+  "question": "Monolith or microservices for a 5-person startup? Defend your answer.",
+  "key_points": [
+   "modular monolith first",
+   "operational cost of microservices",
+   "team size",
+   "clear boundaries for later extraction"
+  ]
+ },
+ {
+  "id": "b14",
+  "track": "backend",
+  "topic": "Queues",
+  "level": 2,
+  "question": "When would you put a queue between two services, and what new problems does it create?",
+  "key_points": [
+   "decoupling and load levelling",
+   "retries and dead letters",
+   "ordering",
+   "eventual consistency",
+   "monitoring lag"
+  ]
+ },
+ {
+  "id": "b15",
+  "track": "backend",
+  "topic": "Testing",
+  "level": 2,
+  "question": "How do you test a Go HTTP handler that talks to a database?",
+  "key_points": [
+   "httptest",
+   "interfaces/fakes for the store",
+   "integration tests with a real DB in containers",
+   "table-driven tests"
+  ]
+ },
+ {
+  "id": "i1",
+  "track": "ios",
+  "topic": "Swift",
+  "level": 1,
+  "question": "What is the difference between a struct and a class in Swift, and how do you choose?",
+  "key_points": [
+   "value vs reference semantics",
+   "copy-on-write for collections",
+   "identity and inheritance",
+   "default to struct"
+  ]
+ },
+ {
+  "id": "i2",
+  "track": "ios",
+  "topic": "Swift",
+  "level": 1,
+  "question": "Explain optionals, and the difference between if let, guard let, ?? and force unwrapping.",
+  "key_points": [
+   "Optional enum",
+   "safe unwrapping patterns",
+   "early exit with guard",
+   "crashes from !"
+  ]
+ },
+ {
+  "id": "i3",
+  "track": "ios",
+  "topic": "Memory",
+  "level": 2,
+  "question": "How does ARC work, and how do retain cycles happen with closures?",
+  "key_points": [
+   "reference counting",
+   "strong reference cycles",
+   "[weak self] / unowned",
+   "delegates as weak",
+   "Instruments leaks"
+  ]
+ },
+ {
+  "id": "i4",
+  "track": "ios",
+  "topic": "Swift",
+  "level": 2,
+  "question": "What is protocol-oriented programming, and what are protocol extensions good for?",
+  "key_points": [
+   "protocols with default implementations",
+   "composition over inheritance",
+   "static vs dynamic dispatch gotcha"
+  ]
+ },
+ {
+  "id": "i5",
+  "track": "ios",
+  "topic": "Swift",
+  "level": 3,
+  "question": "Explain some vs any (opaque vs existential types).",
+  "key_points": [
+   "some: one concrete type chosen by implementer, static dispatch",
+   "any: boxed existential, dynamic",
+   "performance",
+   "SwiftUI some View"
+  ]
+ },
+ {
+  "id": "i6",
+  "track": "ios",
+  "topic": "Concurrency",
+  "level": 2,
+  "question": "How does async/await work in Swift, and what happens to the thread when you await?",
+  "key_points": [
+   "suspension points",
+   "tasks not threads",
+   "continuations",
+   "structured concurrency",
+   "cancellation is cooperative"
+  ]
+ },
+ {
+  "id": "i7",
+  "track": "ios",
+  "topic": "Concurrency",
+  "level": 3,
+  "question": "What are actors and actor reentrancy, and what does @MainActor do?",
+  "key_points": [
+   "serialised access to state",
+   "reentrancy across awaits can break invariants",
+   "MainActor for UI",
+   "Sendable checking"
+  ]
+ },
+ {
+  "id": "i8",
+  "track": "ios",
+  "topic": "Concurrency",
+  "level": 3,
+  "question": "What does Sendable mean, and why does Swift 6 complain about it?",
+  "key_points": [
+   "safe to share across concurrency domains",
+   "value types vs classes",
+   "@unchecked Sendable risks",
+   "strict concurrency checking"
+  ]
+ },
+ {
+  "id": "i9",
+  "track": "ios",
+  "topic": "SwiftUI",
+  "level": 1,
+  "question": "Explain @State, @Binding, @Observable and @Environment. Who owns the state?",
+  "key_points": [
+   "source of truth vs derived",
+   "@State private to a view",
+   "Binding to parent state",
+   "Observation tracking",
+   "environment injection"
+  ]
+ },
+ {
+  "id": "i10",
+  "track": "ios",
+  "topic": "SwiftUI",
+  "level": 2,
+  "question": "How does SwiftUI decide when to re-render a view, and how do you debug excessive updates?",
+  "key_points": [
+   "view identity (structural and explicit id)",
+   "dependency tracking",
+   "Self._printChanges()",
+   "splitting views"
+  ]
+ },
+ {
+  "id": "i11",
+  "track": "ios",
+  "topic": "SwiftUI",
+  "level": 2,
+  "question": "How do you structure a SwiftUI screen so its logic is testable?",
+  "key_points": [
+   "view model / observable model",
+   "dependency injection of services",
+   "pure functions",
+   "previews with fakes"
+  ]
+ },
+ {
+  "id": "i12",
+  "track": "ios",
+  "topic": "SwiftUI",
+  "level": 3,
+  "question": "Why can List performance degrade with large data, and how would you fix it?",
+  "key_points": [
+   "identity and diffing",
+   "lazy stacks",
+   "avoiding heavy work in body",
+   "image downsampling",
+   "Instruments"
+  ]
+ },
+ {
+  "id": "i13",
+  "track": "ios",
+  "topic": "Networking",
+  "level": 2,
+  "question": "How would you write a type-safe API client with URLSession and Codable?",
+  "key_points": [
+   "generic request function",
+   "endpoints as types",
+   "decoding strategies",
+   "error mapping",
+   "testability via protocol"
+  ]
+ },
+ {
+  "id": "i14",
+  "track": "ios",
+  "topic": "Persistence",
+  "level": 2,
+  "question": "When would you use UserDefaults, Keychain, files, SwiftData/Core Data?",
+  "key_points": [
+   "size and type of data",
+   "security of secrets in Keychain",
+   "querying needs",
+   "migrations"
+  ]
+ },
+ {
+  "id": "i15",
+  "track": "ios",
+  "topic": "App lifecycle",
+  "level": 2,
+  "question": "What can an app do in the background, and how?",
+  "key_points": [
+   "background tasks (BGTaskScheduler)",
+   "background URLSession",
+   "push notifications",
+   "limits and expiration handlers"
+  ]
+ },
+ {
+  "id": "i16",
+  "track": "ios",
+  "topic": "Performance",
+  "level": 3,
+  "question": "The app launches slowly. How do you investigate?",
+  "key_points": [
+   "Instruments App Launch",
+   "pre-main vs post-main",
+   "defer work off launch path",
+   "lazy loading",
+   "measure on device"
+  ]
+ },
+ {
+  "id": "i17",
+  "track": "ios",
+  "topic": "Testing",
+  "level": 2,
+  "question": "How do you test async code with Swift Testing or XCTest?",
+  "key_points": [
+   "async test functions",
+   "dependency injection of clocks/sleep",
+   "confirmation/expectations",
+   "avoid real network"
+  ]
+ },
+ {
+  "id": "i18",
+  "track": "ios",
+  "topic": "Accessibility",
+  "level": 2,
+  "question": "How do you make a custom SwiftUI control accessible?",
+  "key_points": [
+   "accessibilityLabel/value/hint",
+   "traits",
+   "Dynamic Type",
+   "VoiceOver testing",
+   "contrast"
+  ]
+ },
+ {
+  "id": "i19",
+  "track": "ios",
+  "topic": "Architecture",
+  "level": 3,
+  "question": "Compare MVVM and The Composable Architecture (or similar). When is each worth it?",
+  "key_points": [
+   "simplicity vs explicit state machines",
+   "testability",
+   "team size",
+   "boilerplate cost"
+  ]
+ },
+ {
+  "id": "i20",
+  "track": "ios",
+  "topic": "Security",
+  "level": 2,
+  "question": "How do you protect an auth token and user data on device?",
+  "key_points": [
+   "Keychain with accessibility class",
+   "no secrets in code",
+   "ATS/TLS",
+   "certificate pinning trade-offs",
+   "data protection"
+  ]
+ },
+ {
+  "id": "a1",
+  "track": "api",
+  "topic": "HTTP",
+  "level": 1,
+  "question": "Walk me through what each part of an HTTP request and response is for.",
+  "key_points": [
+   "method, path, query, headers, body",
+   "status line and code classes",
+   "content negotiation",
+   "cookies vs Authorization header"
+  ]
+ },
+ {
+  "id": "a2",
+  "track": "api",
+  "topic": "REST",
+  "level": 1,
+  "question": "Which HTTP methods are safe and which are idempotent, and why does it matter?",
+  "key_points": [
+   "GET/HEAD safe",
+   "PUT/DELETE idempotent",
+   "POST neither",
+   "retries and caching depend on it"
+  ]
+ },
+ {
+  "id": "a3",
+  "track": "api",
+  "topic": "REST",
+  "level": 2,
+  "question": "When do you return 400, 401, 403, 404, 409, 422 and 429?",
+  "key_points": [
+   "400 malformed",
+   "401 unauthenticated",
+   "403 authenticated but forbidden",
+   "404 not found (or hidden)",
+   "409 conflict with state",
+   "422 valid JSON but invalid semantics",
+   "429 rate limited"
+  ]
+ },
+ {
+  "id": "a4",
+  "track": "api",
+  "topic": "Design",
+  "level": 2,
+  "question": "PUT vs PATCH: what is the difference and when do you use each?",
+  "key_points": [
+   "PUT replaces the whole resource (idempotent)",
+   "PATCH partial update",
+   "JSON Merge Patch vs JSON Patch",
+   "missing fields semantics"
+  ]
+ },
+ {
+  "id": "a5",
+  "track": "api",
+  "topic": "Pagination",
+  "level": 2,
+  "question": "Why does offset pagination break and how does cursor pagination fix it?",
+  "key_points": [
+   "inserts/deletes shift pages",
+   "deep offsets are slow",
+   "keyset on a stable sort key",
+   "opaque cursor tokens"
+  ]
+ },
+ {
+  "id": "a6",
+  "track": "api",
+  "topic": "Reliability",
+  "level": 2,
+  "question": "How do idempotency keys work for a POST that creates a payment?",
+  "key_points": [
+   "client-generated key",
+   "server stores key + request hash + response",
+   "replay returns same response",
+   "concurrent duplicates need locking",
+   "expiry"
+  ]
+ },
+ {
+  "id": "a7",
+  "track": "api",
+  "topic": "Security",
+  "level": 2,
+  "question": "API keys vs OAuth vs JWT: what problem does each solve?",
+  "key_points": [
+   "API key identifies a caller/app",
+   "OAuth delegates user authorization to third parties",
+   "JWT is a token format, not a protocol",
+   "revocation trade-offs"
+  ]
+ },
+ {
+  "id": "a8",
+  "track": "api",
+  "topic": "Security",
+  "level": 3,
+  "question": "What is PKCE and why do mobile apps need it?",
+  "key_points": [
+   "public clients can't keep secrets",
+   "code verifier/challenge",
+   "prevents authorization code interception"
+  ]
+ },
+ {
+  "id": "a9",
+  "track": "api",
+  "topic": "Versioning",
+  "level": 2,
+  "question": "How would you make a breaking change to a public API?",
+  "key_points": [
+   "avoid it (additive changes)",
+   "new version alongside old",
+   "deprecation/sunset headers",
+   "migration guide",
+   "telemetry on usage",
+   "long timeline"
+  ]
+ },
+ {
+  "id": "a10",
+  "track": "api",
+  "topic": "Styles",
+  "level": 2,
+  "question": "REST, GraphQL or gRPC: how do you choose?",
+  "key_points": [
+   "REST for public/simple",
+   "GraphQL for varied client data needs",
+   "gRPC for internal low-latency typed contracts and streaming",
+   "tooling and caching trade-offs"
+  ]
+ },
+ {
+  "id": "a11",
+  "track": "api",
+  "topic": "GraphQL",
+  "level": 3,
+  "question": "What is the N+1 problem in GraphQL and how do you fix it?",
+  "key_points": [
+   "resolver per item triggers a query each",
+   "batching with dataloaders",
+   "query cost limits"
+  ]
+ },
+ {
+  "id": "a12",
+  "track": "api",
+  "topic": "Real-time",
+  "level": 2,
+  "question": "WebSockets vs Server-Sent Events vs long polling?",
+  "key_points": [
+   "bidirectional vs server-to-client",
+   "SSE over plain HTTP with auto-reconnect",
+   "polling as fallback",
+   "load balancer and scaling concerns"
+  ]
+ },
+ {
+  "id": "a13",
+  "track": "api",
+  "topic": "Webhooks",
+  "level": 2,
+  "question": "How do you make webhooks secure and reliable?",
+  "key_points": [
+   "HMAC signatures with timestamp",
+   "replay window",
+   "retries with backoff",
+   "idempotent receivers",
+   "delivery logs and manual replay"
+  ]
+ },
+ {
+  "id": "a14",
+  "track": "api",
+  "topic": "Caching",
+  "level": 2,
+  "question": "How do ETags and Cache-Control work together?",
+  "key_points": [
+   "Cache-Control sets freshness",
+   "ETag validates with If-None-Match",
+   "304 Not Modified saves bandwidth",
+   "private vs public"
+  ]
+ },
+ {
+  "id": "a15",
+  "track": "api",
+  "topic": "Rate limits",
+  "level": 2,
+  "question": "How would you communicate and enforce rate limits to API customers?",
+  "key_points": [
+   "429 with Retry-After",
+   "RateLimit headers",
+   "per-key and per-endpoint",
+   "docs and dashboards",
+   "bursts"
+  ]
+ }
+]

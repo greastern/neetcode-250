@@ -1,0 +1,185 @@
+[
+ {
+  "id": "AI-01",
+  "kind": "ai-assisted",
+  "title": "Implement SHIP-201 (status transitions) with an AI assistant",
+  "brief": "Enforce legal shipment status moves in company/shipments: illegal moves return 409, unknown statuses 400, and the shipment stays unchanged. The tests are in ship201_test.go (flip the constant).",
+  "files": [
+   "company/shipments/store.go",
+   "company/shipments/handler.go",
+   "company/shipments/ship201_test.go"
+  ],
+  "hidden": "Good: plans the state machine first (a map of allowed moves), decides where validation lives, prompts AI for small pieces, runs the tests, catches AI forgetting the 400 vs 409 distinction or mutating state before validating. Bad: pastes the whole ticket and accepts code that changes status before checking.",
+  "minutes": 60
+ },
+ {
+  "id": "AI-02",
+  "kind": "ai-assisted",
+  "title": "Add Idempotency-Key support (SHIP-203) with an AI assistant",
+  "brief": "Make POST /shipments idempotent with an Idempotency-Key header (same key and body returns the original 201; same key with a different body returns 422).",
+  "files": [
+   "company/shipments/handler.go",
+   "company/shipments/ship203_test.go"
+  ],
+  "hidden": "Good: asks about concurrency of two requests with the same key, chooses a mutex or per-key lock, compares request bodies, considers expiry and memory. AI commonly forgets the different-body case and the race between check and create.",
+  "minutes": 60
+ },
+ {
+  "id": "AI-03",
+  "kind": "ai-assisted",
+  "title": "Token-bucket rate limiter (SHIP-301) with an AI assistant",
+  "brief": "Implement ratelimit.TokenBucket and the Middleware so the tests in ratelimit_test.go pass.",
+  "files": [
+   "company/shipments/ratelimit/ratelimit.go",
+   "company/shipments/ratelimit/ratelimit_test.go"
+  ],
+  "hidden": "Good: uses the injected clock, caps tokens at burst, uses a mutex, per-client map with its own lock. AI often uses time.Now directly (breaking tests) or forgets to cap refill.",
+  "minutes": 60
+ },
+ {
+  "id": "AI-04",
+  "kind": "ai-assisted",
+  "title": "Make StockLedger an actor (INV-202) with an AI assistant",
+  "brief": "Remove @unchecked Sendable from StockLedger in company/InventoryKit, make it safe for concurrent use, and fix call sites.",
+  "files": [
+   "company/InventoryKit/Sources/InventoryKit/StockLedger.swift"
+  ],
+  "hidden": "Good: explains why @unchecked Sendable was unsafe, converts to an actor, understands every call becomes async, discusses reentrancy. AI may suggest a DispatchQueue or NSLock: acceptable only if the candidate explains the trade-off.",
+  "minutes": 60
+ },
+ {
+  "id": "AI-05",
+  "kind": "ai-assisted",
+  "title": "Build a CSV import endpoint with an AI assistant",
+  "brief": "Add POST /shipments/import that accepts a CSV (origin,destination,weightKg), validates each row, creates valid shipments and returns per-row errors. Write the tests yourself.",
+  "files": [
+   "company/shipments/handler.go"
+  ],
+  "hidden": "Good: designs the response format first (partial success), streams with encoding/csv, limits body size, tests bad rows, decides transactional vs partial. AI often loads the whole file into memory and ignores validation of each row.",
+  "minutes": 60
+ },
+ {
+  "id": "DBG-01",
+  "kind": "debug",
+  "title": "Missing shipments when paging",
+  "brief": "Customers paging through /shipments with limit=2 see 4 of their 5 shipments.",
+  "files": [
+   "company/shipments/store.go",
+   "company/shipments/handler.go"
+  ],
+  "hidden": "Store.List increments offset when offset > 0 (\"skip the last item of the previous page\"), so page 2 starts one item late and an item is skipped. Fix: remove the increment; regression test paging through all pages.",
+  "minutes": 45
+ },
+ {
+  "id": "DBG-02",
+  "kind": "debug",
+  "title": "On-call is paged for 500s on GET /shipments/{id}",
+  "brief": "Monitoring shows a steady stream of 500 errors from GET /shipments/{id}. The database is healthy.",
+  "files": [
+   "company/shipments/handler.go",
+   "company/shipments/store.go"
+  ],
+  "hidden": "handler.get maps every error, including the wrapped ErrNotFound, to 500. Fix: errors.Is(err, ErrNotFound) -> 404. Test for unknown IDs.",
+  "minutes": 45
+ },
+ {
+  "id": "DBG-03",
+  "kind": "debug",
+  "title": "Rare crashes under load",
+  "brief": "Under load testing the service very occasionally crashes or reports a wrong total count. It never happens in unit tests.",
+  "files": [
+   "company/shipments/store.go"
+  ],
+  "hidden": "Store.Count reads len(s.order) without holding the lock while Create appends under the lock: a data race. go test -race finds it. Fix: RLock in Count.",
+  "minutes": 45
+ },
+ {
+  "id": "DBG-04",
+  "kind": "debug",
+  "title": "Customers charged a cent less",
+  "brief": "Some customers are charged one cent less than the cart shows, e.g. $3.38 for $3.39.",
+  "files": [
+   "company/InventoryKit/Sources/InventoryKit/Money.swift",
+   "company/InventoryKit/Sources/InventoryKit/Cart.swift"
+  ],
+  "hidden": "Money stores Double and cents truncates with Int(dollars*100): 1.13*3*100 = 338.999... -> 338. Fix: integer cents (or Decimal) end to end, or round at the boundary with a stated policy.",
+  "minutes": 45
+ },
+ {
+  "id": "DBG-05",
+  "kind": "debug",
+  "title": "Cancel does not undo cart edits",
+  "brief": "Users edit their cart, tap Cancel, and their edits are still there.",
+  "files": [
+   "company/InventoryKit/Sources/InventoryKit/Cart.swift"
+  ],
+  "hidden": "CartLine is a class, so Cart.copy() copies references and both carts share line objects. Fix: make CartLine a struct (value semantics) and mutate by index.",
+  "minutes": 45
+ },
+ {
+  "id": "DBG-06",
+  "kind": "debug",
+  "title": "A typo shows as out of stock",
+  "brief": "A buyer typed a wrong SKU, saw \"0 in stock\", and reordered 400 units already on hand.",
+  "files": [
+   "company/InventoryKit/Sources/InventoryKit/Inventory.swift"
+  ],
+  "hidden": "quantity(of:) is declared throws but returns onHand[sku] ?? 0 for any SKU. Fix: throw InventoryError.unknownSKU when the SKU is not in the catalog.",
+  "minutes": 45
+ },
+ {
+  "id": "IOS-01",
+  "kind": "frontend-build",
+  "title": "Shipment list screen",
+  "brief": "Build a SwiftUI screen listing shipments from a ShipmentsAPI protocol (fake data is fine): loading, empty, error-with-retry states, pull to refresh, and a status badge per row.",
+  "files": [
+   "company/DispatchApp"
+  ],
+  "hidden": "Good: an @Observable view model owning a state enum (loading/loaded/empty/failed), the API injected through a protocol, .task for loading, .refreshable, accessible badge labels. Bad: network calls inside the view body, booleans for each state.",
+  "minutes": 60
+ },
+ {
+  "id": "IOS-02",
+  "kind": "frontend-build",
+  "title": "Shipment detail with status timeline",
+  "brief": "Build a detail screen showing a shipment's route and a vertical status timeline; allow advancing status with a confirmation dialog.",
+  "files": [
+   "company/DispatchApp"
+  ],
+  "hidden": "Good: timeline derived from data, not hard-coded; optimistic update with rollback on failure; confirmationDialog; Dynamic Type works.",
+  "minutes": 60
+ },
+ {
+  "id": "IOS-03",
+  "kind": "frontend-build",
+  "title": "Search with debounce",
+  "brief": "Add search by destination to the list with a 300 ms debounce and cancellation of stale requests.",
+  "files": [
+   "company/DispatchApp"
+  ],
+  "hidden": "Good: .task(id: query) or a Task cancelled on change; sleep for debounce; stale results never overwrite newer ones; empty query shows all.",
+  "minutes": 45
+ },
+ {
+  "id": "IOS-04",
+  "kind": "frontend-build",
+  "title": "New shipment form",
+  "brief": "Build a form to create a shipment: origin, destination, weight; inline validation; disabled submit until valid; error from server shown.",
+  "files": [
+   "company/DispatchApp"
+  ],
+  "hidden": "Good: validation as pure functions tested separately; focus management; keyboard types; submit state prevents double taps.",
+  "minutes": 45
+ },
+ {
+  "id": "IOS-05",
+  "kind": "frontend-build",
+  "title": "Offline banner and cached list",
+  "brief": "Show the last loaded list when offline, with a banner saying when it was last updated.",
+  "files": [
+   "company/DispatchApp"
+  ],
+  "hidden": "Good: persists Codable snapshot to disk; NWPathMonitor or error-based detection; clear stale indicator; no blocking main thread on disk IO.",
+  "minutes": 60
+ }
+]

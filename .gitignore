@@ -1,6 +1,5 @@
 # leetgo credentials (never commit these)
-.leetgo/cookies.json
-.leetgo/session.json
+.leetgo/
 
 # Videos — never push to GitHub
 *.mp4
@@ -19,28 +18,17 @@ neetcode-videos/
 *.test
 *.out
 
-# Java
-*.class
-*.jar
-*.war
-target/
-.gradle/
-build/
-out/
-
-# Swift
+# Swift / Xcode
 .build/
-*.xcodeproj
-*.xcworkspace
 .swiftpm/
+*.xcodeproj/
+xcuserdata/
 DerivedData/
 
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
+# Fine-tuning exports (regenerate with go run ./ai export)
+interviews/train/
 
-# IDE
+# macOS / IDE
+.DS_Store
 .idea/
-.vscode/settings.json
-*.iml
+!.run/

@@ -1,0 +1,285 @@
+[
+ {
+  "id": "tell-me",
+  "competency": "introduction",
+  "question": "Tell me about yourself and why you are looking for this role.",
+  "followups": [
+   "Why now?",
+   "What do you want to be doing in three years?",
+   "What is the thing you are proudest of building?"
+  ],
+  "good": [
+   "90-second arc: past, present, why this role",
+   "one concrete accomplishment with a number",
+   "ties background to the job"
+  ]
+ },
+ {
+  "id": "own-1",
+  "competency": "ownership",
+  "question": "Tell me about a time you took ownership of a problem that was not strictly yours.",
+  "followups": [
+   "Why did you decide it was yours to fix?",
+   "What did it cost you?",
+   "What happened after?"
+  ],
+  "good": [
+   "personal decision to act",
+   "concrete steps",
+   "measurable outcome",
+   "follow-through"
+  ]
+ },
+ {
+  "id": "own-2",
+  "competency": "ownership",
+  "question": "Describe a project you drove from idea to delivery.",
+  "followups": [
+   "What did you cut to ship?",
+   "How did you know it worked?",
+   "What would you do differently?"
+  ],
+  "good": [
+   "scope decisions",
+   "metrics of success",
+   "trade-offs made deliberately"
+  ]
+ },
+ {
+  "id": "fail-1",
+  "competency": "failure",
+  "question": "Tell me about a time something you built failed in production or in front of a client.",
+  "followups": [
+   "How did you find out?",
+   "What did you do in the first hour?",
+   "What did you change so it would not happen again?"
+  ],
+  "good": [
+   "owns the mistake",
+   "calm incident handling",
+   "systemic fix (tests, monitoring, process)"
+  ]
+ },
+ {
+  "id": "fail-2",
+  "competency": "failure",
+  "question": "Tell me about a time you missed a deadline.",
+  "followups": [
+   "When did you know you would miss it?",
+   "Who did you tell, and when?",
+   "What did you learn about estimating?"
+  ],
+  "good": [
+   "early communication",
+   "re-planning",
+   "honest lesson"
+  ]
+ },
+ {
+  "id": "conf-1",
+  "competency": "conflict",
+  "question": "Tell me about a disagreement with a teammate about a technical decision.",
+  "followups": [
+   "What was their strongest argument?",
+   "How was it resolved?",
+   "Would you decide the same way today?"
+  ],
+  "good": [
+   "steelmans the other side",
+   "data over opinion",
+   "disagree and commit"
+  ]
+ },
+ {
+  "id": "conf-2",
+  "competency": "conflict",
+  "question": "Tell me about a time you disagreed with your manager or a client.",
+  "followups": [
+   "How did you raise it?",
+   "What did you do once a decision was made?"
+  ],
+  "good": [
+   "respectful escalation",
+   "commitment after the decision",
+   "relationship preserved"
+  ]
+ },
+ {
+  "id": "amb-1",
+  "competency": "ambiguity",
+  "question": "Tell me about a time you had to deliver with unclear requirements.",
+  "followups": [
+   "What assumptions did you make?",
+   "How did you validate them?",
+   "What changed along the way?"
+  ],
+  "good": [
+   "clarifying questions",
+   "smallest useful version",
+   "iterating on feedback"
+  ]
+ },
+ {
+  "id": "learn-1",
+  "competency": "learning",
+  "question": "Tell me about a time you had to learn a new technology quickly to get something done.",
+  "followups": [
+   "How did you decide what to learn first?",
+   "How did you know you were ready?"
+  ],
+  "good": [
+   "structured learning",
+   "shipping while learning",
+   "asks for help effectively"
+  ]
+ },
+ {
+  "id": "cust-1",
+  "competency": "customer focus",
+  "question": "Tell me about a time you went out of your way for a user or customer.",
+  "followups": [
+   "How did you know what they needed?",
+   "What did it change for them?"
+  ],
+  "good": [
+   "understands the real need",
+   "measurable improvement",
+   "balances against other priorities"
+  ]
+ },
+ {
+  "id": "prio-1",
+  "competency": "prioritization",
+  "question": "Tell me about a time you had too much to do. How did you decide what to drop?",
+  "followups": [
+   "Who did you tell?",
+   "What happened to the dropped work?"
+  ],
+  "good": [
+   "explicit criteria",
+   "communication",
+   "owning consequences"
+  ]
+ },
+ {
+  "id": "lead-1",
+  "competency": "leadership",
+  "question": "Tell me about a time you led a group without formal authority.",
+  "followups": [
+   "How did you get people to follow?",
+   "What went wrong?"
+  ],
+  "good": [
+   "influence through clarity and credibility",
+   "handling resistance",
+   "credit to others"
+  ]
+ },
+ {
+  "id": "ment-1",
+  "competency": "mentoring",
+  "question": "Tell me about a time you helped someone else get better.",
+  "followups": [
+   "What did you do specifically?",
+   "How did you know it worked?"
+  ],
+  "good": [
+   "specific coaching actions",
+   "evidence of their growth"
+  ]
+ },
+ {
+  "id": "tech-1",
+  "competency": "technical judgment",
+  "question": "Tell me about the hardest technical problem you have solved.",
+  "followups": [
+   "Why was it hard?",
+   "What options did you rule out?",
+   "How do you know your fix was right?"
+  ],
+  "good": [
+   "depth",
+   "alternatives considered",
+   "verification"
+  ]
+ },
+ {
+  "id": "tech-2",
+  "competency": "technical judgment",
+  "question": "Tell me about a time you chose a simpler solution over a more impressive one.",
+  "followups": [
+   "What was the risk of the simple option?",
+   "How did it age?"
+  ],
+  "good": [
+   "pragmatism",
+   "reasoning about maintenance and cost"
+  ]
+ },
+ {
+  "id": "press-1",
+  "competency": "pressure",
+  "question": "Tell me about a time you had to perform under live pressure (an outage, a live event, a demo).",
+  "followups": [
+   "What did you prioritise in the moment?",
+   "What did you prepare beforehand that saved you?"
+  ],
+  "good": [
+   "calm triage",
+   "preparation and redundancy",
+   "post-mortem"
+  ]
+ },
+ {
+  "id": "why-co",
+  "competency": "motivation",
+  "question": "Why this company, and why this team?",
+  "followups": [
+   "What do you know about our product?",
+   "What would make you leave?"
+  ],
+  "good": [
+   "specific knowledge of the product",
+   "honest motivations"
+  ]
+ },
+ {
+  "id": "feedback-1",
+  "competency": "feedback",
+  "question": "Tell me about the toughest feedback you have received.",
+  "followups": [
+   "What did you change?",
+   "How do you ask for feedback now?"
+  ],
+  "good": [
+   "non-defensive",
+   "concrete behaviour change"
+  ]
+ },
+ {
+  "id": "scope-1",
+  "competency": "impact",
+  "question": "What is the biggest impact you have had, in numbers?",
+  "followups": [
+   "How much of it was you?",
+   "How did you measure it?"
+  ],
+  "good": [
+   "quantified impact",
+   "clear personal contribution"
+  ]
+ },
+ {
+  "id": "ai-1",
+  "competency": "working with AI",
+  "question": "How do you use AI tools in your engineering work, and where do you not trust them?",
+  "followups": [
+   "Tell me about a time an AI tool gave you wrong code. How did you catch it?"
+  ],
+  "good": [
+   "specific workflows",
+   "verification habits",
+   "understands limits"
+  ]
+ }
+]

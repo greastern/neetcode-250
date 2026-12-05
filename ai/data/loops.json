@@ -1,0 +1,78 @@
+[
+ {
+  "id": "phone-screen",
+  "name": "Phone screen",
+  "note": "One coding round, 45 minutes. The most common first technical step.",
+  "rounds": [
+   "coding"
+  ]
+ },
+ {
+  "id": "bigtech",
+  "name": "Big-tech onsite (2026 format)",
+  "note": "Two coding rounds (one AI-free, one AI-assisted), system design, behavioral. Meta and Google now include AI-assisted or code-comprehension rounds.",
+  "rounds": [
+   "coding",
+   "ai-assisted",
+   "design",
+   "behavioral"
+  ]
+ },
+ {
+  "id": "backend",
+  "name": "Back end engineer onsite",
+  "note": "Coding, debugging in a codebase, system design, back end deep-dive, behavioral.",
+  "rounds": [
+   "coding",
+   "debug",
+   "design",
+   "domain-backend",
+   "behavioral"
+  ]
+ },
+ {
+  "id": "startup",
+  "name": "NYC startup loop",
+  "note": "Practical rounds over puzzles: debugging, AI-assisted feature work, a lighter design, culture and ownership.",
+  "rounds": [
+   "debug",
+   "ai-assisted",
+   "design",
+   "behavioral"
+  ]
+ },
+ {
+  "id": "ios",
+  "name": "iOS engineer onsite",
+  "note": "Coding, live SwiftUI build, mobile system design, Swift deep-dive, behavioral.",
+  "rounds": [
+   "coding",
+   "ios-build",
+   "design-frontend",
+   "domain-ios",
+   "behavioral"
+  ]
+ },
+ {
+  "id": "senior",
+  "name": "Senior loop",
+  "note": "Hard coding, two design rounds (one low-level), behavioral with leadership focus.",
+  "rounds": [
+   "coding-hard",
+   "design",
+   "lld",
+   "behavioral"
+  ]
+ },
+ {
+  "id": "api",
+  "name": "API-focused back end loop",
+  "note": "Practical API rounds: design an API, a deep-dive, debugging a service, coding.",
+  "rounds": [
+   "coding",
+   "design-api",
+   "domain-api",
+   "debug"
+  ]
+ }
+]

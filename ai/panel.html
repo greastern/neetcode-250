@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach</title>
+<style>
+  :root {
+    --bg: #0f1216; --panel: #161a20; --raise: #1d222a; --line: #2a313b;
+    --text: #e6e9ee; --muted: #9aa4b2; --accent: #4fd1c5; --accent-ink: #062a27;
+    --good: #48bb78; --bad: #f56565; --warn: #ecc94b;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header a { color: var(--text); text-decoration: none; }
+  header a:hover { text-decoration: underline; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--raise); color: var(--muted); white-space: nowrap; }
+  .Easy { color: #68d391; } .Medium { color: var(--warn); } .Hard { color: var(--bad); }
+  .spacer { flex: 1; }
+  .timer { font-family: var(--mono); color: var(--muted); }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; background: transparent; }
+  .seg button.on { background: var(--accent); color: var(--accent-ink); }
+  button { background: var(--raise); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 12px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  main { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.1fr); height: calc(100% - 53px); }
+  .col { display: flex; flex-direction: column; min-height: 0; }
+  .left { border-right: 1px solid var(--line); }
+  .tabs { display: flex; gap: 4px; padding: 8px 12px 0; }
+  .tabs button { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; color: var(--muted); }
+  .tabs button.on { color: var(--text); background: var(--panel); }
+  .pane { flex: 1; overflow: auto; padding: 14px 16px; background: var(--panel); border-top: 1px solid var(--line); }
+  .pane pre, .msg pre { font-family: var(--mono); font-size: 12.5px; background: #0b0e12; border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px; overflow: auto; white-space: pre; }
+  .statement { white-space: pre-wrap; }
+  .runbar { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--panel); align-items: center; }
+  .verdict { font-weight: 600; }
+  .verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
+  .chat { flex: 1; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 92%; padding: 10px 12px; border-radius: 12px; background: var(--raise); white-space: pre-wrap; word-wrap: break-word; }
+  .msg.you { align-self: flex-end; background: #1f3b3a; }
+  .msg.system { max-width: 100%; background: #14181e; border: 1px solid var(--line); }
+  .msg a { color: var(--accent); }
+  .who { font-size: 11px; color: var(--muted); margin-bottom: 2px; text-transform: uppercase; letter-spacing: .04em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--line); }
+  .chips button { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; }
+  .composer { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--panel); }
+  .composer textarea { flex: 1; resize: none; height: 44px; background: var(--bg); color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px; font: inherit; }
+  .mic { width: 44px; height: 44px; border-radius: 50%; padding: 0; font-size: 18px; }
+  .mic.live { background: var(--bad); border-color: var(--bad); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(245,101,101,.25); } }
+  .toggles { display: flex; gap: 12px; padding: 0 12px 10px; color: var(--muted); font-size: 12.5px; background: var(--panel); }
+  .toggles label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .empty { color: var(--muted); padding: 24px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .card { background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .card b { display: block; font-size: 20px; }
+  .card span { color: var(--muted); font-size: 12px; }
+  .bar { display: grid; grid-template-columns: 150px 1fr 70px; gap: 8px; align-items: center; margin: 4px 0; font-size: 12.5px; }
+  .bar .track { height: 8px; background: var(--raise); border-radius: 4px; overflow: hidden; }
+  .bar .fill { height: 100%; background: var(--accent); }
+  .bar.locked { opacity: .45; }
+  h3 { font-size: 13px; margin: 16px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .interim { color: var(--muted); font-style: italic; padding: 0 16px 6px; min-height: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Waiting for you to open a problem…</h1>
+  <span class="tag" id="diff"></span><span class="tag" id="pattern"></span><span class="tag" id="lang"></span>
+  <span class="spacer"></span>
+  <span class="timer" id="timer"></span>
+  <div class="seg" role="group" aria-label="Mode">
+    <button id="m-coach" class="on">Coach</button>
+    <button id="m-interview">Interview</button>
+  </div>
+</header>
+<main>
+  <section class="col left">
+    <div class="tabs">
+      <button data-tab="problem" class="on">Problem</button>
+      <button data-tab="code">My code</button>
+      <button data-tab="result">Result</button>
+      <button data-tab="progress">Progress</button>
+    </div>
+    <div class="pane" id="pane"></div>
+    <div class="runbar">
+      <button id="run-local">Run tests</button>
+      <button id="run-remote">Run on LeetCode</button>
+      <button id="submit" class="primary">Submit</button>
+      <span class="verdict" id="verdict"></span>
+    </div>
+  </section>
+  <section class="col">
+    <div class="chat" id="chat"><div class="empty">Save your solution file in GoLand or Xcode and I'll pick it up. Then talk to me: press the mic or type.</div></div>
+    <div class="interim" id="interim"></div>
+    <div class="chips" id="chips"></div>
+    <div class="composer">
+      <button class="mic" id="mic" title="Talk (click to start and stop)">🎙</button>
+      <textarea id="input" placeholder="Talk through your approach… (Enter to send, Shift+Enter for a new line)"></textarea>
+      <button id="send">Send</button>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="speak"> Read replies aloud</label>
+      <label><input type="checkbox" id="handsfree"> Hands-free (listen continuously)</label>
+      <label><input type="checkbox" id="react" checked> Coach reacts to test results</label>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let mode = "coach", tab = "problem", state = {}, key = null, started = {}, busy = false;
+
+const CHIPS = {
+  coach: [["hint","Hint"],["simpler","Explain simpler"],["complexity","My complexity?"],["review","Review my code"],
+          ["resources","Video & reading"],["similar","Similar problem"],["end","Finish & debrief"]],
+  interview: [["hint","Ask for a hint"],["end","End & grade"]],
+};
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function md(s) {
+  const parts = s.split(/```(\w*)\n?([\s\S]*?)```/g);
+  let html = "";
+  for (let i = 0; i < parts.length; i++) {
+    if (i % 3 === 0) {
+      html += esc(parts[i])
+        .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+    } else if (i % 3 === 2) {
+      html += "<pre>" + esc(parts[i]) + "</pre>";
+    }
+  }
+  return html;
+}
+
+function addMsg(who, text) {
+  const chat = $("chat");
+  if (chat.querySelector(".empty")) chat.innerHTML = "";
+  const el = document.createElement("div");
+  el.className = "msg " + (who === "you" ? "you" : who === "system" ? "system" : "");
+  el.innerHTML = '<div class="who">' + esc(who) + '</div><div class="body"></div>';
+  el.querySelector(".body").innerHTML = md(text);
+  chat.appendChild(el);
+  chat.scrollTop = chat.scrollHeight;
+  return el;
+}
+
+function renderChips() {
+  $("chips").innerHTML = "";
+  for (const [kind, label] of CHIPS[mode]) {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.onclick = () => talk("", kind);
+    $("chips").appendChild(b);
+  }
+}
+
+function renderPane() {
+  const p = state.problem;
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  if (!p) { $("pane").innerHTML = '<div class="empty">' + esc(state.error || "No problem yet.") + "</div>"; return; }
+  if (tab === "problem") {
+    const st = p.statement || "No statement saved locally. Open it on LeetCode: " + (p.item ? p.item.url : "");
+    $("pane").innerHTML = '<div class="statement">' + md(st) + "</div>";
+  } else if (tab === "code") {
+    $("pane").innerHTML = '<div class="who">' + esc(p.current.file) + "</div><pre>" + esc(p.code || "") + "</pre>";
+  } else if (tab === "progress") {
+    renderProgress();
+  } else {
+    const lr = state.lastRun;
+    $("pane").innerHTML = lr ? "<pre>" + esc(lr.verdict.command + "\n\n" + lr.verdict.output) + "</pre>" : '<div class="empty">No runs yet.</div>';
+  }
+}
+
+function renderHeader() {
+  const p = state.problem;
+  if (!p) return;
+  const it = p.item;
+  $("title").innerHTML = it ? '<a href="' + it.url + '" target="_blank">' + it.number + ". " + esc(it.title) + "</a>"
+                            : "Problem " + p.current.number;
+  $("diff").textContent = it ? it.difficulty : ""; $("diff").className = "tag " + (it ? it.difficulty : "");
+  $("pattern").textContent = p.pattern || "";
+  $("lang").textContent = (p.current.lang === "swift" ? "Swift" : "Go") + (p.current.source === "variant" ? " · variant" : "");
+  const lr = state.lastRun;
+  if (lr && lr.problem && lr.problem.number === p.current.number) {
+    const v = lr.verdict;
+    $("verdict").textContent = (v.passed ? "✅ " : "❌ ") + v.status;
+    $("verdict").className = "verdict " + (v.passed ? "ok" : "no");
+  } else { $("verdict").textContent = ""; }
+}
+
+function tick() {
+  if (state.elapsed == null) { $("timer").textContent = ""; return; }
+  state.elapsed += 1;
+  const m = Math.floor(state.elapsed / 60), s = Math.floor(state.elapsed % 60);
+  $("timer").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0") + (state.minutes ? " / " + state.minutes + ":00" : "");
+}
+setInterval(tick, 1000);
+
+let progress = null;
+async function renderProgress() {
+  if (!progress) { $("pane").innerHTML = '<div class="empty">Loading…</div>'; }
+  try { progress = await (await fetch("/api/progress")).json(); } catch (e) { return; }
+  if (tab !== "progress") return;
+  const p = progress;
+  const card = (v, l) => '<div class="card"><b>' + v + "</b><span>" + l + "</span></div>";
+  let h = '<div class="cards">' + card(p.day + " / " + p.planDays, "plan day") + card(p.solved + " / " + p.totalProblems, "problems solved") +
+    card(p.streak + " 🔥", "day streak") + card(Math.round(p.cleanRate * 100) + "%", "clean solves (last 20)") +
+    card(p.minutes7, "minutes this week") + card(p.goAttempts + " · " + p.swiftAttempts, "Go · Swift attempts") + "</div>";
+  h += '<button id="review-btn" class="primary">Weekly review with the AI</button>';
+  if (p.weak && p.weak.length) h += "<h3>Weakest</h3>" + esc(p.weak.join(" · "));
+  if (p.focus && p.focus.length) h += "<h3>This week's focus</h3>" + esc(p.focus.join(" · "));
+  h += "<h3>Patterns (rating)</h3>";
+  for (const s of p.patterns) {
+    const pct = Math.max(0, Math.min(100, (s.rating - 800) / 10));
+    h += '<div class="bar' + (s.unlocked ? "" : " locked") + '"><span>' + esc(s.name) + '</span><div class="track"><div class="fill" style="width:' + pct +
+      '%"></div></div><span>' + Math.round(s.rating) + " · " + s.solved + "/" + s.total + "</span></div>";
+  }
+  if (p.recentMisses && p.recentMisses.length) {
+    h += "<h3>Recent misses</h3>";
+    for (const m of p.recentMisses) h += "<div>" + m.number + ". " + esc(m.title) + " — " + m.outcome + " (" + m.when + ")" + (m.lesson ? '<br><span style="color:var(--muted)">' + esc(m.lesson) + "</span>" : "") + "</div>";
+  }
+  if (p.interviews) {
+    h += "<h3>Mock interviews (" + p.interviews + ")</h3>";
+    h += esc(Object.entries(p.interviewPass || {}).map(([k, v]) => k + " " + v + " passed").join(" · "));
+    if (p.commonCaps && p.commonCaps.length) h += '<br><span style="color:var(--muted)">Keeps costing you: ' + esc(p.commonCaps.join("; ")) + "</span>";
+  }
+  $("pane").innerHTML = h;
+  $("review-btn").onclick = async () => {
+    $("review-btn").disabled = true; $("review-btn").textContent = "The AI is reading your history…";
+    const r = await (await fetch("/api/review", { method: "POST" })).json();
+    addMsg("system", r.review); progress = null; renderProgress();
+  };
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/state?mode=" + mode);
+    state = await r.json();
+  } catch (e) { return; }
+  renderHeader(); if (tab !== "progress" && (tab !== "code" || !document.querySelector(".pane pre:hover"))) renderPane();
+  const p = state.problem;
+  const k = p ? [p.current.source, p.current.number, p.current.lang, mode].join("/") : null;
+  if (k && k !== key) {
+    key = k;
+    $("chat").innerHTML = "";
+    for (const m of (state.chat || [])) addMsg(m.who, m.text);
+    if (!(state.chat || []).length && !started[k]) { started[k] = true; talk("", "start"); }
+  }
+}
+setInterval(poll, 2000);
+
+async function talk(text, kind = "say") {
+  if (busy) return;
+  if (kind === "say" && !text.trim()) return;
+  busy = true; $("send").disabled = true;
+  const shown = { say: text, hint: "Can I get a hint?", simpler: "Explain that more simply.", complexity: "What's the complexity of my code?",
+                  review: "Review my code.", resources: "Send me something to watch or read.", similar: "Give me a similar problem.",
+                  end: mode === "interview" ? "I'm done. Grade me." : "I'm done. Debrief me." }[kind];
+  if (shown) addMsg("you", shown);
+  const el = addMsg(mode === "interview" ? "interviewer" : "coach", "…");
+  let full = "";
+  try {
+    const r = await fetch("/api/say", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, kind, mode }) });
+    if (!r.ok) { full = await r.text(); }
+    else {
+      const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let i;
+        while ((i = buf.indexOf("\n\n")) >= 0) {
+          const line = buf.slice(0, i).replace(/^data: /, ""); buf = buf.slice(i + 2);
+          if (!line) continue;
+          const ev = JSON.parse(line);
+          if (ev.kind === "text") { full += ev.text; el.querySelector(".body").innerHTML = md(full); $("chat").scrollTop = $("chat").scrollHeight; }
+          if (ev.kind === "error") { full += "\n⚠ " + ev.text; el.querySelector(".body").innerHTML = md(full); }
+        }
+      }
+    }
+  } catch (e) { full += "\n⚠ " + e; }
+  if (kind === "end") el.className = "msg system";
+  el.querySelector(".body").innerHTML = md(full || "(no reply)");
+  busy = false; $("send").disabled = false;
+  if ($("speak").checked && kind !== "end") speak(full);
+}
+
+async function run(m) {
+  ["run-local","run-remote","submit"].forEach(id => $(id).disabled = true);
+  $("verdict").textContent = m === "submit" ? "Submitting…" : "Running…"; $("verdict").className = "verdict";
+  try { await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: m }) }); } catch (e) {}
+  ["run-local","run-remote","submit"].forEach(id => $(id).disabled = false);
+  await poll(); tab = "result"; renderPane();
+  if ($("react").checked) talk("", "run-result");
+}
+$("run-local").onclick = () => run("local");
+$("run-remote").onclick = () => run("remote");
+$("submit").onclick = () => run("submit");
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { tab = b.dataset.tab; renderPane(); });
+function setMode(m) {
+  if (m === mode) return;
+  if (m === "interview" && !confirm("Start a strict mock interview on this problem? The interviewer won't help you, and you'll get a pass/fail grade at the end.")) return;
+  mode = m; $("m-coach").classList.toggle("on", m === "coach"); $("m-interview").classList.toggle("on", m === "interview");
+  key = null; renderChips(); poll();
+}
+$("m-coach").onclick = () => setMode("coach");
+$("m-interview").onclick = () => setMode("interview");
+$("send").onclick = () => { const t = $("input").value; $("input").value = ""; talk(t); };
+$("input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("send").click(); } });
+
+// ---- voice ----
+let speaking = false;
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  const plain = text.replace(/```[\s\S]*?```/g, " (code on screen) ").replace(/https?:\/\/\S+/g, " link on screen ")
+                    .replace(/[*`#]/g, "").slice(0, 1200);
+  const u = new SpeechSynthesisUtterance(plain);
+  const voices = speechSynthesis.getVoices();
+  u.voice = voices.find(v => /Samantha|Daniel|Ava|Zoe|Google US English/.test(v.name)) || voices.find(v => v.lang.startsWith("en")) || null;
+  u.rate = 1.05;
+  u.onstart = () => { speaking = true; if (rec && listening) rec.stop(); };
+  u.onend = () => { speaking = false; if ($("handsfree").checked) startListening(); };
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false, pending = "", silence = null;
+if (!SR) { $("mic").disabled = true; $("mic").title = "Voice input needs Chrome or Safari"; }
+function startListening() {
+  if (!SR || listening || speaking) return;
+  rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = true;
+  rec.onresult = (e) => {
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) pending += e.results[i][0].transcript + " ";
+      else interim += e.results[i][0].transcript;
+    }
+    $("interim").textContent = (pending + interim).trim();
+    clearTimeout(silence);
+    silence = setTimeout(() => { if (pending.trim()) { const t = pending.trim(); pending = ""; $("interim").textContent = ""; talk(t); } }, 1600);
+  };
+  rec.onend = () => { listening = false; $("mic").classList.remove("live"); if ($("handsfree").checked && !speaking) setTimeout(startListening, 300); };
+  rec.onerror = () => { listening = false; $("mic").classList.remove("live"); };
+  rec.start(); listening = true; $("mic").classList.add("live");
+}
+function stopListening() { $("handsfree").checked = false; if (rec) rec.stop(); }
+$("mic").onclick = () => listening ? stopListening() : startListening();
+$("handsfree").onchange = () => $("handsfree").checked ? startListening() : stopListening();
+
+renderChips(); poll();
+</script>
+</body>
+</html>

@@ -1,0 +1,5024 @@
+{
+ "patterns": [
+  {
+   "id": "arrays-hashing",
+   "name": "Arrays & Hashing",
+   "prereqs": [],
+   "katTopic": "maps/dictionaries, counting, de-duplicating"
+  },
+  {
+   "id": "two-pointers",
+   "name": "Two Pointers",
+   "prereqs": [
+    "arrays-hashing"
+   ],
+   "katTopic": "index arithmetic, swapping in place, strings as bytes/characters"
+  },
+  {
+   "id": "stack",
+   "name": "Stack",
+   "prereqs": [
+    "arrays-hashing"
+   ],
+   "katTopic": "a generic Stack type (slices in Go, arrays in Swift)"
+  },
+  {
+   "id": "binary-search",
+   "name": "Binary Search",
+   "prereqs": [
+    "two-pointers"
+   ],
+   "katTopic": "lower bound without off-by-one errors"
+  },
+  {
+   "id": "sliding-window",
+   "name": "Sliding Window",
+   "prereqs": [
+    "two-pointers"
+   ],
+   "katTopic": "fixed-size window sums"
+  },
+  {
+   "id": "linked-list",
+   "name": "Linked List",
+   "prereqs": [
+    "two-pointers"
+   ],
+   "katTopic": "pointers/references, building and walking lists"
+  },
+  {
+   "id": "trees",
+   "name": "Trees",
+   "prereqs": [
+    "binary-search",
+    "linked-list"
+   ],
+   "katTopic": "recursion and BFS with a queue"
+  },
+  {
+   "id": "tries",
+   "name": "Tries",
+   "prereqs": [
+    "trees"
+   ],
+   "katTopic": "nested maps of children, prefix walk"
+  },
+  {
+   "id": "heap",
+   "name": "Heap / Priority Queue",
+   "prereqs": [
+    "trees"
+   ],
+   "katTopic": "container/heap in Go; hand-written MinHeap in Swift (Swift has no built-in heap)"
+  },
+  {
+   "id": "backtracking",
+   "name": "Backtracking",
+   "prereqs": [
+    "trees"
+   ],
+   "katTopic": "choose / explore / un-choose"
+  },
+  {
+   "id": "graphs",
+   "name": "Graphs",
+   "prereqs": [
+    "backtracking"
+   ],
+   "katTopic": "adjacency lists, BFS flood fill on a grid"
+  },
+  {
+   "id": "dp-1d",
+   "name": "1-D Dynamic Programming",
+   "prereqs": [
+    "backtracking"
+   ],
+   "katTopic": "memoization vs tabulation"
+  },
+  {
+   "id": "intervals",
+   "name": "Intervals",
+   "prereqs": [
+    "heap"
+   ],
+   "katTopic": "sorting by start, overlap test"
+  },
+  {
+   "id": "greedy",
+   "name": "Greedy",
+   "prereqs": [
+    "heap"
+   ],
+   "katTopic": "sort, then take the best local choice"
+  },
+  {
+   "id": "advanced-graphs",
+   "name": "Advanced Graphs",
+   "prereqs": [
+    "heap",
+    "graphs"
+   ],
+   "katTopic": "Dijkstra with a priority queue"
+  },
+  {
+   "id": "dp-2d",
+   "name": "2-D Dynamic Programming",
+   "prereqs": [
+    "graphs",
+    "dp-1d"
+   ],
+   "katTopic": "a 2-D table and its base cases"
+  },
+  {
+   "id": "bit-manipulation",
+   "name": "Bit Manipulation",
+   "prereqs": [
+    "dp-1d"
+   ],
+   "katTopic": "masks, shifts, popcount"
+  },
+  {
+   "id": "math-geometry",
+   "name": "Math & Geometry",
+   "prereqs": [
+    "bit-manipulation"
+   ],
+   "katTopic": "gcd, digit loops, matrix index tricks"
+  }
+ ],
+ "items": [
+  {
+   "id": "kata-arrays-hashing",
+   "kind": "kata",
+   "pattern": "arrays-hashing",
+   "title": "Arrays & Hashing kata: maps/dictionaries, counting, de-duplicating",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc1929",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 1929,
+   "title": "Concatenation of Array",
+   "slug": "concatenation-of-array",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/concatenation-of-array/"
+  },
+  {
+   "id": "lc217",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 217,
+   "title": "Contains Duplicate",
+   "slug": "contains-duplicate",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 969,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/contains-duplicate/"
+  },
+  {
+   "id": "lc242",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 242,
+   "title": "Valid Anagram",
+   "slug": "valid-anagram",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 988,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/valid-anagram/"
+  },
+  {
+   "id": "lc1",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 1,
+   "title": "Two Sum",
+   "slug": "two-sum",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1006,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/two-sum/"
+  },
+  {
+   "id": "lc14",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 14,
+   "title": "Longest Common Prefix",
+   "slug": "longest-common-prefix",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1025,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/longest-common-prefix/"
+  },
+  {
+   "id": "lc27",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 27,
+   "title": "Remove Element",
+   "slug": "remove-element",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1044,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/remove-element/"
+  },
+  {
+   "id": "lc169",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 169,
+   "title": "Majority Element",
+   "slug": "majority-element",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1062,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/majority-element/"
+  },
+  {
+   "id": "lc705",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 705,
+   "title": "Design HashSet",
+   "slug": "design-hashset",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1081,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/design-hashset/"
+  },
+  {
+   "id": "lc706",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 706,
+   "title": "Design HashMap",
+   "slug": "design-hashmap",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1100,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/design-hashmap/"
+  },
+  {
+   "id": "lc49",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 49,
+   "title": "Group Anagrams",
+   "slug": "group-anagrams",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/group-anagrams/"
+  },
+  {
+   "id": "lc912",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 912,
+   "title": "Sort an Array",
+   "slug": "sort-an-array",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1182,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/sort-an-array/"
+  },
+  {
+   "id": "lc75",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 75,
+   "title": "Sort Colors",
+   "slug": "sort-colors",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1214,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/sort-colors/"
+  },
+  {
+   "id": "lc347",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 347,
+   "title": "Top K Frequent Elements",
+   "slug": "top-k-frequent-elements",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1245,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+  },
+  {
+   "id": "lc271",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 271,
+   "title": "Encode and Decode Strings",
+   "slug": "encode-and-decode-strings",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1277,
+   "core": true,
+   "premium": true,
+   "url": "https://leetcode.com/problems/encode-and-decode-strings/"
+  },
+  {
+   "id": "lc304",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 304,
+   "title": "Range Sum Query 2D - Immutable",
+   "slug": "range-sum-query-2d-immutable",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1309,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/range-sum-query-2d-immutable/"
+  },
+  {
+   "id": "lc238",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 238,
+   "title": "Product of Array Except Self",
+   "slug": "product-of-array-except-self",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1341,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/product-of-array-except-self/"
+  },
+  {
+   "id": "lc36",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 36,
+   "title": "Valid Sudoku",
+   "slug": "valid-sudoku",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1373,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/valid-sudoku/"
+  },
+  {
+   "id": "lc128",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 128,
+   "title": "Longest Consecutive Sequence",
+   "slug": "longest-consecutive-sequence",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1405,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/longest-consecutive-sequence/"
+  },
+  {
+   "id": "lc122",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 122,
+   "title": "Best Time to Buy and Sell Stock II",
+   "slug": "best-time-to-buy-and-sell-stock-ii",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1436,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/"
+  },
+  {
+   "id": "lc229",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 229,
+   "title": "Majority Element II",
+   "slug": "majority-element-ii",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1468,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/majority-element-ii/"
+  },
+  {
+   "id": "lc560",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 560,
+   "title": "Subarray Sum Equals K",
+   "slug": "subarray-sum-equals-k",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/subarray-sum-equals-k/"
+  },
+  {
+   "id": "lc41",
+   "kind": "problem",
+   "pattern": "arrays-hashing",
+   "number": 41,
+   "title": "First Missing Positive",
+   "slug": "first-missing-positive",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/first-missing-positive/"
+  },
+  {
+   "id": "kata-two-pointers",
+   "kind": "kata",
+   "pattern": "two-pointers",
+   "title": "Two Pointers kata: index arithmetic, swapping in place, strings as bytes/characters",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc344",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 344,
+   "title": "Reverse String",
+   "slug": "reverse-string",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/reverse-string/"
+  },
+  {
+   "id": "lc125",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 125,
+   "title": "Valid Palindrome",
+   "slug": "valid-palindrome",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 980,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/valid-palindrome/"
+  },
+  {
+   "id": "lc680",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 680,
+   "title": "Valid Palindrome II",
+   "slug": "valid-palindrome-ii",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1010,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/valid-palindrome-ii/"
+  },
+  {
+   "id": "lc1768",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 1768,
+   "title": "Merge Strings Alternately",
+   "slug": "merge-strings-alternately",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1040,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/merge-strings-alternately/"
+  },
+  {
+   "id": "lc88",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 88,
+   "title": "Merge Sorted Array",
+   "slug": "merge-sorted-array",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1070,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/merge-sorted-array/"
+  },
+  {
+   "id": "lc26",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 26,
+   "title": "Remove Duplicates from Sorted Array",
+   "slug": "remove-duplicates-from-sorted-array",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1100,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"
+  },
+  {
+   "id": "lc167",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 167,
+   "title": "Two Sum II - Input Array Is Sorted",
+   "slug": "two-sum-ii-input-array-is-sorted",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+  },
+  {
+   "id": "lc15",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 15,
+   "title": "3Sum",
+   "slug": "3sum",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1220,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/3sum/"
+  },
+  {
+   "id": "lc18",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 18,
+   "title": "4Sum",
+   "slug": "4sum",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1290,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/4sum/"
+  },
+  {
+   "id": "lc189",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 189,
+   "title": "Rotate Array",
+   "slug": "rotate-array",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1360,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/rotate-array/"
+  },
+  {
+   "id": "lc11",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 11,
+   "title": "Container With Most Water",
+   "slug": "container-with-most-water",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1430,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/container-with-most-water/"
+  },
+  {
+   "id": "lc881",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 881,
+   "title": "Boats to Save People",
+   "slug": "boats-to-save-people",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/boats-to-save-people/"
+  },
+  {
+   "id": "lc42",
+   "kind": "problem",
+   "pattern": "two-pointers",
+   "number": 42,
+   "title": "Trapping Rain Water",
+   "slug": "trapping-rain-water",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/trapping-rain-water/"
+  },
+  {
+   "id": "kata-stack",
+   "kind": "kata",
+   "pattern": "stack",
+   "title": "Stack kata: a generic Stack type (slices in Go, arrays in Swift)",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc682",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 682,
+   "title": "Baseball Game",
+   "slug": "baseball-game",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/baseball-game/"
+  },
+  {
+   "id": "lc20",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 20,
+   "title": "Valid Parentheses",
+   "slug": "valid-parentheses",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1000,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/valid-parentheses/"
+  },
+  {
+   "id": "lc225",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 225,
+   "title": "Implement Stack using Queues",
+   "slug": "implement-stack-using-queues",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1050,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/implement-stack-using-queues/"
+  },
+  {
+   "id": "lc232",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 232,
+   "title": "Implement Queue using Stacks",
+   "slug": "implement-queue-using-stacks",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1100,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/implement-queue-using-stacks/"
+  },
+  {
+   "id": "lc155",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 155,
+   "title": "Min Stack",
+   "slug": "min-stack",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/min-stack/"
+  },
+  {
+   "id": "lc150",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 150,
+   "title": "Evaluate Reverse Polish Notation",
+   "slug": "evaluate-reverse-polish-notation",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1200,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
+  },
+  {
+   "id": "lc735",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 735,
+   "title": "Asteroid Collision",
+   "slug": "asteroid-collision",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1250,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/asteroid-collision/"
+  },
+  {
+   "id": "lc739",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 739,
+   "title": "Daily Temperatures",
+   "slug": "daily-temperatures",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1300,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/daily-temperatures/"
+  },
+  {
+   "id": "lc901",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 901,
+   "title": "Online Stock Span",
+   "slug": "online-stock-span",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1350,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/online-stock-span/"
+  },
+  {
+   "id": "lc853",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 853,
+   "title": "Car Fleet",
+   "slug": "car-fleet",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1400,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/car-fleet/"
+  },
+  {
+   "id": "lc71",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 71,
+   "title": "Simplify Path",
+   "slug": "simplify-path",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1450,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/simplify-path/"
+  },
+  {
+   "id": "lc394",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 394,
+   "title": "Decode String",
+   "slug": "decode-string",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/decode-string/"
+  },
+  {
+   "id": "lc895",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 895,
+   "title": "Maximum Frequency Stack",
+   "slug": "maximum-frequency-stack",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/maximum-frequency-stack/"
+  },
+  {
+   "id": "lc84",
+   "kind": "problem",
+   "pattern": "stack",
+   "number": 84,
+   "title": "Largest Rectangle in Histogram",
+   "slug": "largest-rectangle-in-histogram",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1800,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+  },
+  {
+   "id": "kata-binary-search",
+   "kind": "kata",
+   "pattern": "binary-search",
+   "title": "Binary Search kata: lower bound without off-by-one errors",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc704",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 704,
+   "title": "Binary Search",
+   "slug": "binary-search",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/binary-search/"
+  },
+  {
+   "id": "lc35",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 35,
+   "title": "Search Insert Position",
+   "slug": "search-insert-position",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1000,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/search-insert-position/"
+  },
+  {
+   "id": "lc374",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 374,
+   "title": "Guess Number Higher or Lower",
+   "slug": "guess-number-higher-or-lower",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1050,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/guess-number-higher-or-lower/"
+  },
+  {
+   "id": "lc69",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 69,
+   "title": "Sqrt(x)",
+   "slug": "sqrtx",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1100,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/sqrtx/"
+  },
+  {
+   "id": "lc74",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 74,
+   "title": "Search a 2D Matrix",
+   "slug": "search-a-2d-matrix",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/search-a-2d-matrix/"
+  },
+  {
+   "id": "lc875",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 875,
+   "title": "Koko Eating Bananas",
+   "slug": "koko-eating-bananas",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1208,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/koko-eating-bananas/"
+  },
+  {
+   "id": "lc1011",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 1011,
+   "title": "Capacity To Ship Packages Within D Days",
+   "slug": "capacity-to-ship-packages-within-d-days",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1267,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/"
+  },
+  {
+   "id": "lc153",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 153,
+   "title": "Find Minimum in Rotated Sorted Array",
+   "slug": "find-minimum-in-rotated-sorted-array",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1325,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"
+  },
+  {
+   "id": "lc33",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 33,
+   "title": "Search in Rotated Sorted Array",
+   "slug": "search-in-rotated-sorted-array",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1383,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+  },
+  {
+   "id": "lc81",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 81,
+   "title": "Search in Rotated Sorted Array II",
+   "slug": "search-in-rotated-sorted-array-ii",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1442,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/"
+  },
+  {
+   "id": "lc981",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 981,
+   "title": "Time Based Key-Value Store",
+   "slug": "time-based-key-value-store",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/time-based-key-value-store/"
+  },
+  {
+   "id": "lc410",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 410,
+   "title": "Split Array Largest Sum",
+   "slug": "split-array-largest-sum",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/split-array-largest-sum/"
+  },
+  {
+   "id": "lc4",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 4,
+   "title": "Median of Two Sorted Arrays",
+   "slug": "median-of-two-sorted-arrays",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1700,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+  },
+  {
+   "id": "lc1095",
+   "kind": "problem",
+   "pattern": "binary-search",
+   "number": 1095,
+   "title": "Find in Mountain Array",
+   "slug": "find-in-mountain-array",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1800,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/find-in-mountain-array/"
+  },
+  {
+   "id": "kata-sliding-window",
+   "kind": "kata",
+   "pattern": "sliding-window",
+   "title": "Sliding Window kata: fixed-size window sums",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc219",
+   "kind": "problem",
+   "pattern": "sliding-window",
+   "number": 219,
+   "title": "Contains Duplicate II",
+   "slug": "contains-duplicate-ii",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/contains-duplicate-ii/"
+  },
+  {
+   "id": "lc121",
+   "kind": "problem",
+   "pattern": "sliding-window",
+   "number": 121,
+   "title": "Best Time to Buy and Sell Stock",
+   "slug": "best-time-to-buy-and-sell-stock",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1100,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+  },
+  {
+   "id": "lc3",
+   "kind": "problem",
+   "pattern": "sliding-window",
+   "number": 3,
+   "title": "Longest Substring Without Repeating Characters",
+   "slug": "longest-substring-without-repeating-characters",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+  },
+  {
+   "id": "lc424",
+   "kind": "problem",
+   "pattern": "sliding-window",
+   "number": 424,
+   "title": "Longest Repeating Character Replacement",
+   "slug": "longest-repeating-character-replacement",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1238,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/longest-repeating-character-replacement/"
+  },
+  {
+   "id": "lc567",
+   "kind": "problem",
+   "pattern": "sliding-window",
+   "number": 567,
+   "title": "Permutation in String",
+   "slug": "permutation-in-string",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1325,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/permutation-in-string/"
+  },
+  {
+   "id": "lc209",
+   "kind": "problem",
+   "pattern": "sliding-window",
+   "number": 209,
+   "title": "Minimum Size Subarray Sum",
+   "slug": "minimum-size-subarray-sum",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1412,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/minimum-size-subarray-sum/"
+  },
+  {
+   "id": "lc658",
+   "kind": "problem",
+   "pattern": "sliding-window",
+   "number": 658,
+   "title": "Find K Closest Elements",
+   "slug": "find-k-closest-elements",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/find-k-closest-elements/"
+  },
+  {
+   "id": "lc76",
+   "kind": "problem",
+   "pattern": "sliding-window",
+   "number": 76,
+   "title": "Minimum Window Substring",
+   "slug": "minimum-window-substring",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/minimum-window-substring/"
+  },
+  {
+   "id": "lc239",
+   "kind": "problem",
+   "pattern": "sliding-window",
+   "number": 239,
+   "title": "Sliding Window Maximum",
+   "slug": "sliding-window-maximum",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1800,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/sliding-window-maximum/"
+  },
+  {
+   "id": "kata-linked-list",
+   "kind": "kata",
+   "pattern": "linked-list",
+   "title": "Linked List kata: pointers/references, building and walking lists",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc206",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 206,
+   "title": "Reverse Linked List",
+   "slug": "reverse-linked-list",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/reverse-linked-list/"
+  },
+  {
+   "id": "lc21",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 21,
+   "title": "Merge Two Sorted Lists",
+   "slug": "merge-two-sorted-lists",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1025,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+  },
+  {
+   "id": "lc141",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 141,
+   "title": "Linked List Cycle",
+   "slug": "linked-list-cycle",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1100,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/linked-list-cycle/"
+  },
+  {
+   "id": "lc143",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 143,
+   "title": "Reorder List",
+   "slug": "reorder-list",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/reorder-list/"
+  },
+  {
+   "id": "lc19",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 19,
+   "title": "Remove Nth Node From End of List",
+   "slug": "remove-nth-node-from-end-of-list",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1200,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
+  },
+  {
+   "id": "lc138",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 138,
+   "title": "Copy List with Random Pointer",
+   "slug": "copy-list-with-random-pointer",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1250,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/copy-list-with-random-pointer/"
+  },
+  {
+   "id": "lc2",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 2,
+   "title": "Add Two Numbers",
+   "slug": "add-two-numbers",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1300,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/add-two-numbers/"
+  },
+  {
+   "id": "lc287",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 287,
+   "title": "Find the Duplicate Number",
+   "slug": "find-the-duplicate-number",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1350,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/find-the-duplicate-number/"
+  },
+  {
+   "id": "lc92",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 92,
+   "title": "Reverse Linked List II",
+   "slug": "reverse-linked-list-ii",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1400,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/reverse-linked-list-ii/"
+  },
+  {
+   "id": "lc622",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 622,
+   "title": "Design Circular Queue",
+   "slug": "design-circular-queue",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1450,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/design-circular-queue/"
+  },
+  {
+   "id": "lc146",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 146,
+   "title": "LRU Cache",
+   "slug": "lru-cache",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/lru-cache/"
+  },
+  {
+   "id": "lc460",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 460,
+   "title": "LFU Cache",
+   "slug": "lfu-cache",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/lfu-cache/"
+  },
+  {
+   "id": "lc23",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 23,
+   "title": "Merge k Sorted Lists",
+   "slug": "merge-k-sorted-lists",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1700,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/merge-k-sorted-lists/"
+  },
+  {
+   "id": "lc25",
+   "kind": "problem",
+   "pattern": "linked-list",
+   "number": 25,
+   "title": "Reverse Nodes in k-Group",
+   "slug": "reverse-nodes-in-k-group",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1800,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/"
+  },
+  {
+   "id": "kata-trees",
+   "kind": "kata",
+   "pattern": "trees",
+   "title": "Trees kata: recursion and BFS with a queue",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc94",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 94,
+   "title": "Binary Tree Inorder Traversal",
+   "slug": "binary-tree-inorder-traversal",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/"
+  },
+  {
+   "id": "lc144",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 144,
+   "title": "Binary Tree Preorder Traversal",
+   "slug": "binary-tree-preorder-traversal",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 969,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/"
+  },
+  {
+   "id": "lc145",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 145,
+   "title": "Binary Tree Postorder Traversal",
+   "slug": "binary-tree-postorder-traversal",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 988,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/"
+  },
+  {
+   "id": "lc226",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 226,
+   "title": "Invert Binary Tree",
+   "slug": "invert-binary-tree",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1006,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/invert-binary-tree/"
+  },
+  {
+   "id": "lc104",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 104,
+   "title": "Maximum Depth of Binary Tree",
+   "slug": "maximum-depth-of-binary-tree",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1025,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+  },
+  {
+   "id": "lc543",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 543,
+   "title": "Diameter of Binary Tree",
+   "slug": "diameter-of-binary-tree",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1044,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/diameter-of-binary-tree/"
+  },
+  {
+   "id": "lc110",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 110,
+   "title": "Balanced Binary Tree",
+   "slug": "balanced-binary-tree",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1062,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/balanced-binary-tree/"
+  },
+  {
+   "id": "lc100",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 100,
+   "title": "Same Tree",
+   "slug": "same-tree",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1081,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/same-tree/"
+  },
+  {
+   "id": "lc572",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 572,
+   "title": "Subtree of Another Tree",
+   "slug": "subtree-of-another-tree",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1100,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/subtree-of-another-tree/"
+  },
+  {
+   "id": "lc235",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 235,
+   "title": "Lowest Common Ancestor of a Binary Search Tree",
+   "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
+  },
+  {
+   "id": "lc701",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 701,
+   "title": "Insert into a Binary Search Tree",
+   "slug": "insert-into-a-binary-search-tree",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1182,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/insert-into-a-binary-search-tree/"
+  },
+  {
+   "id": "lc450",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 450,
+   "title": "Delete Node in a BST",
+   "slug": "delete-node-in-a-bst",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1214,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/delete-node-in-a-bst/"
+  },
+  {
+   "id": "lc102",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 102,
+   "title": "Binary Tree Level Order Traversal",
+   "slug": "binary-tree-level-order-traversal",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1245,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+  },
+  {
+   "id": "lc199",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 199,
+   "title": "Binary Tree Right Side View",
+   "slug": "binary-tree-right-side-view",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1277,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/binary-tree-right-side-view/"
+  },
+  {
+   "id": "lc427",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 427,
+   "title": "Construct Quad Tree",
+   "slug": "construct-quad-tree",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1309,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/construct-quad-tree/"
+  },
+  {
+   "id": "lc1448",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 1448,
+   "title": "Count Good Nodes in Binary Tree",
+   "slug": "count-good-nodes-in-binary-tree",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1341,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/"
+  },
+  {
+   "id": "lc98",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 98,
+   "title": "Validate Binary Search Tree",
+   "slug": "validate-binary-search-tree",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1373,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/validate-binary-search-tree/"
+  },
+  {
+   "id": "lc230",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 230,
+   "title": "Kth Smallest Element in a BST",
+   "slug": "kth-smallest-element-in-a-bst",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1405,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/"
+  },
+  {
+   "id": "lc105",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 105,
+   "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+   "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1436,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/"
+  },
+  {
+   "id": "lc337",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 337,
+   "title": "House Robber III",
+   "slug": "house-robber-iii",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1468,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/house-robber-iii/"
+  },
+  {
+   "id": "lc1325",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 1325,
+   "title": "Delete Leaves With a Given Value",
+   "slug": "delete-leaves-with-a-given-value",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/delete-leaves-with-a-given-value/"
+  },
+  {
+   "id": "lc124",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 124,
+   "title": "Binary Tree Maximum Path Sum",
+   "slug": "binary-tree-maximum-path-sum",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/"
+  },
+  {
+   "id": "lc297",
+   "kind": "problem",
+   "pattern": "trees",
+   "number": 297,
+   "title": "Serialize and Deserialize Binary Tree",
+   "slug": "serialize-and-deserialize-binary-tree",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1800,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+  },
+  {
+   "id": "kata-tries",
+   "kind": "kata",
+   "pattern": "tries",
+   "title": "Tries kata: nested maps of children, prefix walk",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc208",
+   "kind": "problem",
+   "pattern": "tries",
+   "number": 208,
+   "title": "Implement Trie (Prefix Tree)",
+   "slug": "implement-trie-prefix-tree",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+  },
+  {
+   "id": "lc211",
+   "kind": "problem",
+   "pattern": "tries",
+   "number": 211,
+   "title": "Design Add and Search Words Data Structure",
+   "slug": "design-add-and-search-words-data-structure",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1325,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/"
+  },
+  {
+   "id": "lc2707",
+   "kind": "problem",
+   "pattern": "tries",
+   "number": 2707,
+   "title": "Extra Characters in a String",
+   "slug": "extra-characters-in-a-string",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/extra-characters-in-a-string/"
+  },
+  {
+   "id": "lc212",
+   "kind": "problem",
+   "pattern": "tries",
+   "number": 212,
+   "title": "Word Search II",
+   "slug": "word-search-ii",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/word-search-ii/"
+  },
+  {
+   "id": "kata-heap",
+   "kind": "kata",
+   "pattern": "heap",
+   "title": "Heap / Priority Queue kata: container/heap in Go; hand-written MinHeap in Swift (Swift has no built-in heap)",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc703",
+   "kind": "problem",
+   "pattern": "heap",
+   "number": 703,
+   "title": "Kth Largest Element in a Stream",
+   "slug": "kth-largest-element-in-a-stream",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/"
+  },
+  {
+   "id": "lc1046",
+   "kind": "problem",
+   "pattern": "heap",
+   "number": 1046,
+   "title": "Last Stone Weight",
+   "slug": "last-stone-weight",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1100,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/last-stone-weight/"
+  },
+  {
+   "id": "lc973",
+   "kind": "problem",
+   "pattern": "heap",
+   "number": 973,
+   "title": "K Closest Points to Origin",
+   "slug": "k-closest-points-to-origin",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/k-closest-points-to-origin/"
+  },
+  {
+   "id": "lc215",
+   "kind": "problem",
+   "pattern": "heap",
+   "number": 215,
+   "title": "Kth Largest Element in an Array",
+   "slug": "kth-largest-element-in-an-array",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1200,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+  },
+  {
+   "id": "lc621",
+   "kind": "problem",
+   "pattern": "heap",
+   "number": 621,
+   "title": "Task Scheduler",
+   "slug": "task-scheduler",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1250,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/task-scheduler/"
+  },
+  {
+   "id": "lc355",
+   "kind": "problem",
+   "pattern": "heap",
+   "number": 355,
+   "title": "Design Twitter",
+   "slug": "design-twitter",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1300,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/design-twitter/"
+  },
+  {
+   "id": "lc1834",
+   "kind": "problem",
+   "pattern": "heap",
+   "number": 1834,
+   "title": "Single-Threaded CPU",
+   "slug": "single-threaded-cpu",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1350,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/single-threaded-cpu/"
+  },
+  {
+   "id": "lc767",
+   "kind": "problem",
+   "pattern": "heap",
+   "number": 767,
+   "title": "Reorganize String",
+   "slug": "reorganize-string",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1400,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/reorganize-string/"
+  },
+  {
+   "id": "lc1405",
+   "kind": "problem",
+   "pattern": "heap",
+   "number": 1405,
+   "title": "Longest Happy String",
+   "slug": "longest-happy-string",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1450,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/longest-happy-string/"
+  },
+  {
+   "id": "lc1094",
+   "kind": "problem",
+   "pattern": "heap",
+   "number": 1094,
+   "title": "Car Pooling",
+   "slug": "car-pooling",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/car-pooling/"
+  },
+  {
+   "id": "lc295",
+   "kind": "problem",
+   "pattern": "heap",
+   "number": 295,
+   "title": "Find Median from Data Stream",
+   "slug": "find-median-from-data-stream",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/find-median-from-data-stream/"
+  },
+  {
+   "id": "lc502",
+   "kind": "problem",
+   "pattern": "heap",
+   "number": 502,
+   "title": "IPO",
+   "slug": "ipo",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1800,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/ipo/"
+  },
+  {
+   "id": "kata-backtracking",
+   "kind": "kata",
+   "pattern": "backtracking",
+   "title": "Backtracking kata: choose / explore / un-choose",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc1863",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 1863,
+   "title": "Sum of All Subset XOR Totals",
+   "slug": "sum-of-all-subset-xor-totals",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/sum-of-all-subset-xor-totals/"
+  },
+  {
+   "id": "lc78",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 78,
+   "title": "Subsets",
+   "slug": "subsets",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/subsets/"
+  },
+  {
+   "id": "lc39",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 39,
+   "title": "Combination Sum",
+   "slug": "combination-sum",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1179,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/combination-sum/"
+  },
+  {
+   "id": "lc40",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 40,
+   "title": "Combination Sum II",
+   "slug": "combination-sum-ii",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1208,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/combination-sum-ii/"
+  },
+  {
+   "id": "lc77",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 77,
+   "title": "Combinations",
+   "slug": "combinations",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1238,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/combinations/"
+  },
+  {
+   "id": "lc46",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 46,
+   "title": "Permutations",
+   "slug": "permutations",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1267,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/permutations/"
+  },
+  {
+   "id": "lc90",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 90,
+   "title": "Subsets II",
+   "slug": "subsets-ii",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1296,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/subsets-ii/"
+  },
+  {
+   "id": "lc47",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 47,
+   "title": "Permutations II",
+   "slug": "permutations-ii",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1325,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/permutations-ii/"
+  },
+  {
+   "id": "lc22",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 22,
+   "title": "Generate Parentheses",
+   "slug": "generate-parentheses",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1354,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/generate-parentheses/"
+  },
+  {
+   "id": "lc79",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 79,
+   "title": "Word Search",
+   "slug": "word-search",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1383,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/word-search/"
+  },
+  {
+   "id": "lc131",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 131,
+   "title": "Palindrome Partitioning",
+   "slug": "palindrome-partitioning",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1412,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/palindrome-partitioning/"
+  },
+  {
+   "id": "lc17",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 17,
+   "title": "Letter Combinations of a Phone Number",
+   "slug": "letter-combinations-of-a-phone-number",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1442,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/"
+  },
+  {
+   "id": "lc473",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 473,
+   "title": "Matchsticks to Square",
+   "slug": "matchsticks-to-square",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1471,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/matchsticks-to-square/"
+  },
+  {
+   "id": "lc698",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 698,
+   "title": "Partition to K Equal Sum Subsets",
+   "slug": "partition-to-k-equal-sum-subsets",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/"
+  },
+  {
+   "id": "lc51",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 51,
+   "title": "N-Queens",
+   "slug": "n-queens",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/n-queens/"
+  },
+  {
+   "id": "lc52",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 52,
+   "title": "N-Queens II",
+   "slug": "n-queens-ii",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1700,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/n-queens-ii/"
+  },
+  {
+   "id": "lc140",
+   "kind": "problem",
+   "pattern": "backtracking",
+   "number": 140,
+   "title": "Word Break II",
+   "slug": "word-break-ii",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1800,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/word-break-ii/"
+  },
+  {
+   "id": "kata-graphs",
+   "kind": "kata",
+   "pattern": "graphs",
+   "title": "Graphs kata: adjacency lists, BFS flood fill on a grid",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc463",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 463,
+   "title": "Island Perimeter",
+   "slug": "island-perimeter",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/island-perimeter/"
+  },
+  {
+   "id": "lc953",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 953,
+   "title": "Verifying an Alien Dictionary",
+   "slug": "verifying-an-alien-dictionary",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1025,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/verifying-an-alien-dictionary/"
+  },
+  {
+   "id": "lc997",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 997,
+   "title": "Find the Town Judge",
+   "slug": "find-the-town-judge",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1100,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/find-the-town-judge/"
+  },
+  {
+   "id": "lc200",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 200,
+   "title": "Number of Islands",
+   "slug": "number-of-islands",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/number-of-islands/"
+  },
+  {
+   "id": "lc695",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 695,
+   "title": "Max Area of Island",
+   "slug": "max-area-of-island",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1172,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/max-area-of-island/"
+  },
+  {
+   "id": "lc133",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 133,
+   "title": "Clone Graph",
+   "slug": "clone-graph",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1194,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/clone-graph/"
+  },
+  {
+   "id": "lc286",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 286,
+   "title": "Walls and Gates",
+   "slug": "walls-and-gates",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1216,
+   "core": true,
+   "premium": true,
+   "url": "https://leetcode.com/problems/walls-and-gates/"
+  },
+  {
+   "id": "lc994",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 994,
+   "title": "Rotting Oranges",
+   "slug": "rotting-oranges",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1238,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/rotting-oranges/"
+  },
+  {
+   "id": "lc417",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 417,
+   "title": "Pacific Atlantic Water Flow",
+   "slug": "pacific-atlantic-water-flow",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1259,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/"
+  },
+  {
+   "id": "lc130",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 130,
+   "title": "Surrounded Regions",
+   "slug": "surrounded-regions",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1281,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/surrounded-regions/"
+  },
+  {
+   "id": "lc752",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 752,
+   "title": "Open the Lock",
+   "slug": "open-the-lock",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1303,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/open-the-lock/"
+  },
+  {
+   "id": "lc207",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 207,
+   "title": "Course Schedule",
+   "slug": "course-schedule",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1325,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/course-schedule/"
+  },
+  {
+   "id": "lc210",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 210,
+   "title": "Course Schedule II",
+   "slug": "course-schedule-ii",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1347,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/course-schedule-ii/"
+  },
+  {
+   "id": "lc261",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 261,
+   "title": "Graph Valid Tree",
+   "slug": "graph-valid-tree",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1369,
+   "core": true,
+   "premium": true,
+   "url": "https://leetcode.com/problems/graph-valid-tree/"
+  },
+  {
+   "id": "lc1462",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 1462,
+   "title": "Course Schedule IV",
+   "slug": "course-schedule-iv",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1391,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/course-schedule-iv/"
+  },
+  {
+   "id": "lc323",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 323,
+   "title": "Number of Connected Components in an Undirected Graph",
+   "slug": "number-of-connected-components-in-an-undirected-graph",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1412,
+   "core": true,
+   "premium": true,
+   "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/"
+  },
+  {
+   "id": "lc684",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 684,
+   "title": "Redundant Connection",
+   "slug": "redundant-connection",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1434,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/redundant-connection/"
+  },
+  {
+   "id": "lc721",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 721,
+   "title": "Accounts Merge",
+   "slug": "accounts-merge",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1456,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/accounts-merge/"
+  },
+  {
+   "id": "lc399",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 399,
+   "title": "Evaluate Division",
+   "slug": "evaluate-division",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1478,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/evaluate-division/"
+  },
+  {
+   "id": "lc310",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 310,
+   "title": "Minimum Height Trees",
+   "slug": "minimum-height-trees",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/minimum-height-trees/"
+  },
+  {
+   "id": "lc127",
+   "kind": "problem",
+   "pattern": "graphs",
+   "number": 127,
+   "title": "Word Ladder",
+   "slug": "word-ladder",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/word-ladder/"
+  },
+  {
+   "id": "kata-dp-1d",
+   "kind": "kata",
+   "pattern": "dp-1d",
+   "title": "1-D Dynamic Programming kata: memoization vs tabulation",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc70",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 70,
+   "title": "Climbing Stairs",
+   "slug": "climbing-stairs",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/climbing-stairs/"
+  },
+  {
+   "id": "lc746",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 746,
+   "title": "Min Cost Climbing Stairs",
+   "slug": "min-cost-climbing-stairs",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1025,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/min-cost-climbing-stairs/"
+  },
+  {
+   "id": "lc1137",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 1137,
+   "title": "N-th Tribonacci Number",
+   "slug": "n-th-tribonacci-number",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1100,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/n-th-tribonacci-number/"
+  },
+  {
+   "id": "lc198",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 198,
+   "title": "House Robber",
+   "slug": "house-robber",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/house-robber/"
+  },
+  {
+   "id": "lc213",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 213,
+   "title": "House Robber II",
+   "slug": "house-robber-ii",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1179,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/house-robber-ii/"
+  },
+  {
+   "id": "lc5",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 5,
+   "title": "Longest Palindromic Substring",
+   "slug": "longest-palindromic-substring",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1208,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/longest-palindromic-substring/"
+  },
+  {
+   "id": "lc647",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 647,
+   "title": "Palindromic Substrings",
+   "slug": "palindromic-substrings",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1238,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/palindromic-substrings/"
+  },
+  {
+   "id": "lc91",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 91,
+   "title": "Decode Ways",
+   "slug": "decode-ways",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1267,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/decode-ways/"
+  },
+  {
+   "id": "lc322",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 322,
+   "title": "Coin Change",
+   "slug": "coin-change",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1296,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/coin-change/"
+  },
+  {
+   "id": "lc152",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 152,
+   "title": "Maximum Product Subarray",
+   "slug": "maximum-product-subarray",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1325,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/maximum-product-subarray/"
+  },
+  {
+   "id": "lc139",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 139,
+   "title": "Word Break",
+   "slug": "word-break",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1354,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/word-break/"
+  },
+  {
+   "id": "lc300",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 300,
+   "title": "Longest Increasing Subsequence",
+   "slug": "longest-increasing-subsequence",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1383,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/longest-increasing-subsequence/"
+  },
+  {
+   "id": "lc416",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 416,
+   "title": "Partition Equal Subset Sum",
+   "slug": "partition-equal-subset-sum",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1412,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/partition-equal-subset-sum/"
+  },
+  {
+   "id": "lc377",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 377,
+   "title": "Combination Sum IV",
+   "slug": "combination-sum-iv",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1442,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/combination-sum-iv/"
+  },
+  {
+   "id": "lc279",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 279,
+   "title": "Perfect Squares",
+   "slug": "perfect-squares",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1471,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/perfect-squares/"
+  },
+  {
+   "id": "lc343",
+   "kind": "problem",
+   "pattern": "dp-1d",
+   "number": 343,
+   "title": "Integer Break",
+   "slug": "integer-break",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/integer-break/"
+  },
+  {
+   "id": "kata-intervals",
+   "kind": "kata",
+   "pattern": "intervals",
+   "title": "Intervals kata: sorting by start, overlap test",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc252",
+   "kind": "problem",
+   "pattern": "intervals",
+   "number": 252,
+   "title": "Meeting Rooms",
+   "slug": "meeting-rooms",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": true,
+   "premium": true,
+   "url": "https://leetcode.com/problems/meeting-rooms/"
+  },
+  {
+   "id": "lc57",
+   "kind": "problem",
+   "pattern": "intervals",
+   "number": 57,
+   "title": "Insert Interval",
+   "slug": "insert-interval",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/insert-interval/"
+  },
+  {
+   "id": "lc56",
+   "kind": "problem",
+   "pattern": "intervals",
+   "number": 56,
+   "title": "Merge Intervals",
+   "slug": "merge-intervals",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1267,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/merge-intervals/"
+  },
+  {
+   "id": "lc435",
+   "kind": "problem",
+   "pattern": "intervals",
+   "number": 435,
+   "title": "Non-overlapping Intervals",
+   "slug": "non-overlapping-intervals",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1383,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/non-overlapping-intervals/"
+  },
+  {
+   "id": "lc253",
+   "kind": "problem",
+   "pattern": "intervals",
+   "number": 253,
+   "title": "Meeting Rooms II",
+   "slug": "meeting-rooms-ii",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": true,
+   "premium": true,
+   "url": "https://leetcode.com/problems/meeting-rooms-ii/"
+  },
+  {
+   "id": "lc2402",
+   "kind": "problem",
+   "pattern": "intervals",
+   "number": 2402,
+   "title": "Meeting Rooms III",
+   "slug": "meeting-rooms-iii",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/meeting-rooms-iii/"
+  },
+  {
+   "id": "lc1851",
+   "kind": "problem",
+   "pattern": "intervals",
+   "number": 1851,
+   "title": "Minimum Interval to Include Each Query",
+   "slug": "minimum-interval-to-include-each-query",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1800,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/minimum-interval-to-include-each-query/"
+  },
+  {
+   "id": "kata-greedy",
+   "kind": "kata",
+   "pattern": "greedy",
+   "title": "Greedy kata: sort, then take the best local choice",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc860",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 860,
+   "title": "Lemonade Change",
+   "slug": "lemonade-change",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/lemonade-change/"
+  },
+  {
+   "id": "lc53",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 53,
+   "title": "Maximum Subarray",
+   "slug": "maximum-subarray",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/maximum-subarray/"
+  },
+  {
+   "id": "lc918",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 918,
+   "title": "Maximum Sum Circular Subarray",
+   "slug": "maximum-sum-circular-subarray",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1182,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/maximum-sum-circular-subarray/"
+  },
+  {
+   "id": "lc978",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 978,
+   "title": "Longest Turbulent Subarray",
+   "slug": "longest-turbulent-subarray",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1214,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/longest-turbulent-subarray/"
+  },
+  {
+   "id": "lc55",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 55,
+   "title": "Jump Game",
+   "slug": "jump-game",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1245,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/jump-game/"
+  },
+  {
+   "id": "lc45",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 45,
+   "title": "Jump Game II",
+   "slug": "jump-game-ii",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1277,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/jump-game-ii/"
+  },
+  {
+   "id": "lc1871",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 1871,
+   "title": "Jump Game VII",
+   "slug": "jump-game-vii",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1309,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/jump-game-vii/"
+  },
+  {
+   "id": "lc134",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 134,
+   "title": "Gas Station",
+   "slug": "gas-station",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1341,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/gas-station/"
+  },
+  {
+   "id": "lc846",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 846,
+   "title": "Hand of Straights",
+   "slug": "hand-of-straights",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1373,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/hand-of-straights/"
+  },
+  {
+   "id": "lc649",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 649,
+   "title": "Dota2 Senate",
+   "slug": "dota2-senate",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1405,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/dota2-senate/"
+  },
+  {
+   "id": "lc1899",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 1899,
+   "title": "Merge Triplets to Form Target Triplet",
+   "slug": "merge-triplets-to-form-target-triplet",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1436,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/"
+  },
+  {
+   "id": "lc763",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 763,
+   "title": "Partition Labels",
+   "slug": "partition-labels",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1468,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/partition-labels/"
+  },
+  {
+   "id": "lc678",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 678,
+   "title": "Valid Parenthesis String",
+   "slug": "valid-parenthesis-string",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/valid-parenthesis-string/"
+  },
+  {
+   "id": "lc135",
+   "kind": "problem",
+   "pattern": "greedy",
+   "number": 135,
+   "title": "Candy",
+   "slug": "candy",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/candy/"
+  },
+  {
+   "id": "kata-advanced-graphs",
+   "kind": "kata",
+   "pattern": "advanced-graphs",
+   "title": "Advanced Graphs kata: Dijkstra with a priority queue",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc1631",
+   "kind": "problem",
+   "pattern": "advanced-graphs",
+   "number": 1631,
+   "title": "Path With Minimum Effort",
+   "slug": "path-with-minimum-effort",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/path-with-minimum-effort/"
+  },
+  {
+   "id": "lc743",
+   "kind": "problem",
+   "pattern": "advanced-graphs",
+   "number": 743,
+   "title": "Network Delay Time",
+   "slug": "network-delay-time",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1267,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/network-delay-time/"
+  },
+  {
+   "id": "lc1584",
+   "kind": "problem",
+   "pattern": "advanced-graphs",
+   "number": 1584,
+   "title": "Min Cost to Connect All Points",
+   "slug": "min-cost-to-connect-all-points",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1383,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/min-cost-to-connect-all-points/"
+  },
+  {
+   "id": "lc787",
+   "kind": "problem",
+   "pattern": "advanced-graphs",
+   "number": 787,
+   "title": "Cheapest Flights Within K Stops",
+   "slug": "cheapest-flights-within-k-stops",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/"
+  },
+  {
+   "id": "lc332",
+   "kind": "problem",
+   "pattern": "advanced-graphs",
+   "number": 332,
+   "title": "Reconstruct Itinerary",
+   "slug": "reconstruct-itinerary",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/reconstruct-itinerary/"
+  },
+  {
+   "id": "lc778",
+   "kind": "problem",
+   "pattern": "advanced-graphs",
+   "number": 778,
+   "title": "Swim in Rising Water",
+   "slug": "swim-in-rising-water",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1640,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/swim-in-rising-water/"
+  },
+  {
+   "id": "lc269",
+   "kind": "problem",
+   "pattern": "advanced-graphs",
+   "number": 269,
+   "title": "Alien Dictionary",
+   "slug": "alien-dictionary",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1680,
+   "core": true,
+   "premium": true,
+   "url": "https://leetcode.com/problems/alien-dictionary/"
+  },
+  {
+   "id": "lc1489",
+   "kind": "problem",
+   "pattern": "advanced-graphs",
+   "number": 1489,
+   "title": "Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree",
+   "slug": "find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1720,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/"
+  },
+  {
+   "id": "lc2392",
+   "kind": "problem",
+   "pattern": "advanced-graphs",
+   "number": 2392,
+   "title": "Build a Matrix With Conditions",
+   "slug": "build-a-matrix-with-conditions",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1760,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/build-a-matrix-with-conditions/"
+  },
+  {
+   "id": "lc2709",
+   "kind": "problem",
+   "pattern": "advanced-graphs",
+   "number": 2709,
+   "title": "Greatest Common Divisor Traversal",
+   "slug": "greatest-common-divisor-traversal",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1800,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/greatest-common-divisor-traversal/"
+  },
+  {
+   "id": "kata-dp-2d",
+   "kind": "kata",
+   "pattern": "dp-2d",
+   "title": "2-D Dynamic Programming kata: a 2-D table and its base cases",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc62",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 62,
+   "title": "Unique Paths",
+   "slug": "unique-paths",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/unique-paths/"
+  },
+  {
+   "id": "lc63",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 63,
+   "title": "Unique Paths II",
+   "slug": "unique-paths-ii",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1182,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/unique-paths-ii/"
+  },
+  {
+   "id": "lc64",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 64,
+   "title": "Minimum Path Sum",
+   "slug": "minimum-path-sum",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1214,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/minimum-path-sum/"
+  },
+  {
+   "id": "lc1143",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 1143,
+   "title": "Longest Common Subsequence",
+   "slug": "longest-common-subsequence",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1245,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/longest-common-subsequence/"
+  },
+  {
+   "id": "lc1049",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 1049,
+   "title": "Last Stone Weight II",
+   "slug": "last-stone-weight-ii",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1277,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/last-stone-weight-ii/"
+  },
+  {
+   "id": "lc309",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 309,
+   "title": "Best Time to Buy and Sell Stock with Cooldown",
+   "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1309,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/"
+  },
+  {
+   "id": "lc518",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 518,
+   "title": "Coin Change II",
+   "slug": "coin-change-ii",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1341,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/coin-change-ii/"
+  },
+  {
+   "id": "lc494",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 494,
+   "title": "Target Sum",
+   "slug": "target-sum",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1373,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/target-sum/"
+  },
+  {
+   "id": "lc97",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 97,
+   "title": "Interleaving String",
+   "slug": "interleaving-string",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1405,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/interleaving-string/"
+  },
+  {
+   "id": "lc877",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 877,
+   "title": "Stone Game",
+   "slug": "stone-game",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1436,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/stone-game/"
+  },
+  {
+   "id": "lc1140",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 1140,
+   "title": "Stone Game II",
+   "slug": "stone-game-ii",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1468,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/stone-game-ii/"
+  },
+  {
+   "id": "lc72",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 72,
+   "title": "Edit Distance",
+   "slug": "edit-distance",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/edit-distance/"
+  },
+  {
+   "id": "lc1406",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 1406,
+   "title": "Stone Game III",
+   "slug": "stone-game-iii",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1600,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/stone-game-iii/"
+  },
+  {
+   "id": "lc329",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 329,
+   "title": "Longest Increasing Path in a Matrix",
+   "slug": "longest-increasing-path-in-a-matrix",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1650,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/"
+  },
+  {
+   "id": "lc115",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 115,
+   "title": "Distinct Subsequences",
+   "slug": "distinct-subsequences",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1700,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/distinct-subsequences/"
+  },
+  {
+   "id": "lc312",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 312,
+   "title": "Burst Balloons",
+   "slug": "burst-balloons",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1750,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/burst-balloons/"
+  },
+  {
+   "id": "lc10",
+   "kind": "problem",
+   "pattern": "dp-2d",
+   "number": 10,
+   "title": "Regular Expression Matching",
+   "slug": "regular-expression-matching",
+   "difficulty": "Hard",
+   "level": 4,
+   "rating": 1800,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/regular-expression-matching/"
+  },
+  {
+   "id": "kata-bit-manipulation",
+   "kind": "kata",
+   "pattern": "bit-manipulation",
+   "title": "Bit Manipulation kata: masks, shifts, popcount",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc136",
+   "kind": "problem",
+   "pattern": "bit-manipulation",
+   "number": 136,
+   "title": "Single Number",
+   "slug": "single-number",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/single-number/"
+  },
+  {
+   "id": "lc191",
+   "kind": "problem",
+   "pattern": "bit-manipulation",
+   "number": 191,
+   "title": "Number of 1 Bits",
+   "slug": "number-of-1-bits",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 980,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/number-of-1-bits/"
+  },
+  {
+   "id": "lc338",
+   "kind": "problem",
+   "pattern": "bit-manipulation",
+   "number": 338,
+   "title": "Counting Bits",
+   "slug": "counting-bits",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1010,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/counting-bits/"
+  },
+  {
+   "id": "lc67",
+   "kind": "problem",
+   "pattern": "bit-manipulation",
+   "number": 67,
+   "title": "Add Binary",
+   "slug": "add-binary",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1040,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/add-binary/"
+  },
+  {
+   "id": "lc190",
+   "kind": "problem",
+   "pattern": "bit-manipulation",
+   "number": 190,
+   "title": "Reverse Bits",
+   "slug": "reverse-bits",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1070,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/reverse-bits/"
+  },
+  {
+   "id": "lc268",
+   "kind": "problem",
+   "pattern": "bit-manipulation",
+   "number": 268,
+   "title": "Missing Number",
+   "slug": "missing-number",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1100,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/missing-number/"
+  },
+  {
+   "id": "lc371",
+   "kind": "problem",
+   "pattern": "bit-manipulation",
+   "number": 371,
+   "title": "Sum of Two Integers",
+   "slug": "sum-of-two-integers",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/sum-of-two-integers/"
+  },
+  {
+   "id": "lc7",
+   "kind": "problem",
+   "pattern": "bit-manipulation",
+   "number": 7,
+   "title": "Reverse Integer",
+   "slug": "reverse-integer",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1325,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/reverse-integer/"
+  },
+  {
+   "id": "lc201",
+   "kind": "problem",
+   "pattern": "bit-manipulation",
+   "number": 201,
+   "title": "Bitwise AND of Numbers Range",
+   "slug": "bitwise-and-of-numbers-range",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/bitwise-and-of-numbers-range/"
+  },
+  {
+   "id": "kata-math-geometry",
+   "kind": "kata",
+   "pattern": "math-geometry",
+   "title": "Math & Geometry kata: gcd, digit loops, matrix index tricks",
+   "level": 0,
+   "difficulty": "Kata",
+   "rating": 800,
+   "core": true
+  },
+  {
+   "id": "lc168",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 168,
+   "title": "Excel Sheet Column Title",
+   "slug": "excel-sheet-column-title",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 950,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/excel-sheet-column-title/"
+  },
+  {
+   "id": "lc1071",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 1071,
+   "title": "Greatest Common Divisor of Strings",
+   "slug": "greatest-common-divisor-of-strings",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 980,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/greatest-common-divisor-of-strings/"
+  },
+  {
+   "id": "lc867",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 867,
+   "title": "Transpose Matrix",
+   "slug": "transpose-matrix",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1010,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/transpose-matrix/"
+  },
+  {
+   "id": "lc202",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 202,
+   "title": "Happy Number",
+   "slug": "happy-number",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1040,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/happy-number/"
+  },
+  {
+   "id": "lc66",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 66,
+   "title": "Plus One",
+   "slug": "plus-one",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1070,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/plus-one/"
+  },
+  {
+   "id": "lc13",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 13,
+   "title": "Roman to Integer",
+   "slug": "roman-to-integer",
+   "difficulty": "Easy",
+   "level": 1,
+   "rating": 1100,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/roman-to-integer/"
+  },
+  {
+   "id": "lc2807",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 2807,
+   "title": "Insert Greatest Common Divisors in Linked List",
+   "slug": "insert-greatest-common-divisors-in-linked-list",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1150,
+   "core": false,
+   "premium": false,
+   "url": "https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/"
+  },
+  {
+   "id": "lc48",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 48,
+   "title": "Rotate Image",
+   "slug": "rotate-image",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1208,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/rotate-image/"
+  },
+  {
+   "id": "lc54",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 54,
+   "title": "Spiral Matrix",
+   "slug": "spiral-matrix",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1267,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/spiral-matrix/"
+  },
+  {
+   "id": "lc73",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 73,
+   "title": "Set Matrix Zeroes",
+   "slug": "set-matrix-zeroes",
+   "difficulty": "Medium",
+   "level": 2,
+   "rating": 1325,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/set-matrix-zeroes/"
+  },
+  {
+   "id": "lc50",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 50,
+   "title": "Pow(x, n)",
+   "slug": "powx-n",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1383,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/powx-n/"
+  },
+  {
+   "id": "lc43",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 43,
+   "title": "Multiply Strings",
+   "slug": "multiply-strings",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1442,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/multiply-strings/"
+  },
+  {
+   "id": "lc2013",
+   "kind": "problem",
+   "pattern": "math-geometry",
+   "number": 2013,
+   "title": "Detect Squares",
+   "slug": "detect-squares",
+   "difficulty": "Medium",
+   "level": 3,
+   "rating": 1500,
+   "core": true,
+   "premium": false,
+   "url": "https://leetcode.com/problems/detect-squares/"
+  },
+  {
+   "id": "SHIP-101",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Bug: page 2 of the shipments list skips a shipment",
+   "level": 1,
+   "unlock": {
+    "minSolved": 5
+   }
+  },
+  {
+   "id": "SHIP-102",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Bug: GET of an unknown shipment returns 500, should be 404",
+   "level": 1,
+   "unlock": {
+    "minSolved": 5
+   }
+  },
+  {
+   "id": "SHIP-103",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Bug: data race in the store (go test -race)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 12
+   }
+  },
+  {
+   "id": "SHIP-201",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Feature: enforce shipment status transitions (409 on illegal moves)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 20
+   }
+  },
+  {
+   "id": "SHIP-202",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Feature: search shipments by destination prefix",
+   "level": 2,
+   "unlock": {
+    "minSolved": 25,
+    "pattern": "tries",
+    "minRating": 1000
+   }
+  },
+  {
+   "id": "SHIP-203",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Feature: Idempotency-Key support on POST /shipments",
+   "level": 3,
+   "unlock": {
+    "minSolved": 35
+   }
+  },
+  {
+   "id": "SHIP-301",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Feature: token-bucket rate limiter middleware",
+   "level": 3,
+   "unlock": {
+    "minSolved": 50,
+    "pattern": "sliding-window",
+    "minRating": 1150
+   }
+  },
+  {
+   "id": "SHIP-302",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Feature: LRU cache in front of the slow carrier-rates client",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60,
+    "pattern": "linked-list",
+    "minRating": 1250
+   }
+  },
+  {
+   "id": "SHIP-401",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Feature: fastest route between hubs (Dijkstra)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100,
+    "pattern": "advanced-graphs",
+    "minRating": 1000
+   }
+  },
+  {
+   "id": "SHIP-402",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Feature: webhook worker pool with retries, backoff and graceful shutdown",
+   "level": 4,
+   "unlock": {
+    "minSolved": 110
+   }
+  },
+  {
+   "id": "SHIP-501",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Staff: design doc to move the store to Postgres with an outbox (no code)",
+   "level": 5,
+   "unlock": {
+    "minSolved": 150
+   }
+  },
+  {
+   "id": "INV-101",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Bug: cart totals drift by a cent (Double money)",
+   "level": 1,
+   "unlock": {
+    "minSolved": 8
+   }
+  },
+  {
+   "id": "INV-102",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Bug: editing a copied cart changes the original",
+   "level": 1,
+   "unlock": {
+    "minSolved": 10
+   }
+  },
+  {
+   "id": "INV-103",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Bug: unknown SKU silently returns 0 instead of throwing",
+   "level": 1,
+   "unlock": {
+    "minSolved": 12
+   }
+  },
+  {
+   "id": "INV-201",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Feature: decode the warehouse API's snake_case JSON",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "INV-202",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Feature: make StockLedger safe for concurrent use (actor)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 55
+   }
+  },
+  {
+   "id": "INV-203",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Feature: k lowest-stock alert using your MinHeap",
+   "level": 3,
+   "unlock": {
+    "minSolved": 70,
+    "pattern": "heap",
+    "minRating": 1150
+   }
+  },
+  {
+   "id": "FE-101",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Bug: loading page 2 duplicates shipments in the list",
+   "level": 1,
+   "unlock": {
+    "minSolved": 20
+   }
+  },
+  {
+   "id": "FE-102",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Bug: error banner never clears after a successful retry",
+   "level": 1,
+   "unlock": {
+    "minSolved": 28
+   }
+  },
+  {
+   "id": "FE-103",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Bug: weights show as 1200.0 kg instead of 1,200 kg",
+   "level": 1,
+   "unlock": {
+    "minSolved": 35
+   }
+  },
+  {
+   "id": "FE-201",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Feature: pull to refresh resets paging",
+   "level": 2,
+   "unlock": {
+    "minSolved": 45
+   }
+  },
+  {
+   "id": "FE-202",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Feature: search with 300 ms debounce and stale-result protection",
+   "level": 2,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "FE-203",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Feature: optimistic status update with rollback",
+   "level": 3,
+   "unlock": {
+    "minSolved": 75
+   }
+  },
+  {
+   "id": "BE-501",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: Structured logging with slog and request IDs",
+   "level": 3,
+   "unlock": {
+    "minSolved": 90
+   }
+  },
+  {
+   "id": "BE-502",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: Metrics endpoint (RED metrics)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 95
+   }
+  },
+  {
+   "id": "BE-503",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: Cursor pagination",
+   "level": 3,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "BE-504",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: API keys and tenant isolation",
+   "level": 3,
+   "unlock": {
+    "minSolved": 105
+   }
+  },
+  {
+   "id": "BE-505",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: Postgres store behind an interface (Docker Compose)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 115
+   }
+  },
+  {
+   "id": "BE-506",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: Server timeouts and graceful shutdown",
+   "level": 3,
+   "unlock": {
+    "minSolved": 120
+   }
+  },
+  {
+   "id": "BE-507",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: OpenAPI spec plus a contract test",
+   "level": 3,
+   "unlock": {
+    "minSolved": 125
+   }
+  },
+  {
+   "id": "BE-508",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: Sign webhooks with HMAC",
+   "level": 3,
+   "unlock": {
+    "minSolved": 130
+   }
+  },
+  {
+   "id": "BE-509",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: Streaming CSV import endpoint",
+   "level": 3,
+   "unlock": {
+    "minSolved": 135
+   }
+  },
+  {
+   "id": "BE-510",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: Dockerfile and a deploy pipeline",
+   "level": 3,
+   "unlock": {
+    "minSolved": 140
+   }
+  },
+  {
+   "id": "BE-511",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: gRPC endpoint for GetShipment",
+   "level": 4,
+   "unlock": {
+    "minSolved": 150
+   }
+  },
+  {
+   "id": "BE-512",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: ETag caching on GET",
+   "level": 3,
+   "unlock": {
+    "minSolved": 155
+   }
+  },
+  {
+   "id": "BE-513",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: Load test and fix the first bottleneck",
+   "level": 4,
+   "unlock": {
+    "minSolved": 165
+   }
+  },
+  {
+   "id": "BE-514",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: Feature flags",
+   "level": 3,
+   "unlock": {
+    "minSolved": 170
+   }
+  },
+  {
+   "id": "BE-515",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: Background ETA recomputation job",
+   "level": 4,
+   "unlock": {
+    "minSolved": 180
+   }
+  },
+  {
+   "id": "BE-516",
+   "kind": "ticket",
+   "lang": "go",
+   "title": "Spec: Audit log",
+   "level": 3,
+   "unlock": {
+    "minSolved": 190
+   }
+  },
+  {
+   "id": "FE-301",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Offline cache with a stale banner",
+   "level": 3,
+   "unlock": {
+    "minSolved": 90
+   }
+  },
+  {
+   "id": "FE-302",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Accessibility pass (VoiceOver, Dynamic Type)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 95
+   }
+  },
+  {
+   "id": "FE-303",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Shipment detail with status timeline",
+   "level": 3,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "FE-304",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Settings screen with @AppStorage",
+   "level": 2,
+   "unlock": {
+    "minSolved": 105
+   }
+  },
+  {
+   "id": "FE-305",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Handle a push notification that deep links to a shipment",
+   "level": 4,
+   "unlock": {
+    "minSolved": 115
+   }
+  },
+  {
+   "id": "FE-306",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Home screen widget",
+   "level": 4,
+   "unlock": {
+    "minSolved": 125
+   }
+  },
+  {
+   "id": "FE-307",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Snapshot or UI tests for the list",
+   "level": 3,
+   "unlock": {
+    "minSolved": 130
+   }
+  },
+  {
+   "id": "FE-308",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Localization",
+   "level": 2,
+   "unlock": {
+    "minSolved": 140
+   }
+  },
+  {
+   "id": "FE-309",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Design tokens and dark mode",
+   "level": 3,
+   "unlock": {
+    "minSolved": 150
+   }
+  },
+  {
+   "id": "FE-310",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Networking layer with token refresh in an actor",
+   "level": 4,
+   "unlock": {
+    "minSolved": 160
+   }
+  },
+  {
+   "id": "FE-311",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Performance: 10,000 rows without jank",
+   "level": 4,
+   "unlock": {
+    "minSolved": 170
+   }
+  },
+  {
+   "id": "FE-312",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: New shipment form with validation",
+   "level": 2,
+   "unlock": {
+    "minSolved": 175
+   }
+  },
+  {
+   "id": "FE-313",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Map of the shipment route (MapKit)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 180
+   }
+  },
+  {
+   "id": "FE-314",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Image attachments with downsampling",
+   "level": 4,
+   "unlock": {
+    "minSolved": 190
+   }
+  },
+  {
+   "id": "FE-315",
+   "kind": "ticket",
+   "lang": "swift",
+   "title": "Spec: Modularise the app into Swift packages",
+   "level": 4,
+   "unlock": {
+    "minSolved": 200
+   }
+  },
+  {
+   "id": "SD-00",
+   "kind": "design",
+   "title": "Foundations: networking, APIs, data, caching, numbers to know (concepts)",
+   "level": 0,
+   "unlock": {
+    "minSolved": 0
+   }
+  },
+  {
+   "id": "LLD-01",
+   "kind": "design",
+   "title": "In-memory key-value store with TTL (lld)",
+   "level": 1,
+   "unlock": {
+    "minSolved": 15
+   }
+  },
+  {
+   "id": "LLD-02",
+   "kind": "design",
+   "title": "Parking lot (lld)",
+   "level": 1,
+   "unlock": {
+    "minSolved": 15
+   }
+  },
+  {
+   "id": "LLD-03",
+   "kind": "design",
+   "title": "Rate limiter (single process) (lld)",
+   "level": 1,
+   "unlock": {
+    "minSolved": 15
+   }
+  },
+  {
+   "id": "LLD-04",
+   "kind": "design",
+   "title": "Elevator system (lld)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "LLD-05",
+   "kind": "design",
+   "title": "Vending machine (lld)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "LLD-06",
+   "kind": "design",
+   "title": "Splitwise (expense sharing) (lld)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "LLD-07",
+   "kind": "design",
+   "title": "In-memory file system (lld)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "LLD-08",
+   "kind": "design",
+   "title": "Task scheduler (cron) (lld)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "LLD-09",
+   "kind": "design",
+   "title": "Chess game (lld)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "LLD-10",
+   "kind": "design",
+   "title": "Movie ticket booking (classes) (lld)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "SD-01",
+   "kind": "design",
+   "title": "URL shortener (Bitly) (backend)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "SD-02",
+   "kind": "design",
+   "title": "Pastebin (backend)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "SD-03",
+   "kind": "design",
+   "title": "Game leaderboard (backend)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "SD-04",
+   "kind": "design",
+   "title": "Unique ID generator (backend)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "SD-05",
+   "kind": "design",
+   "title": "Notification system (backend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "SD-06",
+   "kind": "design",
+   "title": "News feed (backend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "SD-07",
+   "kind": "design",
+   "title": "Chat (WhatsApp) (backend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "SD-08",
+   "kind": "design",
+   "title": "Typeahead / search autocomplete (backend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "SD-09",
+   "kind": "design",
+   "title": "Proximity service (Yelp) (backend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "SD-10",
+   "kind": "design",
+   "title": "Instagram (backend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "SD-11",
+   "kind": "design",
+   "title": "Hotel booking (backend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "SD-12",
+   "kind": "design",
+   "title": "Fitness tracking (Strava) (backend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "SD-13",
+   "kind": "design",
+   "title": "Price tracker and alerts (backend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "SD-14",
+   "kind": "design",
+   "title": "Distributed rate limiter at the edge (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-15",
+   "kind": "design",
+   "title": "Ticketmaster (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-16",
+   "kind": "design",
+   "title": "Ride sharing (Uber) (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-17",
+   "kind": "design",
+   "title": "Dropbox / file sync (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-18",
+   "kind": "design",
+   "title": "YouTube (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-19",
+   "kind": "design",
+   "title": "Ad click aggregator (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-20",
+   "kind": "design",
+   "title": "Top-K trending (heavy hitters) (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-21",
+   "kind": "design",
+   "title": "Distributed cache (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-22",
+   "kind": "design",
+   "title": "Distributed job scheduler (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-23",
+   "kind": "design",
+   "title": "Online judge (LeetCode) (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-24",
+   "kind": "design",
+   "title": "Webhook delivery platform (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-25",
+   "kind": "design",
+   "title": "Freight tracking platform (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-26",
+   "kind": "design",
+   "title": "Live comments (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-27",
+   "kind": "design",
+   "title": "Email service (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-28",
+   "kind": "design",
+   "title": "Food delivery (backend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "SD-29",
+   "kind": "design",
+   "title": "Payment system (backend)",
+   "level": 5,
+   "unlock": {
+    "minSolved": 150
+   }
+  },
+  {
+   "id": "SD-30",
+   "kind": "design",
+   "title": "Key-value store (Dynamo) (backend)",
+   "level": 5,
+   "unlock": {
+    "minSolved": 150
+   }
+  },
+  {
+   "id": "SD-31",
+   "kind": "design",
+   "title": "Message queue (Kafka) (backend)",
+   "level": 5,
+   "unlock": {
+    "minSolved": 150
+   }
+  },
+  {
+   "id": "SD-32",
+   "kind": "design",
+   "title": "Metrics and monitoring (backend)",
+   "level": 5,
+   "unlock": {
+    "minSolved": 150
+   }
+  },
+  {
+   "id": "SD-33",
+   "kind": "design",
+   "title": "Google Docs (collaborative editing) (backend)",
+   "level": 5,
+   "unlock": {
+    "minSolved": 150
+   }
+  },
+  {
+   "id": "SD-34",
+   "kind": "design",
+   "title": "Stock exchange (backend)",
+   "level": 5,
+   "unlock": {
+    "minSolved": 150
+   }
+  },
+  {
+   "id": "SD-35",
+   "kind": "design",
+   "title": "CDN (backend)",
+   "level": 5,
+   "unlock": {
+    "minSolved": 150
+   }
+  },
+  {
+   "id": "SD-36",
+   "kind": "design",
+   "title": "Web crawler (backend)",
+   "level": 5,
+   "unlock": {
+    "minSolved": 150
+   }
+  },
+  {
+   "id": "SD-37",
+   "kind": "design",
+   "title": "Staff: review a flawed design (backend)",
+   "level": 6,
+   "unlock": {
+    "minSolved": 190
+   }
+  },
+  {
+   "id": "SD-38",
+   "kind": "design",
+   "title": "Staff: zero-downtime migration RFC (backend)",
+   "level": 6,
+   "unlock": {
+    "minSolved": 190
+   }
+  },
+  {
+   "id": "SD-39",
+   "kind": "design",
+   "title": "Staff: multi-region active-active (backend)",
+   "level": 6,
+   "unlock": {
+    "minSolved": 190
+   }
+  },
+  {
+   "id": "FSD-01",
+   "kind": "design",
+   "title": "iOS networking layer (frontend)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "FSD-02",
+   "kind": "design",
+   "title": "Search with autocomplete (client) (frontend)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "FSD-03",
+   "kind": "design",
+   "title": "Image feed with infinite scroll (frontend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "FSD-04",
+   "kind": "design",
+   "title": "Photo upload with background transfer (frontend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "FSD-05",
+   "kind": "design",
+   "title": "Feature flags and remote config SDK (frontend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "FSD-06",
+   "kind": "design",
+   "title": "Design system component library (frontend)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "FSD-07",
+   "kind": "design",
+   "title": "Offline-first app with sync (frontend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "FSD-08",
+   "kind": "design",
+   "title": "Chat client (frontend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "FSD-09",
+   "kind": "design",
+   "title": "Live ride tracking screen (frontend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "FSD-10",
+   "kind": "design",
+   "title": "Analytics/logging SDK (frontend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "FSD-11",
+   "kind": "design",
+   "title": "Video player app (frontend)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "API-01",
+   "kind": "design",
+   "title": "REST API for a task manager (api)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "API-02",
+   "kind": "design",
+   "title": "Public shipments API v1 (api)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "API-03",
+   "kind": "design",
+   "title": "Payments API (api)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "API-04",
+   "kind": "design",
+   "title": "Product catalog search API (api)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "API-05",
+   "kind": "design",
+   "title": "Webhooks product (api)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "API-06",
+   "kind": "design",
+   "title": "GraphQL schema for a social feed (api)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "API-07",
+   "kind": "design",
+   "title": "gRPC service for internal inventory (api)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "API-08",
+   "kind": "design",
+   "title": "Rate-limited public API with plans (api)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "API-09",
+   "kind": "design",
+   "title": "Versioning: v1 to v2 without breaking clients (api)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "API-10",
+   "kind": "design",
+   "title": "Large file upload API (api)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "API-11",
+   "kind": "design",
+   "title": "Real-time tracking API (api)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "API-12",
+   "kind": "design",
+   "title": "Developer platform auth (OAuth) (api)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  }
+ ]
+}

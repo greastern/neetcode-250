@@ -1,0 +1,1653 @@
+[
+ {
+  "id": "SD-00",
+  "title": "Foundations: networking, APIs, data, caching, numbers to know",
+  "track": "concepts",
+  "level": 0,
+  "prompt": "Explain in your own words: DNS, TCP vs UDP, HTTP request lifecycle, REST vs RPC, SQL vs NoSQL, indexes, replication vs sharding, caching layers, queues, CAP, latency numbers.",
+  "scale": "n/a",
+  "must_cover": [
+   "DNS resolution",
+   "TCP handshake and TLS",
+   "HTTP methods and status codes",
+   "idempotency",
+   "B-tree index",
+   "leader-follower replication",
+   "sharding keys",
+   "cache-aside",
+   "at-least-once delivery",
+   "CAP and PACELC"
+  ],
+  "deep_dives": [
+   "none"
+  ],
+  "red_flags": [
+   "memorised definitions without examples"
+  ]
+ },
+ {
+  "id": "LLD-01",
+  "title": "In-memory key-value store with TTL",
+  "track": "lld",
+  "level": 1,
+  "prompt": "Design an in-memory key-value store with get/set/delete and per-key expiry, then add a memory limit with eviction.",
+  "scale": "single process; 1M keys; 50k ops/sec",
+  "must_cover": [
+   "API",
+   "lazy vs active expiry",
+   "eviction policy (LRU)",
+   "thread safety"
+  ],
+  "deep_dives": [
+   "expiry with a min-heap vs sampling",
+   "lock granularity (sharded maps)"
+  ],
+  "red_flags": [
+   "global lock with no discussion",
+   "scanning all keys to expire"
+  ]
+ },
+ {
+  "id": "LLD-02",
+  "title": "Parking lot",
+  "track": "lld",
+  "level": 1,
+  "prompt": "Design the classes for a multi-level parking lot with different spot sizes, tickets and payment.",
+  "scale": "3 levels; 500 spots",
+  "must_cover": [
+   "entities and responsibilities",
+   "spot assignment strategy",
+   "ticket and payment flow",
+   "extensibility for new vehicle types"
+  ],
+  "deep_dives": [
+   "concurrency when two cars take the same spot",
+   "pricing rules as strategy objects"
+  ],
+  "red_flags": [
+   "god class",
+   "type-checking with switch everywhere instead of polymorphism"
+  ]
+ },
+ {
+  "id": "LLD-03",
+  "title": "Rate limiter (single process)",
+  "track": "lld",
+  "level": 1,
+  "prompt": "Design a rate limiter library that services can embed: per-key limits, several algorithms.",
+  "scale": "10k keys; 100k checks/sec",
+  "must_cover": [
+   "token bucket vs sliding window log vs fixed window",
+   "interface",
+   "clock injection for tests",
+   "memory per key"
+  ],
+  "deep_dives": [
+   "burst handling",
+   "cleaning up idle keys"
+  ],
+  "red_flags": [
+   "fixed window without discussing boundary bursts"
+  ]
+ },
+ {
+  "id": "LLD-04",
+  "title": "Elevator system",
+  "track": "lld",
+  "level": 2,
+  "prompt": "Design the controller for a bank of elevators in a 30-floor building.",
+  "scale": "4 elevators; 30 floors",
+  "must_cover": [
+   "states and requests",
+   "scheduling algorithm (SCAN/LOOK)",
+   "direction handling",
+   "emergency/maintenance states"
+  ],
+  "deep_dives": [
+   "optimising wait time vs energy",
+   "handling many simultaneous requests"
+  ],
+  "red_flags": [
+   "no state machine",
+   "first-come-first-served only"
+  ]
+ },
+ {
+  "id": "LLD-05",
+  "title": "Vending machine",
+  "track": "lld",
+  "level": 2,
+  "prompt": "Design a vending machine: product selection, coins/cards, change, inventory.",
+  "scale": "single machine",
+  "must_cover": [
+   "state pattern (idle, has money, dispensing)",
+   "change-making",
+   "inventory",
+   "error cases (out of stock, exact change)"
+  ],
+  "deep_dives": [
+   "refund on failure",
+   "adding card payments"
+  ],
+  "red_flags": [
+   "boolean flags instead of explicit states"
+  ]
+ },
+ {
+  "id": "LLD-06",
+  "title": "Splitwise (expense sharing)",
+  "track": "lld",
+  "level": 2,
+  "prompt": "Design classes for splitting group expenses equally, by percentage or exact amounts, and settling debts.",
+  "scale": "groups up to 50 people",
+  "must_cover": [
+   "expense types",
+   "balance ledger",
+   "simplify debts (min cash flow)",
+   "money as integer cents"
+  ],
+  "deep_dives": [
+   "debt simplification algorithm",
+   "concurrency on shared balances"
+  ],
+  "red_flags": [
+   "floating-point money"
+  ]
+ },
+ {
+  "id": "LLD-07",
+  "title": "In-memory file system",
+  "track": "lld",
+  "level": 2,
+  "prompt": "Design mkdir, ls, addContent, readContent for a hierarchical in-memory file system.",
+  "scale": "100k files",
+  "must_cover": [
+   "tree/trie of nodes",
+   "path parsing",
+   "files vs directories",
+   "listing order"
+  ],
+  "deep_dives": [
+   "permissions",
+   "moving directories"
+  ],
+  "red_flags": [
+   "string-keyed flat map with no hierarchy reasoning"
+  ]
+ },
+ {
+  "id": "LLD-08",
+  "title": "Task scheduler (cron)",
+  "track": "lld",
+  "level": 3,
+  "prompt": "Design a library that runs jobs at times or intervals, with retries.",
+  "scale": "10k jobs; one process",
+  "must_cover": [
+   "job model",
+   "priority queue by next run time",
+   "worker pool",
+   "retries with backoff",
+   "missed runs"
+  ],
+  "deep_dives": [
+   "clock changes",
+   "persistence across restarts",
+   "at-most-once vs at-least-once"
+  ],
+  "red_flags": [
+   "polling every job every second"
+  ]
+ },
+ {
+  "id": "LLD-09",
+  "title": "Chess game",
+  "track": "lld",
+  "level": 3,
+  "prompt": "Design classes for a two-player chess game with move validation and game end detection.",
+  "scale": "local game",
+  "must_cover": [
+   "board, pieces, moves",
+   "polymorphic move generation",
+   "check/checkmate detection",
+   "undo"
+  ],
+  "deep_dives": [
+   "special moves (castling, en passant)",
+   "move history"
+  ],
+  "red_flags": [
+   "one giant if/else for all pieces"
+  ]
+ },
+ {
+  "id": "LLD-10",
+  "title": "Movie ticket booking (classes)",
+  "track": "lld",
+  "level": 3,
+  "prompt": "Design classes for theatres, shows, seats and bookings with seat holds.",
+  "scale": "one city",
+  "must_cover": [
+   "entities",
+   "seat hold with expiry",
+   "booking state machine",
+   "payment integration point"
+  ],
+  "deep_dives": [
+   "two users selecting the same seat",
+   "hold expiry"
+  ],
+  "red_flags": [
+   "no handling of concurrent seat selection"
+  ]
+ },
+ {
+  "id": "SD-01",
+  "title": "URL shortener (Bitly)",
+  "track": "backend",
+  "level": 2,
+  "prompt": "Design a service that shortens URLs and redirects users, with click analytics.",
+  "scale": "100M new URLs/month; 10B redirects/month (100:1 read heavy); p99 redirect < 50 ms",
+  "must_cover": [
+   "short code generation (counter + base62 vs hash)",
+   "redirect path with cache",
+   "database choice",
+   "custom aliases",
+   "expiry",
+   "301 vs 302"
+  ],
+  "deep_dives": [
+   "collision handling",
+   "hot keys",
+   "analytics without slowing redirects (async events)"
+  ],
+  "red_flags": [
+   "random codes with no collision plan",
+   "synchronous analytics writes on redirect"
+  ]
+ },
+ {
+  "id": "SD-02",
+  "title": "Pastebin",
+  "track": "backend",
+  "level": 2,
+  "prompt": "Design a service to store and share text snippets with expiry.",
+  "scale": "10M pastes/day; avg 10 KB; read 10x write",
+  "must_cover": [
+   "metadata vs content storage (object store)",
+   "keys",
+   "expiry cleanup",
+   "CDN for reads"
+  ],
+  "deep_dives": [
+   "large pastes",
+   "abuse/rate limiting"
+  ],
+  "red_flags": [
+   "storing large blobs in the relational DB without discussion"
+  ]
+ },
+ {
+  "id": "SD-03",
+  "title": "Game leaderboard",
+  "track": "backend",
+  "level": 2,
+  "prompt": "Design a real-time leaderboard showing top 100 and any player's rank.",
+  "scale": "50M players; 10k score updates/sec",
+  "must_cover": [
+   "sorted set (Redis ZSET) vs DB",
+   "top-k query",
+   "rank of a user",
+   "sharding by score range or game"
+  ],
+  "deep_dives": [
+   "rank queries across shards",
+   "ties",
+   "weekly resets"
+  ],
+  "red_flags": [
+   "scanning the whole table to compute rank"
+  ]
+ },
+ {
+  "id": "SD-04",
+  "title": "Unique ID generator",
+  "track": "backend",
+  "level": 2,
+  "prompt": "Design a service that generates unique, roughly time-ordered 64-bit IDs across data centres.",
+  "scale": "100k IDs/sec; multiple regions",
+  "must_cover": [
+   "snowflake layout (timestamp, machine, sequence)",
+   "clock skew",
+   "no single point of failure"
+  ],
+  "deep_dives": [
+   "clock going backwards",
+   "machine ID assignment"
+  ],
+  "red_flags": [
+   "central DB auto-increment for all traffic"
+  ]
+ },
+ {
+  "id": "SD-05",
+  "title": "Notification system",
+  "track": "backend",
+  "level": 3,
+  "prompt": "Design a system that sends push, SMS and email notifications with user preferences.",
+  "scale": "1B notifications/day; spikes 10x",
+  "must_cover": [
+   "API and fan-out",
+   "queues per channel",
+   "templates",
+   "preferences and quiet hours",
+   "retries and idempotency",
+   "rate limits per user"
+  ],
+  "deep_dives": [
+   "exactly-once illusion via dedupe keys",
+   "provider failover",
+   "priority lanes"
+  ],
+  "red_flags": [
+   "synchronous sending in the request path",
+   "no dedupe"
+  ]
+ },
+ {
+  "id": "SD-06",
+  "title": "News feed",
+  "track": "backend",
+  "level": 3,
+  "prompt": "Design the home feed for a social network.",
+  "scale": "300M DAU; avg 200 follows; some accounts with 50M followers",
+  "must_cover": [
+   "fan-out on write vs read",
+   "celebrity hybrid",
+   "feed cache",
+   "ranking hook",
+   "cursor pagination"
+  ],
+  "deep_dives": [
+   "hot users",
+   "cache invalidation on delete",
+   "ranking latency budget"
+  ],
+  "red_flags": [
+   "pure fan-out on write ignoring celebrities"
+  ]
+ },
+ {
+  "id": "SD-07",
+  "title": "Chat (WhatsApp)",
+  "track": "backend",
+  "level": 3,
+  "prompt": "Design one-to-one and group messaging with delivery receipts and offline delivery.",
+  "scale": "500M DAU; 50B messages/day",
+  "must_cover": [
+   "persistent connections (WebSocket) and connection registry",
+   "message ordering per conversation",
+   "storage",
+   "offline inbox",
+   "receipts",
+   "groups"
+  ],
+  "deep_dives": [
+   "ordering and dedupe",
+   "fan-out for large groups",
+   "presence at scale",
+   "multi-device"
+  ],
+  "red_flags": [
+   "polling every second",
+   "no ordering guarantees discussed"
+  ]
+ },
+ {
+  "id": "SD-08",
+  "title": "Typeahead / search autocomplete",
+  "track": "backend",
+  "level": 3,
+  "prompt": "Design suggestions as the user types.",
+  "scale": "10B queries/day; p99 < 100 ms",
+  "must_cover": [
+   "trie or prefix index with top-k per node",
+   "data pipeline from query logs",
+   "caching",
+   "personalization hook"
+  ],
+  "deep_dives": [
+   "updating counts without rebuilding",
+   "sharding the trie"
+  ],
+  "red_flags": [
+   "querying the main DB with LIKE per keystroke"
+  ]
+ },
+ {
+  "id": "SD-09",
+  "title": "Proximity service (Yelp)",
+  "track": "backend",
+  "level": 3,
+  "prompt": "Design search for nearby businesses with reviews.",
+  "scale": "100M businesses; 50k searches/sec",
+  "must_cover": [
+   "geohash/quadtree/S2",
+   "read replicas",
+   "business updates",
+   "caching popular areas"
+  ],
+  "deep_dives": [
+   "dense vs sparse areas",
+   "radius expansion"
+  ],
+  "red_flags": [
+   "scanning all businesses and computing distance"
+  ]
+ },
+ {
+  "id": "SD-10",
+  "title": "Instagram",
+  "track": "backend",
+  "level": 3,
+  "prompt": "Design photo upload, follow, and feed.",
+  "scale": "500M DAU; 100M uploads/day",
+  "must_cover": [
+   "upload flow with presigned URLs to object storage",
+   "image processing pipeline",
+   "CDN",
+   "feed generation",
+   "metadata DB"
+  ],
+  "deep_dives": [
+   "thumbnail generation async",
+   "hot posts",
+   "storage costs"
+  ],
+  "red_flags": [
+   "uploading images through app servers synchronously"
+  ]
+ },
+ {
+  "id": "SD-11",
+  "title": "Hotel booking",
+  "track": "backend",
+  "level": 3,
+  "prompt": "Design search and booking for hotel rooms.",
+  "scale": "1M hotels; 10k bookings/min peak",
+  "must_cover": [
+   "inventory model by date",
+   "reservation with hold",
+   "overbooking policy",
+   "payments",
+   "search vs booking consistency"
+  ],
+  "deep_dives": [
+   "race on last room (row locks vs optimistic)",
+   "cancellations"
+  ],
+  "red_flags": [
+   "eventual consistency for the booking itself"
+  ]
+ },
+ {
+  "id": "SD-12",
+  "title": "Fitness tracking (Strava)",
+  "track": "backend",
+  "level": 3,
+  "prompt": "Design activity upload, GPS tracks, leaderboards on segments.",
+  "scale": "10M activities/day",
+  "must_cover": [
+   "ingest pipeline",
+   "storage of GPS points",
+   "segment matching",
+   "feeds",
+   "privacy zones"
+  ],
+  "deep_dives": [
+   "segment matching at scale",
+   "time-series storage"
+  ],
+  "red_flags": [
+   "storing every GPS point as a relational row without discussion"
+  ]
+ },
+ {
+  "id": "SD-13",
+  "title": "Price tracker and alerts",
+  "track": "backend",
+  "level": 3,
+  "prompt": "Design a service that tracks product prices and alerts users when prices drop.",
+  "scale": "100M tracked products; 10M users",
+  "must_cover": [
+   "crawl scheduling by priority",
+   "change detection",
+   "alert fan-out",
+   "dedupe"
+  ],
+  "deep_dives": [
+   "crawl politeness and budgets",
+   "spikes on sale days"
+  ],
+  "red_flags": [
+   "crawling everything every minute"
+  ]
+ },
+ {
+  "id": "SD-14",
+  "title": "Distributed rate limiter at the edge",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design rate limiting for an API platform running in many regions.",
+  "scale": "1M req/sec globally; 100k customers; limits per customer per minute",
+  "must_cover": [
+   "algorithm choice",
+   "where it runs (edge vs gateway)",
+   "shared state (Redis) vs local counters with sync",
+   "accuracy vs latency",
+   "failure mode (fail open vs closed)"
+  ],
+  "deep_dives": [
+   "race conditions with Redis (Lua/atomic ops)",
+   "multi-region consistency",
+   "hot customers"
+  ],
+  "red_flags": [
+   "one central Redis for all regions with no latency discussion"
+  ]
+ },
+ {
+  "id": "SD-15",
+  "title": "Ticketmaster",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design ticket sales for big events with seat selection.",
+  "scale": "10M users trying to buy 50k seats in minutes",
+  "must_cover": [
+   "seat inventory and holds with expiry",
+   "virtual waiting room",
+   "payment flow",
+   "idempotency"
+  ],
+  "deep_dives": [
+   "contention on the same seats",
+   "fairness",
+   "bots"
+  ],
+  "red_flags": [
+   "locking a whole table",
+   "no waiting room for spikes"
+  ]
+ },
+ {
+  "id": "SD-16",
+  "title": "Ride sharing (Uber)",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design rider-driver matching and trip tracking.",
+  "scale": "10M rides/day; driver location every 4 s",
+  "must_cover": [
+   "location ingestion",
+   "geo index of drivers",
+   "matching",
+   "trip state machine",
+   "ETA",
+   "surge hook"
+  ],
+  "deep_dives": [
+   "hot cells in cities",
+   "matching consistency (one driver, one ride)"
+  ],
+  "red_flags": [
+   "storing every location update in the main DB"
+  ]
+ },
+ {
+  "id": "SD-17",
+  "title": "Dropbox / file sync",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design file storage and sync across devices.",
+  "scale": "500M users; avg 10 GB each",
+  "must_cover": [
+   "chunking and dedupe",
+   "metadata service",
+   "presigned uploads",
+   "sync protocol and change log",
+   "conflict handling"
+  ],
+  "deep_dives": [
+   "resumable uploads",
+   "delta sync",
+   "conflicts"
+  ],
+  "red_flags": [
+   "uploading whole files on each change"
+  ]
+ },
+ {
+  "id": "SD-18",
+  "title": "YouTube",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design video upload, processing and streaming.",
+  "scale": "500 hours uploaded/minute; 1B views/day",
+  "must_cover": [
+   "upload",
+   "transcoding pipeline (DAG of jobs)",
+   "adaptive bitrate (HLS/DASH)",
+   "CDN",
+   "metadata",
+   "view counts"
+  ],
+  "deep_dives": [
+   "transcoding at scale",
+   "CDN cost",
+   "approximate counters"
+  ],
+  "red_flags": [
+   "serving video from app servers"
+  ]
+ },
+ {
+  "id": "SD-19",
+  "title": "Ad click aggregator",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design a system that counts ad clicks per ad per minute for billing and dashboards.",
+  "scale": "10B clicks/day; queries within 1 minute of freshness",
+  "must_cover": [
+   "event ingestion (Kafka)",
+   "stream aggregation with windows",
+   "dedupe",
+   "storage for queries (OLAP)",
+   "reconciliation batch job"
+  ],
+  "deep_dives": [
+   "late events and watermarks",
+   "exactly-once counting",
+   "hot ads"
+  ],
+  "red_flags": [
+   "counting in the request path with DB increments"
+  ]
+ },
+ {
+  "id": "SD-20",
+  "title": "Top-K trending (heavy hitters)",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design a service showing the top 100 trending items (songs, hashtags) over the last hour/day.",
+  "scale": "1M events/sec",
+  "must_cover": [
+   "windowed counts",
+   "count-min sketch + heap vs exact",
+   "partitioned aggregation and merge"
+  ],
+  "deep_dives": [
+   "accuracy vs memory",
+   "sliding windows"
+  ],
+  "red_flags": [
+   "exact counts in one DB"
+  ]
+ },
+ {
+  "id": "SD-21",
+  "title": "Distributed cache",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design a distributed in-memory cache cluster (like Memcached/Redis Cluster).",
+  "scale": "10M ops/sec; 5 TB",
+  "must_cover": [
+   "consistent hashing",
+   "replication",
+   "eviction",
+   "client vs proxy routing",
+   "hot keys"
+  ],
+  "deep_dives": [
+   "rebalancing on node changes",
+   "thundering herd/cache stampede"
+  ],
+  "red_flags": [
+   "modulo hashing with no rebalancing plan"
+  ]
+ },
+ {
+  "id": "SD-22",
+  "title": "Distributed job scheduler",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design a service that runs millions of scheduled and recurring jobs reliably.",
+  "scale": "10M jobs/day; jobs run once",
+  "must_cover": [
+   "job store",
+   "time-bucketed polling or priority queues",
+   "leases and heartbeats",
+   "at-least-once with idempotent jobs",
+   "retries"
+  ],
+  "deep_dives": [
+   "duplicate execution prevention",
+   "scaling the dispatcher"
+  ],
+  "red_flags": [
+   "single cron box"
+  ]
+ },
+ {
+  "id": "SD-23",
+  "title": "Online judge (LeetCode)",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design code submission and judging.",
+  "scale": "100k submissions/min during contests",
+  "must_cover": [
+   "sandboxed execution (containers/VMs)",
+   "queue",
+   "results",
+   "leaderboard during contests",
+   "security"
+  ],
+  "deep_dives": [
+   "isolation and resource limits",
+   "contest spikes"
+  ],
+  "red_flags": [
+   "running user code on API servers"
+  ]
+ },
+ {
+  "id": "SD-24",
+  "title": "Webhook delivery platform",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design a service that delivers webhooks to customers reliably.",
+  "scale": "50M events/day; customer endpoints flaky",
+  "must_cover": [
+   "outbox/event source",
+   "per-customer queues",
+   "retries with backoff",
+   "signing (HMAC)",
+   "ordering",
+   "dead letters"
+  ],
+  "deep_dives": [
+   "one slow customer blocking others",
+   "replay",
+   "backpressure"
+  ],
+  "red_flags": [
+   "retry in-process forever"
+  ]
+ },
+ {
+  "id": "SD-25",
+  "title": "Freight tracking platform",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Scale the shipments service in this repo to a real product.",
+  "scale": "50k shippers; 5M status events/day; customers poll and receive webhooks",
+  "must_cover": [
+   "data model",
+   "Postgres with indexes",
+   "event bus",
+   "webhook delivery",
+   "ETA service",
+   "idempotency",
+   "multi-tenant isolation"
+  ],
+  "deep_dives": [
+   "status event ordering",
+   "hot shippers",
+   "migration from in-memory"
+  ],
+  "red_flags": [
+   "skipping idempotency or tenancy"
+  ]
+ },
+ {
+  "id": "SD-26",
+  "title": "Live comments",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design live comments on popular live streams.",
+  "scale": "10M concurrent viewers on one stream",
+  "must_cover": [
+   "pub/sub fan-out",
+   "connection servers",
+   "sampling at scale",
+   "moderation hook"
+  ],
+  "deep_dives": [
+   "fan-out to millions",
+   "ordering vs latency"
+  ],
+  "red_flags": [
+   "one DB write and read per viewer per second"
+  ]
+ },
+ {
+  "id": "SD-27",
+  "title": "Email service",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design a service that lets apps send transactional email.",
+  "scale": "100M emails/day",
+  "must_cover": [
+   "API",
+   "queue",
+   "templates",
+   "sending pools and IP reputation",
+   "bounces/complaints handling",
+   "tracking"
+  ],
+  "deep_dives": [
+   "deliverability",
+   "rate limits per recipient domain"
+  ],
+  "red_flags": [
+   "ignoring bounces"
+  ]
+ },
+ {
+  "id": "SD-28",
+  "title": "Food delivery",
+  "track": "backend",
+  "level": 4,
+  "prompt": "Design ordering, restaurant dispatch and courier tracking.",
+  "scale": "5M orders/day",
+  "must_cover": [
+   "order state machine",
+   "restaurant integration",
+   "courier assignment",
+   "ETAs",
+   "payments"
+  ],
+  "deep_dives": [
+   "peak dinner traffic",
+   "courier matching"
+  ],
+  "red_flags": [
+   "single monolithic DB with no thought to hot paths"
+  ]
+ },
+ {
+  "id": "SD-29",
+  "title": "Payment system",
+  "track": "backend",
+  "level": 5,
+  "prompt": "Design a payment service that charges cards through PSPs and keeps a ledger.",
+  "scale": "1M payments/day; must never double-charge",
+  "must_cover": [
+   "idempotency keys",
+   "payment state machine",
+   "double-entry ledger",
+   "PSP integration",
+   "reconciliation"
+  ],
+  "deep_dives": [
+   "exactly-once semantics in practice",
+   "retries with PSP timeouts",
+   "refunds"
+  ],
+  "red_flags": [
+   "floating-point money",
+   "no idempotency"
+  ]
+ },
+ {
+  "id": "SD-30",
+  "title": "Key-value store (Dynamo)",
+  "track": "backend",
+  "level": 5,
+  "prompt": "Design a highly available distributed key-value store.",
+  "scale": "100k writes/sec; multi-AZ",
+  "must_cover": [
+   "partitioning with consistent hashing",
+   "replication factor",
+   "quorum (N, R, W)",
+   "vector clocks/LWW",
+   "hinted handoff",
+   "anti-entropy (Merkle trees)"
+  ],
+  "deep_dives": [
+   "tunable consistency",
+   "failure detection (gossip)"
+  ],
+  "red_flags": [
+   "single leader with no partitioning"
+  ]
+ },
+ {
+  "id": "SD-31",
+  "title": "Message queue (Kafka)",
+  "track": "backend",
+  "level": 5,
+  "prompt": "Design a durable, partitioned message log.",
+  "scale": "1M messages/sec",
+  "must_cover": [
+   "partitions",
+   "replication with leader/ISR",
+   "offsets and consumer groups",
+   "retention",
+   "ordering per partition"
+  ],
+  "deep_dives": [
+   "exactly-once (idempotent producers, transactions)",
+   "rebalancing"
+  ],
+  "red_flags": [
+   "no ordering or durability discussion"
+  ]
+ },
+ {
+  "id": "SD-32",
+  "title": "Metrics and monitoring",
+  "track": "backend",
+  "level": 5,
+  "prompt": "Design a system that collects metrics from 100k servers and alerts.",
+  "scale": "10M data points/sec",
+  "must_cover": [
+   "push vs pull",
+   "time-series storage (compression, downsampling)",
+   "query layer",
+   "alerting rules and dedupe"
+  ],
+  "deep_dives": [
+   "cardinality explosions",
+   "retention tiers"
+  ],
+  "red_flags": [
+   "storing raw points forever in a relational DB"
+  ]
+ },
+ {
+  "id": "SD-33",
+  "title": "Google Docs (collaborative editing)",
+  "track": "backend",
+  "level": 5,
+  "prompt": "Design real-time collaborative document editing.",
+  "scale": "10M DAU; 50 editors on one doc",
+  "must_cover": [
+   "OT vs CRDT",
+   "document server per doc",
+   "WebSockets",
+   "persistence and snapshots",
+   "presence/cursors"
+  ],
+  "deep_dives": [
+   "conflict resolution",
+   "offline edits"
+  ],
+  "red_flags": [
+   "last-write-wins on the whole document"
+  ]
+ },
+ {
+  "id": "SD-34",
+  "title": "Stock exchange",
+  "track": "backend",
+  "level": 5,
+  "prompt": "Design a matching engine and order entry for an exchange.",
+  "scale": "1M orders/sec; microsecond latency at the core",
+  "must_cover": [
+   "order book data structure",
+   "matching algorithm (price-time priority)",
+   "sequencing",
+   "market data fan-out",
+   "risk checks"
+  ],
+  "deep_dives": [
+   "determinism and replay",
+   "latency budget",
+   "failover"
+  ],
+  "red_flags": [
+   "putting the matching engine behind a database"
+  ]
+ },
+ {
+  "id": "SD-35",
+  "title": "CDN",
+  "track": "backend",
+  "level": 5,
+  "prompt": "Design a content delivery network.",
+  "scale": "Tbps of traffic; 200 PoPs",
+  "must_cover": [
+   "edge caches",
+   "request routing (DNS/anycast)",
+   "cache hierarchy",
+   "invalidation",
+   "TLS at edge"
+  ],
+  "deep_dives": [
+   "cache hit ratio",
+   "origin shielding",
+   "purge at scale"
+  ],
+  "red_flags": [
+   "every miss goes to origin with no shielding"
+  ]
+ },
+ {
+  "id": "SD-36",
+  "title": "Web crawler",
+  "track": "backend",
+  "level": 5,
+  "prompt": "Design a crawler for a search engine.",
+  "scale": "1B pages/month",
+  "must_cover": [
+   "URL frontier with priorities and politeness",
+   "fetchers",
+   "dedupe (URL and content hashes)",
+   "robots.txt",
+   "storage"
+  ],
+  "deep_dives": [
+   "traps and loops",
+   "freshness scheduling"
+  ],
+  "red_flags": [
+   "single-threaded BFS"
+  ]
+ },
+ {
+  "id": "SD-37",
+  "title": "Staff: review a flawed design",
+  "track": "backend",
+  "level": 6,
+  "prompt": "Read system-design/review/flawed-notifications-design.md and run a design review as the senior reviewer: rank the risks, ask the author questions, propose the minimum changes to approve.",
+  "scale": "see document",
+  "must_cover": [
+   "synchronous provider calls in request path",
+   "retries causing duplicates",
+   "in-memory dedupe",
+   "primary DB reads",
+   "SSRF risk on webhooks",
+   "no monitoring",
+   "big-bang rollout"
+  ],
+  "deep_dives": [
+   "prioritisation of risks",
+   "how to deliver the review constructively"
+  ],
+  "red_flags": [
+   "nitpicking style while missing the dangerous issues"
+  ]
+ },
+ {
+  "id": "SD-38",
+  "title": "Staff: zero-downtime migration RFC",
+  "track": "backend",
+  "level": 6,
+  "prompt": "Plan moving the shipments service from in-memory storage to Postgres with no downtime and no lost events.",
+  "scale": "live traffic 500 req/s",
+  "must_cover": [
+   "phases (dual write, backfill, verify, cut over, clean up)",
+   "rollback at each phase",
+   "data verification",
+   "feature flags",
+   "metrics",
+   "communication plan"
+  ],
+  "deep_dives": [
+   "consistency during dual writes",
+   "outbox for events"
+  ],
+  "red_flags": [
+   "big-bang cutover with no rollback"
+  ]
+ },
+ {
+  "id": "SD-39",
+  "title": "Staff: multi-region active-active",
+  "track": "backend",
+  "level": 6,
+  "prompt": "Take a single-region service multi-region active-active.",
+  "scale": "3 regions; RPO 0 for payments, minutes for analytics",
+  "must_cover": [
+   "data partitioning by home region",
+   "replication",
+   "conflict handling",
+   "routing",
+   "failover drills",
+   "cost"
+  ],
+  "deep_dives": [
+   "what must be strongly consistent and what can be eventual"
+  ],
+  "red_flags": [
+   "replicating everything synchronously everywhere"
+  ]
+ },
+ {
+  "id": "FSD-01",
+  "title": "iOS networking layer",
+  "track": "frontend",
+  "level": 2,
+  "prompt": "Design the networking layer of an iOS app: API client, auth, retries, errors.",
+  "scale": "50 endpoints; token refresh",
+  "must_cover": [
+   "protocol-based API client",
+   "async/await",
+   "Codable",
+   "error model",
+   "auth token refresh without duplicate requests",
+   "testability with mocks"
+  ],
+  "deep_dives": [
+   "concurrent refresh (actor)",
+   "retry policy",
+   "cancellation"
+  ],
+  "red_flags": [
+   "singletons everywhere",
+   "parsing in views"
+  ]
+ },
+ {
+  "id": "FSD-02",
+  "title": "Search with autocomplete (client)",
+  "track": "frontend",
+  "level": 2,
+  "prompt": "Design a search screen with suggestions as you type.",
+  "scale": "results from a remote API",
+  "must_cover": [
+   "debounce",
+   "cancel in-flight requests",
+   "caching",
+   "empty/loading/error states",
+   "accessibility"
+  ],
+  "deep_dives": [
+   "race between responses (stale results)",
+   "keyboard handling"
+  ],
+  "red_flags": [
+   "firing a request on every keystroke with no cancellation"
+  ]
+ },
+ {
+  "id": "FSD-03",
+  "title": "Image feed with infinite scroll",
+  "track": "frontend",
+  "level": 3,
+  "prompt": "Design an Instagram-like feed screen.",
+  "scale": "thousands of items; large images",
+  "must_cover": [
+   "pagination with cursors",
+   "image loading pipeline (memory + disk cache, downsampling)",
+   "prefetching",
+   "list performance",
+   "state management"
+  ],
+  "deep_dives": [
+   "memory pressure",
+   "cell reuse and identity",
+   "scroll performance"
+  ],
+  "red_flags": [
+   "loading full-size images into memory"
+  ]
+ },
+ {
+  "id": "FSD-04",
+  "title": "Photo upload with background transfer",
+  "track": "frontend",
+  "level": 3,
+  "prompt": "Design reliable photo uploads that continue when the app is in the background.",
+  "scale": "users upload 50 photos at once on bad networks",
+  "must_cover": [
+   "background URLSession",
+   "resumable/chunked upload",
+   "queue persistence",
+   "progress UI",
+   "retries"
+  ],
+  "deep_dives": [
+   "app killed mid-upload",
+   "duplicate uploads (idempotency)"
+  ],
+  "red_flags": [
+   "uploading in a foreground Task only"
+  ]
+ },
+ {
+  "id": "FSD-05",
+  "title": "Feature flags and remote config SDK",
+  "track": "frontend",
+  "level": 3,
+  "prompt": "Design a client SDK for feature flags.",
+  "scale": "used by 30 teams; must never crash or block launch",
+  "must_cover": [
+   "local cache and defaults",
+   "fetch on launch with timeout",
+   "evaluation rules",
+   "exposure logging",
+   "kill switch"
+  ],
+  "deep_dives": [
+   "consistency within a session",
+   "testing overrides"
+  ],
+  "red_flags": [
+   "blocking app launch on the network"
+  ]
+ },
+ {
+  "id": "FSD-06",
+  "title": "Design system component library",
+  "track": "frontend",
+  "level": 3,
+  "prompt": "Design a shared SwiftUI component library for several apps.",
+  "scale": "5 apps, 20 engineers",
+  "must_cover": [
+   "tokens (colour, type, spacing)",
+   "components API",
+   "accessibility built in",
+   "versioning via SPM",
+   "previews and snapshot tests"
+  ],
+  "deep_dives": [
+   "theming",
+   "breaking changes"
+  ],
+  "red_flags": [
+   "copy-pasted components per app"
+  ]
+ },
+ {
+  "id": "FSD-07",
+  "title": "Offline-first app with sync",
+  "track": "frontend",
+  "level": 4,
+  "prompt": "Design an offline-first notes or tasks app that syncs across devices.",
+  "scale": "users edit offline for days",
+  "must_cover": [
+   "local store (SwiftData/SQLite)",
+   "change tracking",
+   "sync protocol",
+   "conflict resolution",
+   "background sync"
+  ],
+  "deep_dives": [
+   "conflicts on the same item",
+   "schema migrations"
+  ],
+  "red_flags": [
+   "last write wins with no discussion"
+  ]
+ },
+ {
+  "id": "FSD-08",
+  "title": "Chat client",
+  "track": "frontend",
+  "level": 4,
+  "prompt": "Design the iOS client for a chat app.",
+  "scale": "messages in real time; offline sending",
+  "must_cover": [
+   "WebSocket connection management",
+   "local message store",
+   "outgoing queue with retries",
+   "ordering and dedupe by client IDs",
+   "push notifications"
+  ],
+  "deep_dives": [
+   "reconnect and gap fill",
+   "read receipts",
+   "large conversations"
+  ],
+  "red_flags": [
+   "relying only on push notifications for delivery"
+  ]
+ },
+ {
+  "id": "FSD-09",
+  "title": "Live ride tracking screen",
+  "track": "frontend",
+  "level": 4,
+  "prompt": "Design the screen that shows a driver approaching on a map.",
+  "scale": "location updates every 2 s",
+  "must_cover": [
+   "streaming updates",
+   "map annotations animation",
+   "battery and network use",
+   "state machine of the trip"
+  ],
+  "deep_dives": [
+   "backgrounding",
+   "jitter smoothing"
+  ],
+  "red_flags": [
+   "redrawing the whole map on every update"
+  ]
+ },
+ {
+  "id": "FSD-10",
+  "title": "Analytics/logging SDK",
+  "track": "frontend",
+  "level": 4,
+  "prompt": "Design an analytics SDK used by many apps.",
+  "scale": "100 events/min per user",
+  "must_cover": [
+   "batching and persistence",
+   "flush policy",
+   "privacy and consent",
+   "sampling",
+   "thread safety"
+  ],
+  "deep_dives": [
+   "app termination",
+   "schema evolution"
+  ],
+  "red_flags": [
+   "sending each event immediately on the main thread"
+  ]
+ },
+ {
+  "id": "FSD-11",
+  "title": "Video player app",
+  "track": "frontend",
+  "level": 4,
+  "prompt": "Design a streaming video app (Netflix-style) client.",
+  "scale": "HLS streams; downloads for offline",
+  "must_cover": [
+   "AVPlayer",
+   "adaptive bitrate",
+   "downloads with AVAssetDownloadTask",
+   "resume position sync",
+   "DRM hook"
+  ],
+  "deep_dives": [
+   "memory and battery",
+   "offline licences"
+  ],
+  "red_flags": [
+   "downloading MP4 files manually"
+  ]
+ },
+ {
+  "id": "API-01",
+  "title": "REST API for a task manager",
+  "track": "api",
+  "level": 2,
+  "prompt": "Design the REST API (endpoints, payloads, status codes, errors) for a team task manager: projects, tasks, comments, assignments.",
+  "scale": "10k teams; mobile and web clients",
+  "must_cover": [
+   "resource naming and nesting",
+   "methods and status codes",
+   "error body format",
+   "pagination",
+   "filtering",
+   "partial updates (PATCH semantics)"
+  ],
+  "deep_dives": [
+   "PUT vs PATCH",
+   "consistent error model",
+   "ETags for concurrent edits"
+  ],
+  "red_flags": [
+   "verbs in URLs",
+   "200 for everything",
+   "inconsistent naming"
+  ]
+ },
+ {
+  "id": "API-02",
+  "title": "Public shipments API v1",
+  "track": "api",
+  "level": 2,
+  "prompt": "Design the public API customers use to create and track shipments with your freight company.",
+  "scale": "5k customers; integrations built by their developers",
+  "must_cover": [
+   "auth with API keys",
+   "idempotent creation",
+   "pagination",
+   "webhooks for status changes",
+   "error codes customers can act on",
+   "docs"
+  ],
+  "deep_dives": [
+   "idempotency keys",
+   "webhook signing",
+   "rate limits per customer"
+  ],
+  "red_flags": [
+   "no idempotency on POST",
+   "exposing internal IDs and fields"
+  ]
+ },
+ {
+  "id": "API-03",
+  "title": "Payments API",
+  "track": "api",
+  "level": 3,
+  "prompt": "Design an API for creating charges, refunds and listing payments for merchants.",
+  "scale": "1M charges/day; never double charge",
+  "must_cover": [
+   "idempotency keys",
+   "money as integer minor units with currency",
+   "state machine of a payment",
+   "async confirmation",
+   "webhooks",
+   "error taxonomy"
+  ],
+  "deep_dives": [
+   "retries and timeouts with the bank",
+   "refunds partial/full",
+   "versioning"
+  ],
+  "red_flags": [
+   "floats for money",
+   "no idempotency"
+  ]
+ },
+ {
+  "id": "API-04",
+  "title": "Product catalog search API",
+  "track": "api",
+  "level": 3,
+  "prompt": "Design listing/search endpoints for a catalog of 50M products with filters, sorting and facets.",
+  "scale": "5k queries/sec; p99 under 200 ms",
+  "must_cover": [
+   "query parameters design",
+   "cursor pagination",
+   "sorting stability",
+   "facets/aggregations",
+   "caching"
+  ],
+  "deep_dives": [
+   "deep pagination costs",
+   "consistency of results across pages"
+  ],
+  "red_flags": [
+   "offset pagination at page 10,000"
+  ]
+ },
+ {
+  "id": "API-05",
+  "title": "Webhooks product",
+  "track": "api",
+  "level": 3,
+  "prompt": "Design the webhooks system a developer platform offers: subscribe, receive, retry, verify.",
+  "scale": "100M events/day",
+  "must_cover": [
+   "subscription API",
+   "event schema and versioning",
+   "signing and verification",
+   "retries with backoff",
+   "replay and event log",
+   "dashboards"
+  ],
+  "deep_dives": [
+   "ordering guarantees",
+   "at-least-once and idempotent receivers",
+   "endpoint disable policy"
+  ],
+  "red_flags": [
+   "no signing",
+   "infinite retries"
+  ]
+ },
+ {
+  "id": "API-06",
+  "title": "GraphQL schema for a social feed",
+  "track": "api",
+  "level": 3,
+  "prompt": "Design the GraphQL schema and resolvers for a feed with posts, comments, likes and authors.",
+  "scale": "mobile clients; 20M DAU",
+  "must_cover": [
+   "types and connections (Relay-style pagination)",
+   "mutations",
+   "N+1 and dataloaders",
+   "query cost limits",
+   "caching"
+  ],
+  "deep_dives": [
+   "authorization per field",
+   "persisted queries"
+  ],
+  "red_flags": [
+   "resolving each author with its own DB query"
+  ]
+ },
+ {
+  "id": "API-07",
+  "title": "gRPC service for internal inventory",
+  "track": "api",
+  "level": 3,
+  "prompt": "Design the gRPC service other teams call to reserve and release stock.",
+  "scale": "50 internal services; 20k RPS",
+  "must_cover": [
+   "proto design (messages, enums, field numbers)",
+   "unary vs streaming",
+   "deadlines",
+   "error codes",
+   "backward compatibility"
+  ],
+  "deep_dives": [
+   "evolving protos safely",
+   "retries and idempotency on reservations"
+  ],
+  "red_flags": [
+   "reusing field numbers",
+   "no deadlines"
+  ]
+ },
+ {
+  "id": "API-08",
+  "title": "Rate-limited public API with plans",
+  "track": "api",
+  "level": 3,
+  "prompt": "Design rate limiting and quotas for a public API with free, pro and enterprise tiers.",
+  "scale": "100k API keys",
+  "must_cover": [
+   "limits per key and per endpoint",
+   "headers (RateLimit, Retry-After)",
+   "quota resets",
+   "burst",
+   "communication of limits",
+   "enforcement point"
+  ],
+  "deep_dives": [
+   "distributed counters",
+   "fairness",
+   "abuse detection"
+  ],
+  "red_flags": [
+   "one global limit for everyone"
+  ]
+ },
+ {
+  "id": "API-09",
+  "title": "Versioning: v1 to v2 without breaking clients",
+  "track": "api",
+  "level": 4,
+  "prompt": "Plan a breaking change (renaming fields, new pagination) across a public API used by 5,000 integrations.",
+  "scale": "5k integrations; some never update",
+  "must_cover": [
+   "additive changes first",
+   "versioning scheme",
+   "deprecation and sunset headers",
+   "migration guides",
+   "usage telemetry per version",
+   "timeline"
+  ],
+  "deep_dives": [
+   "supporting two versions in code",
+   "contract tests"
+  ],
+  "red_flags": [
+   "big-bang switch"
+  ]
+ },
+ {
+  "id": "API-10",
+  "title": "Large file upload API",
+  "track": "api",
+  "level": 4,
+  "prompt": "Design uploads of files up to 5 GB from mobile and web.",
+  "scale": "100k uploads/day; flaky mobile networks",
+  "must_cover": [
+   "presigned URLs",
+   "multipart/resumable uploads",
+   "checksums",
+   "async processing with status resource",
+   "limits and virus scanning"
+  ],
+  "deep_dives": [
+   "resume after failure",
+   "cleanup of abandoned uploads"
+  ],
+  "red_flags": [
+   "streaming 5 GB through app servers"
+  ]
+ },
+ {
+  "id": "API-11",
+  "title": "Real-time tracking API",
+  "track": "api",
+  "level": 4,
+  "prompt": "Design how customers receive live location and status updates for deliveries.",
+  "scale": "1M concurrent viewers",
+  "must_cover": [
+   "WebSockets vs SSE vs polling decision",
+   "connection management",
+   "fan-out via pub/sub",
+   "reconnection and resume tokens",
+   "auth on connections"
+  ],
+  "deep_dives": [
+   "scaling connection servers",
+   "backpressure"
+  ],
+  "red_flags": [
+   "polling every second"
+  ]
+ },
+ {
+  "id": "API-12",
+  "title": "Developer platform auth (OAuth)",
+  "track": "api",
+  "level": 4,
+  "prompt": "Design how third-party apps get access to users' data on your platform.",
+  "scale": "10k third-party apps",
+  "must_cover": [
+   "OAuth 2.0 authorization code + PKCE",
+   "scopes",
+   "token lifetimes and refresh",
+   "revocation",
+   "app review",
+   "consent screen"
+  ],
+  "deep_dives": [
+   "least privilege scopes",
+   "token storage",
+   "machine-to-machine (client credentials)"
+  ],
+  "red_flags": [
+   "sharing user passwords with apps"
+  ]
+ }
+]

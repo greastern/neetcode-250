@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="AI - Tutor current problem" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="neetcode-250" />
+    <working_directory value="$PROJECT_DIR$" />
+    <parameters value="tutor" />
+    <kind value="PACKAGE" />
+    <package value="gym/ai" />
+    <directory value="$PROJECT_DIR$" />
+    <filePath value="$PROJECT_DIR$" />
+    <method v="2" />
+  </configuration>
+</component>

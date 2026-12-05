@@ -1,0 +1,46 @@
+name: ci
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Coach, AI, katas, shipments
+        run: |
+          go vet ./...
+          go test -race ./...
+      - name: Your leetgo Go solutions compile
+        run: |
+          cd leetcode/go
+          if ls */*.go >/dev/null 2>&1; then
+            go mod tidy && go vet ./...
+          else
+            echo "No leetgo Go solutions yet"
+          fi
+  swift:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - name: Katas
+        run: swift test
+        working-directory: swift
+      - name: InventoryKit
+        run: swift test
+        working-directory: company/InventoryKit
+      - name: DispatchApp
+        run: swift test
+        working-directory: company/DispatchApp
+      - name: Your leetgo Swift solutions type-check
+        run: |
+          shopt -s nullglob
+          files=(leetcode/swift/*/*.swift)
+          if [ ${#files[@]} -eq 0 ]; then echo "No leetgo Swift solutions yet"; exit 0; fi
+          for f in "${files[@]}"; do echo "$f"; swiftc -typecheck "$f"; done
