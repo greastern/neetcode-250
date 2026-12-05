@@ -2,7 +2,9 @@ package main
 
 import (
 	"encoding/json"
+
 	"fmt"
+	"gym/internal/activity"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -57,6 +59,13 @@ func gradeSession(s *Session) (*Record, string, Verdict) {
 		}
 	}
 	v := decide(s.R, g, f, s.candidateText())
+	pat := ""
+	if s.R.Problem != nil {
+		pat = s.R.Problem.Pattern
+	}
+	activity.Add(".", activity.Event{Type: activity.InterviewEnd, ID: s.R.ID, Kind: s.R.Kind, Pattern: pat, Lang: s.R.Lang,
+		Outcome: v.Label, Minutes: int(f.ElapsedMin), Scores: v.Final, Notes: append(append([]string{}, v.Caps...), g.Flaws...),
+		Detail: s.R.Title})
 	rec := &Record{When: s.start, Kind: s.R.Kind, ID: s.R.ID, Title: s.R.Title, Lang: s.R.Lang, Model: s.L.Model,
 		Messages: s.Msgs, Facts: f, GraderIn: graderMessages(s, f.String()), GraderRaw: raw, Grade: g,
 		Verdict: v.Label, Pass: v.Pass, Final: v.Final, Caps: v.Caps}

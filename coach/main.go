@@ -29,6 +29,7 @@ import (
 	"strings"
 	"time"
 
+	"gym/internal/activity"
 	"gym/internal/ws"
 )
 
@@ -580,6 +581,7 @@ func (g *Gym) cmdLog(args []string) {
 		}
 		a.Lang = it.Lang
 		g.prog.Log = append(g.prog.Log, a)
+		activity.Add(".", activity.Event{Type: activity.Logged, ID: id, Outcome: outcome, Detail: it.Title})
 		g.save()
 		fmt.Printf("logged %s: %s\n", id, outcome)
 		return
@@ -637,6 +639,8 @@ func (g *Gym) cmdLog(args []string) {
 	if st.IntervalDays <= 1 {
 		next = "tomorrow"
 	}
+	activity.Add(".", activity.Event{Type: activity.Logged, ID: id, Pattern: it.Pattern, Lang: lang, Outcome: outcome,
+		Minutes: minutes, Detail: fmt.Sprintf("%s rating %.0f → %.0f", g.pats[it.Pattern].Name, before, after)})
 	fmt.Printf("logged %s (%s, %s): %s rating %.0f → %.0f; next review %s\n",
 		id, outcome, langName(lang), g.pats[it.Pattern].Name, before, after, next)
 	for i := range g.cur.Patterns {
@@ -1242,6 +1246,7 @@ func (g *Gym) cmdDay(args []string) {
 			step(auto, "download and merge new commits from GitHub (CI fixes, your other machine)", "git", "pull", "--ff-only")
 		}
 		step(auto, "create today's branch and switch to it; all of today's work lives here", "git", "switch", "-c", branch)
+		activity.Add(".", activity.Event{Type: activity.DayStart, ID: fmt.Sprintf("day%d", n), Detail: branch})
 		d := plan[n-1]
 		fmt.Println("\n  Pulling today's problems into your editors (leetgo):")
 		for _, p := range d.Main {
@@ -1286,11 +1291,13 @@ func (g *Gym) cmdDay(args []string) {
 			}
 		}
 		step(false, "back to main for tomorrow", "git", "switch", "main")
+		activity.Add(".", activity.Event{Type: activity.DayFinish, ID: fmt.Sprintf("day%d", n)})
 		g.prog.Day = n + 1
 		g.save()
 		fmt.Printf("\n  Day %d marked done. Tomorrow:\n", n)
 		g.printDay(n+1, true)
 	case "done":
+		activity.Add(".", activity.Event{Type: activity.DayFinish, ID: fmt.Sprintf("day%d", n)})
 		g.prog.Day = n + 1
 		g.save()
 		fmt.Printf("Day %d done.\n", n)
@@ -1328,6 +1335,11 @@ func pickWithLeetgo(n int, langs []string) bool {
 }
 
 func (g *Gym) markStarted(id string) {
+	pat := ""
+	if it := g.byID[id]; it != nil {
+		pat = it.Pattern
+	}
+	activity.Add(".", activity.Event{Type: activity.Pick, ID: id, Pattern: pat})
 	st := g.prog.Items[id]
 	if st == nil {
 		st = &ItemState{}
@@ -1389,6 +1401,16 @@ func (g *Gym) cmdRun(args []string) {
 	fmt.Println(strings.TrimRight(v.Output, "\n"))
 	fmt.Printf("\n%s\n", v.Banner())
 	saveLastRun(root, v, c)
+	typ := activity.Run
+	if mode == "submit" {
+		typ = activity.Submit
+	}
+	pat := ""
+	if it := g.byID[fmt.Sprintf("lc%d", c.Number)]; it != nil {
+		pat = it.Pattern
+	}
+	activity.Add(root, activity.Event{Type: typ, ID: fmt.Sprintf("lc%d", c.Number), Pattern: pat, Lang: c.Lang,
+		Outcome: v.Status, Detail: mode})
 
 	it := g.byID[id]
 	if mode != "submit" || it == nil {

@@ -29,14 +29,39 @@ type Message struct {
 	Content string `json:"content"`
 }
 
+// Settings saved from the panel's Setup screen (progress/settings.json). Environment
+// variables win when set.
+type Settings struct {
+	URL   string `json:"url"`
+	Model string `json:"model"`
+}
+
+func loadSettings() Settings {
+	var s Settings
+	for _, p := range []string{"progress/settings.json", "../progress/settings.json"} {
+		if b, err := os.ReadFile(p); err == nil && json.Unmarshal(b, &s) == nil {
+			break
+		}
+	}
+	return s
+}
+
 func newLLMFromEnv() *LLM {
+	st := loadSettings()
 	return &LLM{
-		BaseURL:     envOr("GYM_LLM_URL", "http://localhost:8080/v1"),
-		Model:       envOr("GYM_LLM_MODEL", "local"),
+		BaseURL:     envOr("GYM_LLM_URL", firstNonEmpty(st.URL, "http://localhost:8080/v1")),
+		Model:       envOr("GYM_LLM_MODEL", firstNonEmpty(st.Model, "local")),
 		APIKey:      envOr("GYM_LLM_KEY", "local"),
 		Temperature: 0.4,
 		HTTP:        &http.Client{Timeout: 10 * time.Minute},
 	}
+}
+
+func firstNonEmpty(a, b string) string {
+	if a != "" {
+		return a
+	}
+	return b
 }
 
 func envOr(k, def string) string {

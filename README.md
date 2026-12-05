@@ -11,15 +11,20 @@ A daily, adaptive interview-prep workspace for **Go and Swift**:
 
 ## Start here
 
-1. `docs/IDE_SETUP.md`: leetgo, GoLand, Xcode, the panel (15 min)
-2. `docs/LOCAL_AI.md`: run a local model (10 min)
-3. Then every day:
+1. `docs/IDE_SETUP.md`: leetgo, GoLand, Xcode (15 min)
+2. Start a local model (`docs/LOCAL_AI.md`, 10 min)
+3. **Double-click `Start Coach.command`** (or run "Coach - Panel" in GoLand). The coach opens in your browser; put it next to your editor. Everything happens there from now on:
 
-```bash
-go run ./coach day start    # today's branch + today's problems pulled into your editors
-go run ./ai panel           # coach panel beside GoLand/Xcode — talk, hint, run, submit
-go run ./coach day finish   # commit, push, pull request (you type the git commands)
-```
+| Section | What you do there |
+|---|---|
+| **Today** | See the day's plan; **Start day** (git branch + problems), open each problem in **GoLand** or **Xcode** with one click, **Finish day** (commit, push, pull request) |
+| **Practice** | The problem you have open: statement, your code, **Run / Run on LeetCode / Submit**, and the coach (voice or text): hints, simpler explanations, complexity, code review, videos, similar problems, debrief |
+| **Interview** | Every round type, plus full loops with a hiring-committee decision. Picks aim at your weak spots; grading stays strict |
+| **Progress** | Ratings, streak, first-try rate, interview scores, what you need most, and the **weekly review** |
+| **Log** | Everything you've done, newest first; this is what the coach and interviewer adapt to |
+| **Setup** | Tool checks and your local model's address and name |
+
+The terminal commands below still work, but you never need them.
 
 ## Each day
 

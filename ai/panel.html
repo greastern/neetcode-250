@@ -14,352 +14,509 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
     font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
-  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
-  header h1 { font-size: 15px; margin: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  header a { color: var(--text); text-decoration: none; }
-  header a:hover { text-decoration: underline; }
+  a { color: var(--accent); }
+  .app { display: grid; grid-template-columns: 148px 1fr; height: 100%; }
+  nav { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 12px 8px; gap: 2px; }
+  nav .brand { font-weight: 700; padding: 4px 10px 14px; letter-spacing: .02em; }
+  nav button { text-align: left; background: transparent; border: 0; color: var(--muted); padding: 8px 10px; border-radius: 8px; }
+  nav button.on { background: var(--raise); color: var(--text); }
+  nav button:hover { color: var(--text); }
+  nav .foot { margin-top: auto; font-size: 11.5px; color: var(--muted); padding: 8px 10px; line-height: 1.6; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 6px; }
+  .dot.ok { background: var(--good); } .dot.no { background: var(--bad); }
+  section.view { display: none; height: 100%; min-height: 0; }
+  section.view.on { display: flex; flex-direction: column; }
+  .scroll { overflow: auto; padding: 20px 24px; flex: 1; }
+  h2 { font-size: 18px; margin: 0 0 4px; } h3 { font-size: 12px; margin: 22px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .sub { color: var(--muted); margin-bottom: 14px; }
+  button { background: var(--raise); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--accent); } button:disabled { opacity: .5; cursor: default; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  button.small { font-size: 12px; padding: 3px 9px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .item { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .item:last-child { border-bottom: 0; }
+  .item .grow { flex: 1; min-width: 0; }
   .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--raise); color: var(--muted); white-space: nowrap; }
   .Easy { color: #68d391; } .Medium { color: var(--warn); } .Hard { color: var(--bad); }
-  .spacer { flex: 1; }
-  .timer { font-family: var(--mono); color: var(--muted); }
-  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .seg button { border: 0; border-radius: 0; background: transparent; }
-  .seg button.on { background: var(--accent); color: var(--accent-ink); }
-  button { background: var(--raise); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
-    padding: 6px 12px; font: inherit; cursor: pointer; }
-  button:hover { border-color: var(--accent); }
-  button:disabled { opacity: .5; cursor: default; }
-  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
-  main { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.1fr); height: calc(100% - 53px); }
+  .check { width: 18px; text-align: center; }
+  .muted { color: var(--muted); }
+  pre { font-family: var(--mono); font-size: 12.5px; background: #0b0e12; border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow: auto; white-space: pre-wrap; }
+  .needs li { margin: 3px 0; }
+  /* practice + interview split */
+  .split { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.15fr); height: 100%; min-height: 0; }
   .col { display: flex; flex-direction: column; min-height: 0; }
   .left { border-right: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  .bar h1 { font-size: 15px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar a { color: var(--text); text-decoration: none; }
+  .spacer { flex: 1; } .timer { font-family: var(--mono); color: var(--muted); }
   .tabs { display: flex; gap: 4px; padding: 8px 12px 0; }
   .tabs button { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; color: var(--muted); }
   .tabs button.on { color: var(--text); background: var(--panel); }
-  .pane { flex: 1; overflow: auto; padding: 14px 16px; background: var(--panel); border-top: 1px solid var(--line); }
-  .pane pre, .msg pre { font-family: var(--mono); font-size: 12.5px; background: #0b0e12; border: 1px solid var(--line);
-    border-radius: 8px; padding: 10px; overflow: auto; white-space: pre; }
-  .statement { white-space: pre-wrap; }
-  .runbar { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--panel); align-items: center; }
-  .verdict { font-weight: 600; }
-  .verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
+  .pane { flex: 1; overflow: auto; padding: 14px 16px; background: var(--panel); border-top: 1px solid var(--line); white-space: pre-wrap; }
+  .runbar { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--panel); align-items: center; flex-wrap: wrap; }
+  .verdict { font-weight: 600; } .verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
   .chat { flex: 1; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
   .msg { max-width: 92%; padding: 10px 12px; border-radius: 12px; background: var(--raise); white-space: pre-wrap; word-wrap: break-word; }
   .msg.you { align-self: flex-end; background: #1f3b3a; }
   .msg.system { max-width: 100%; background: #14181e; border: 1px solid var(--line); }
-  .msg a { color: var(--accent); }
   .who { font-size: 11px; color: var(--muted); margin-bottom: 2px; text-transform: uppercase; letter-spacing: .04em; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--line); }
   .chips button { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; }
   .composer { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--panel); }
-  .composer textarea { flex: 1; resize: none; height: 44px; background: var(--bg); color: var(--text); border: 1px solid var(--line);
-    border-radius: 8px; padding: 10px; font: inherit; }
+  .composer textarea { flex: 1; resize: none; height: 44px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: inherit; }
   .mic { width: 44px; height: 44px; border-radius: 50%; padding: 0; font-size: 18px; }
   .mic.live { background: var(--bad); border-color: var(--bad); animation: pulse 1.2s infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(245,101,101,.25); } }
-  .toggles { display: flex; gap: 12px; padding: 0 12px 10px; color: var(--muted); font-size: 12.5px; background: var(--panel); }
+  .toggles { display: flex; gap: 12px; padding: 0 12px 10px; color: var(--muted); font-size: 12.5px; background: var(--panel); flex-wrap: wrap; }
   .toggles label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
-  .empty { color: var(--muted); padding: 24px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-bottom: 14px; }
-  .card { background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
-  .card b { display: block; font-size: 20px; }
-  .card span { color: var(--muted); font-size: 12px; }
-  .bar { display: grid; grid-template-columns: 150px 1fr 70px; gap: 8px; align-items: center; margin: 4px 0; font-size: 12.5px; }
-  .bar .track { height: 8px; background: var(--raise); border-radius: 4px; overflow: hidden; }
-  .bar .fill { height: 100%; background: var(--accent); }
-  .bar.locked { opacity: .45; }
-  h3 { font-size: 13px; margin: 16px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
   .interim { color: var(--muted); font-style: italic; padding: 0 16px 6px; min-height: 18px; }
+  .empty { color: var(--muted); padding: 24px; }
+  /* interview picker */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .round { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer; }
+  .round:hover, .round.on { border-color: var(--accent); }
+  .round b { display: block; margin-bottom: 2px; } .round span { color: var(--muted); font-size: 12.5px; }
+  input:not([type]), select, input[type=number] { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-bottom: 8px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .stat b { display: block; font-size: 20px; } .stat span { color: var(--muted); font-size: 12px; }
+  .pbar { display: grid; grid-template-columns: 170px 1fr 80px; gap: 8px; align-items: center; margin: 4px 0; font-size: 12.5px; }
+  .pbar .track { height: 8px; background: var(--raise); border-radius: 4px; overflow: hidden; } .pbar .fill { height: 100%; background: var(--accent); }
+  .pbar.locked { opacity: .45; }
+  .ev { display: grid; grid-template-columns: 110px 28px 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .ev time { color: var(--muted); font-family: var(--mono); font-size: 12px; }
 </style>
 </head>
 <body>
-<header>
-  <h1 id="title">Waiting for you to open a problem…</h1>
-  <span class="tag" id="diff"></span><span class="tag" id="pattern"></span><span class="tag" id="lang"></span>
-  <span class="spacer"></span>
-  <span class="timer" id="timer"></span>
-  <div class="seg" role="group" aria-label="Mode">
-    <button id="m-coach" class="on">Coach</button>
-    <button id="m-interview">Interview</button>
-  </div>
-</header>
-<main>
-  <section class="col left">
-    <div class="tabs">
-      <button data-tab="problem" class="on">Problem</button>
-      <button data-tab="code">My code</button>
-      <button data-tab="result">Result</button>
-      <button data-tab="progress">Progress</button>
-    </div>
-    <div class="pane" id="pane"></div>
-    <div class="runbar">
-      <button id="run-local">Run tests</button>
-      <button id="run-remote">Run on LeetCode</button>
-      <button id="submit" class="primary">Submit</button>
-      <span class="verdict" id="verdict"></span>
-    </div>
-  </section>
-  <section class="col">
-    <div class="chat" id="chat"><div class="empty">Save your solution file in GoLand or Xcode and I'll pick it up. Then talk to me: press the mic or type.</div></div>
-    <div class="interim" id="interim"></div>
-    <div class="chips" id="chips"></div>
-    <div class="composer">
-      <button class="mic" id="mic" title="Talk (click to start and stop)">🎙</button>
-      <textarea id="input" placeholder="Talk through your approach… (Enter to send, Shift+Enter for a new line)"></textarea>
-      <button id="send">Send</button>
-    </div>
-    <div class="toggles">
-      <label><input type="checkbox" id="speak"> Read replies aloud</label>
-      <label><input type="checkbox" id="handsfree"> Hands-free (listen continuously)</label>
-      <label><input type="checkbox" id="react" checked> Coach reacts to test results</label>
+<div class="app">
+  <nav>
+    <div class="brand">Coach</div>
+    <button data-view="today" class="on">Today</button>
+    <button data-view="practice">Practice</button>
+    <button data-view="interview">Interview</button>
+    <button data-view="progress">Progress</button>
+    <button data-view="log">Log</button>
+    <button data-view="setup">Setup</button>
+    <div class="foot"><div><span class="dot" id="model-dot"></span><span id="model-name">model…</span></div><div id="branch"></div></div>
+  </nav>
+
+  <!-- TODAY -->
+  <section class="view on" id="v-today"><div class="scroll" id="today"></div></section>
+
+  <!-- PRACTICE -->
+  <section class="view" id="v-practice">
+    <div class="split">
+      <div class="col left">
+        <div class="bar"><h1 id="p-title">Save a solution file in GoLand or Xcode…</h1><span class="tag" id="p-diff"></span><span class="tag" id="p-pattern"></span><span class="tag" id="p-lang"></span></div>
+        <div class="tabs"><button data-tab="problem" class="on">Problem</button><button data-tab="code">My code</button><button data-tab="result">Result</button></div>
+        <div class="pane" id="p-pane"></div>
+        <div class="runbar">
+          <button onclick="run('local')">Run tests</button><button onclick="run('remote')">Run on LeetCode</button>
+          <button class="primary" onclick="run('submit')">Submit</button><span class="verdict" id="p-verdict"></span>
+        </div>
+      </div>
+      <div class="col" id="chat-coach"></div>
     </div>
   </section>
-</main>
+
+  <!-- INTERVIEW -->
+  <section class="view" id="v-interview">
+    <div class="scroll" id="iv-picker"></div>
+    <div class="split" id="iv-live" style="display:none">
+      <div class="col left">
+        <div class="bar"><h1 id="iv-title"></h1><span class="spacer"></span><span class="timer" id="iv-timer"></span></div>
+        <div class="pane" id="iv-brief"></div>
+        <div class="runbar" id="iv-runbar"></div>
+      </div>
+      <div class="col" id="chat-interview"></div>
+    </div>
+  </section>
+
+  <!-- PROGRESS / LOG / SETUP -->
+  <section class="view" id="v-progress"><div class="scroll" id="progress"></div></section>
+  <section class="view" id="v-log"><div class="scroll" id="log"></div></section>
+  <section class="view" id="v-setup"><div class="scroll" id="setup"></div></section>
+</div>
+
 <script>
 const $ = (id) => document.getElementById(id);
-let mode = "coach", tab = "problem", state = {}, key = null, started = {}, busy = false;
-
-const CHIPS = {
-  coach: [["hint","Hint"],["simpler","Explain simpler"],["complexity","My complexity?"],["review","Review my code"],
-          ["resources","Video & reading"],["similar","Similar problem"],["end","Finish & debrief"]],
-  interview: [["hint","Ask for a hint"],["end","End & grade"]],
-};
-
-function esc(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function md(s) {
-  const parts = s.split(/```(\w*)\n?([\s\S]*?)```/g);
-  let html = "";
+  const parts = String(s ?? "").split(/```(\w*)\n?([\s\S]*?)```/g); let h = "";
   for (let i = 0; i < parts.length; i++) {
-    if (i % 3 === 0) {
-      html += esc(parts[i])
-        .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-        .replace(/`([^`]+)`/g, "<code>$1</code>")
-        .replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
-    } else if (i % 3 === 2) {
-      html += "<pre>" + esc(parts[i]) + "</pre>";
-    }
+    if (i % 3 === 0) h += esc(parts[i]).replace(/^#+ (.*)$/gm, "<b>$1</b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>").replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+    else if (i % 3 === 2) h += "<pre>" + esc(parts[i]) + "</pre>";
   }
-  return html;
+  return h;
+}
+const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+let view = "today", state = {};
+
+// ---------------------------------------------------------------- navigation
+document.querySelectorAll("nav button[data-view]").forEach(b => b.onclick = () => show(b.dataset.view));
+function show(v) {
+  view = v;
+  document.querySelectorAll("nav button[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+  document.querySelectorAll("section.view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  ({ today: loadToday, progress: loadProgress, log: loadLog, setup: loadSetup, interview: renderInterview, practice: () => {} })[v]();
 }
 
-function addMsg(who, text) {
-  const chat = $("chat");
-  if (chat.querySelector(".empty")) chat.innerHTML = "";
-  const el = document.createElement("div");
-  el.className = "msg " + (who === "you" ? "you" : who === "system" ? "system" : "");
-  el.innerHTML = '<div class="who">' + esc(who) + '</div><div class="body"></div>';
-  el.querySelector(".body").innerHTML = md(text);
-  chat.appendChild(el);
-  chat.scrollTop = chat.scrollHeight;
-  return el;
-}
-
-function renderChips() {
-  $("chips").innerHTML = "";
-  for (const [kind, label] of CHIPS[mode]) {
-    const b = document.createElement("button");
-    b.textContent = label;
-    b.onclick = () => talk("", kind);
-    $("chips").appendChild(b);
+// ---------------------------------------------------------------- chat component (voice included)
+class Chat {
+  constructor(el, mode, chips) {
+    this.el = el; this.mode = mode; this.busy = false;
+    el.innerHTML = '<div class="chat"></div><div class="interim"></div><div class="chips"></div>' +
+      '<div class="composer"><button class="mic" title="Talk (click to start and stop)">🎙</button>' +
+      '<textarea placeholder="Talk it through… (Enter to send, Shift+Enter for a new line)"></textarea><button>Send</button></div>' +
+      '<div class="toggles"><label><input type="checkbox" class="speak"> Read replies aloud</label>' +
+      '<label><input type="checkbox" class="hands"> Hands-free</label>' +
+      (mode === "coach" ? '<label><input type="checkbox" class="react" checked> React to test results</label>' : "") + "</div>";
+    this.log = el.querySelector(".chat"); this.input = el.querySelector("textarea"); this.interim = el.querySelector(".interim");
+    this.speakBox = el.querySelector(".speak"); this.hands = el.querySelector(".hands"); this.react = el.querySelector(".react");
+    const [mic, , send] = el.querySelectorAll(".composer > *");
+    this.mic = mic; this.sendBtn = send;
+    send.onclick = () => { const t = this.input.value; this.input.value = ""; this.talk(t); };
+    this.input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send.click(); } });
+    this.setChips(chips);
+    voice.attach(this);
   }
-}
-
-function renderPane() {
-  const p = state.problem;
-  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-  if (!p) { $("pane").innerHTML = '<div class="empty">' + esc(state.error || "No problem yet.") + "</div>"; return; }
-  if (tab === "problem") {
-    const st = p.statement || "No statement saved locally. Open it on LeetCode: " + (p.item ? p.item.url : "");
-    $("pane").innerHTML = '<div class="statement">' + md(st) + "</div>";
-  } else if (tab === "code") {
-    $("pane").innerHTML = '<div class="who">' + esc(p.current.file) + "</div><pre>" + esc(p.code || "") + "</pre>";
-  } else if (tab === "progress") {
-    renderProgress();
-  } else {
-    const lr = state.lastRun;
-    $("pane").innerHTML = lr ? "<pre>" + esc(lr.verdict.command + "\n\n" + lr.verdict.output) + "</pre>" : '<div class="empty">No runs yet.</div>';
+  setChips(chips) {
+    const box = this.el.querySelector(".chips"); box.innerHTML = "";
+    for (const [kind, label, fn] of chips) { const b = document.createElement("button"); b.textContent = label; b.onclick = fn || (() => this.talk("", kind)); box.appendChild(b); }
   }
-}
-
-function renderHeader() {
-  const p = state.problem;
-  if (!p) return;
-  const it = p.item;
-  $("title").innerHTML = it ? '<a href="' + it.url + '" target="_blank">' + it.number + ". " + esc(it.title) + "</a>"
-                            : "Problem " + p.current.number;
-  $("diff").textContent = it ? it.difficulty : ""; $("diff").className = "tag " + (it ? it.difficulty : "");
-  $("pattern").textContent = p.pattern || "";
-  $("lang").textContent = (p.current.lang === "swift" ? "Swift" : "Go") + (p.current.source === "variant" ? " · variant" : "");
-  const lr = state.lastRun;
-  if (lr && lr.problem && lr.problem.number === p.current.number) {
-    const v = lr.verdict;
-    $("verdict").textContent = (v.passed ? "✅ " : "❌ ") + v.status;
-    $("verdict").className = "verdict " + (v.passed ? "ok" : "no");
-  } else { $("verdict").textContent = ""; }
-}
-
-function tick() {
-  if (state.elapsed == null) { $("timer").textContent = ""; return; }
-  state.elapsed += 1;
-  const m = Math.floor(state.elapsed / 60), s = Math.floor(state.elapsed % 60);
-  $("timer").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0") + (state.minutes ? " / " + state.minutes + ":00" : "");
-}
-setInterval(tick, 1000);
-
-let progress = null;
-async function renderProgress() {
-  if (!progress) { $("pane").innerHTML = '<div class="empty">Loading…</div>'; }
-  try { progress = await (await fetch("/api/progress")).json(); } catch (e) { return; }
-  if (tab !== "progress") return;
-  const p = progress;
-  const card = (v, l) => '<div class="card"><b>' + v + "</b><span>" + l + "</span></div>";
-  let h = '<div class="cards">' + card(p.day + " / " + p.planDays, "plan day") + card(p.solved + " / " + p.totalProblems, "problems solved") +
-    card(p.streak + " 🔥", "day streak") + card(Math.round(p.cleanRate * 100) + "%", "clean solves (last 20)") +
-    card(p.minutes7, "minutes this week") + card(p.goAttempts + " · " + p.swiftAttempts, "Go · Swift attempts") + "</div>";
-  h += '<button id="review-btn" class="primary">Weekly review with the AI</button>';
-  if (p.weak && p.weak.length) h += "<h3>Weakest</h3>" + esc(p.weak.join(" · "));
-  if (p.focus && p.focus.length) h += "<h3>This week's focus</h3>" + esc(p.focus.join(" · "));
-  h += "<h3>Patterns (rating)</h3>";
-  for (const s of p.patterns) {
-    const pct = Math.max(0, Math.min(100, (s.rating - 800) / 10));
-    h += '<div class="bar' + (s.unlocked ? "" : " locked") + '"><span>' + esc(s.name) + '</span><div class="track"><div class="fill" style="width:' + pct +
-      '%"></div></div><span>' + Math.round(s.rating) + " · " + s.solved + "/" + s.total + "</span></div>";
+  clear(lines) { this.log.innerHTML = ""; for (const m of (lines || [])) this.add(m.who, m.text); }
+  add(who, text) {
+    const d = document.createElement("div");
+    d.className = "msg " + (who === "you" ? "you" : who === "system" ? "system" : "");
+    d.innerHTML = '<div class="who">' + esc(who) + '</div><div class="body">' + md(text) + "</div>";
+    this.log.appendChild(d); this.log.scrollTop = this.log.scrollHeight; return d;
   }
-  if (p.recentMisses && p.recentMisses.length) {
-    h += "<h3>Recent misses</h3>";
-    for (const m of p.recentMisses) h += "<div>" + m.number + ". " + esc(m.title) + " — " + m.outcome + " (" + m.when + ")" + (m.lesson ? '<br><span style="color:var(--muted)">' + esc(m.lesson) + "</span>" : "") + "</div>";
-  }
-  if (p.interviews) {
-    h += "<h3>Mock interviews (" + p.interviews + ")</h3>";
-    h += esc(Object.entries(p.interviewPass || {}).map(([k, v]) => k + " " + v + " passed").join(" · "));
-    if (p.commonCaps && p.commonCaps.length) h += '<br><span style="color:var(--muted)">Keeps costing you: ' + esc(p.commonCaps.join("; ")) + "</span>";
-  }
-  $("pane").innerHTML = h;
-  $("review-btn").onclick = async () => {
-    $("review-btn").disabled = true; $("review-btn").textContent = "The AI is reading your history…";
-    const r = await (await fetch("/api/review", { method: "POST" })).json();
-    addMsg("system", r.review); progress = null; renderProgress();
-  };
-}
-
-async function poll() {
-  try {
-    const r = await fetch("/api/state?mode=" + mode);
-    state = await r.json();
-  } catch (e) { return; }
-  renderHeader(); if (tab !== "progress" && (tab !== "code" || !document.querySelector(".pane pre:hover"))) renderPane();
-  const p = state.problem;
-  const k = p ? [p.current.source, p.current.number, p.current.lang, mode].join("/") : null;
-  if (k && k !== key) {
-    key = k;
-    $("chat").innerHTML = "";
-    for (const m of (state.chat || [])) addMsg(m.who, m.text);
-    if (!(state.chat || []).length && !started[k]) { started[k] = true; talk("", "start"); }
-  }
-}
-setInterval(poll, 2000);
-
-async function talk(text, kind = "say") {
-  if (busy) return;
-  if (kind === "say" && !text.trim()) return;
-  busy = true; $("send").disabled = true;
-  const shown = { say: text, hint: "Can I get a hint?", simpler: "Explain that more simply.", complexity: "What's the complexity of my code?",
-                  review: "Review my code.", resources: "Send me something to watch or read.", similar: "Give me a similar problem.",
-                  end: mode === "interview" ? "I'm done. Grade me." : "I'm done. Debrief me." }[kind];
-  if (shown) addMsg("you", shown);
-  const el = addMsg(mode === "interview" ? "interviewer" : "coach", "…");
-  let full = "";
-  try {
-    const r = await fetch("/api/say", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, kind, mode }) });
-    if (!r.ok) { full = await r.text(); }
-    else {
-      const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
-      for (;;) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buf += dec.decode(value, { stream: true });
-        let i;
-        while ((i = buf.indexOf("\n\n")) >= 0) {
-          const line = buf.slice(0, i).replace(/^data: /, ""); buf = buf.slice(i + 2);
-          if (!line) continue;
-          const ev = JSON.parse(line);
-          if (ev.kind === "text") { full += ev.text; el.querySelector(".body").innerHTML = md(full); $("chat").scrollTop = $("chat").scrollHeight; }
-          if (ev.kind === "error") { full += "\n⚠ " + ev.text; el.querySelector(".body").innerHTML = md(full); }
+  async talk(text, kind = "say") {
+    if (this.busy || (kind === "say" && !text.trim())) return;
+    this.busy = true; this.sendBtn.disabled = true;
+    const shown = { say: text, hint: "Can I get a hint?", simpler: "Explain that more simply.", complexity: "What's the complexity of my code?",
+      review: "Review my code.", resources: "Send me something to watch or read.", similar: "Give me a similar problem.",
+      end: this.mode === "interview" ? "I'm done. Grade me." : "I'm done. Debrief me." }[kind];
+    if (shown) this.add("you", shown);
+    const el = this.add(this.mode === "interview" ? "interviewer" : "coach", "…");
+    let full = "";
+    try {
+      const r = await post("/api/say", { text, kind, mode: this.mode });
+      if (!r.ok) full = await r.text();
+      else {
+        const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+        for (;;) {
+          const { value, done } = await reader.read(); if (done) break;
+          buf += dec.decode(value, { stream: true }); let i;
+          while ((i = buf.indexOf("\n\n")) >= 0) {
+            const line = buf.slice(0, i).replace(/^data: /, ""); buf = buf.slice(i + 2); if (!line) continue;
+            const ev = JSON.parse(line);
+            if (ev.kind === "text" || ev.kind === "error") { full += (ev.kind === "error" ? "\n⚠ " : "") + ev.text;
+              el.querySelector(".body").innerHTML = md(full); this.log.scrollTop = this.log.scrollHeight; }
+          }
         }
       }
-    }
-  } catch (e) { full += "\n⚠ " + e; }
-  if (kind === "end") el.className = "msg system";
-  el.querySelector(".body").innerHTML = md(full || "(no reply)");
-  busy = false; $("send").disabled = false;
-  if ($("speak").checked && kind !== "end") speak(full);
+    } catch (e) { full += "\n⚠ " + e; }
+    if (kind === "end") el.className = "msg system";
+    el.querySelector(".body").innerHTML = md(full || "(no reply)");
+    this.busy = false; this.sendBtn.disabled = false;
+    if (this.speakBox.checked && kind !== "end") voice.speak(full, this);
+  }
 }
 
-async function run(m) {
-  ["run-local","run-remote","submit"].forEach(id => $(id).disabled = true);
-  $("verdict").textContent = m === "submit" ? "Submitting…" : "Running…"; $("verdict").className = "verdict";
-  try { await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: m }) }); } catch (e) {}
-  ["run-local","run-remote","submit"].forEach(id => $(id).disabled = false);
-  await poll(); tab = "result"; renderPane();
-  if ($("react").checked) talk("", "run-result");
-}
-$("run-local").onclick = () => run("local");
-$("run-remote").onclick = () => run("remote");
-$("submit").onclick = () => run("submit");
-
-document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { tab = b.dataset.tab; renderPane(); });
-function setMode(m) {
-  if (m === mode) return;
-  if (m === "interview" && !confirm("Start a strict mock interview on this problem? The interviewer won't help you, and you'll get a pass/fail grade at the end.")) return;
-  mode = m; $("m-coach").classList.toggle("on", m === "coach"); $("m-interview").classList.toggle("on", m === "interview");
-  key = null; renderChips(); poll();
-}
-$("m-coach").onclick = () => setMode("coach");
-$("m-interview").onclick = () => setMode("interview");
-$("send").onclick = () => { const t = $("input").value; $("input").value = ""; talk(t); };
-$("input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("send").click(); } });
-
-// ---- voice ----
-let speaking = false;
-function speak(text) {
-  if (!("speechSynthesis" in window)) return;
-  const plain = text.replace(/```[\s\S]*?```/g, " (code on screen) ").replace(/https?:\/\/\S+/g, " link on screen ")
-                    .replace(/[*`#]/g, "").slice(0, 1200);
-  const u = new SpeechSynthesisUtterance(plain);
-  const voices = speechSynthesis.getVoices();
-  u.voice = voices.find(v => /Samantha|Daniel|Ava|Zoe|Google US English/.test(v.name)) || voices.find(v => v.lang.startsWith("en")) || null;
-  u.rate = 1.05;
-  u.onstart = () => { speaking = true; if (rec && listening) rec.stop(); };
-  u.onend = () => { speaking = false; if ($("handsfree").checked) startListening(); };
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
-}
-
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null, listening = false, pending = "", silence = null;
-if (!SR) { $("mic").disabled = true; $("mic").title = "Voice input needs Chrome or Safari"; }
-function startListening() {
-  if (!SR || listening || speaking) return;
-  rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = true;
-  rec.onresult = (e) => {
-    let interim = "";
-    for (let i = e.resultIndex; i < e.results.length; i++) {
-      if (e.results[i].isFinal) pending += e.results[i][0].transcript + " ";
-      else interim += e.results[i][0].transcript;
-    }
-    $("interim").textContent = (pending + interim).trim();
-    clearTimeout(silence);
-    silence = setTimeout(() => { if (pending.trim()) { const t = pending.trim(); pending = ""; $("interim").textContent = ""; talk(t); } }, 1600);
+const voice = (() => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, listening = false, speaking = false, pending = "", silence = null, active = null;
+  function start(chat) {
+    if (!SR || listening || speaking) return; active = chat;
+    rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = true;
+    rec.onresult = (e) => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) pending += e.results[i][0].transcript + " "; else interim += e.results[i][0].transcript; }
+      active.interim.textContent = (pending + interim).trim(); clearTimeout(silence);
+      silence = setTimeout(() => { if (pending.trim()) { const t = pending.trim(); pending = ""; active.interim.textContent = ""; active.talk(t); } }, 1600);
+    };
+    rec.onend = () => { listening = false; chat.mic.classList.remove("live"); if (chat.hands.checked && !speaking) setTimeout(() => start(chat), 300); };
+    rec.onerror = () => { listening = false; chat.mic.classList.remove("live"); };
+    rec.start(); listening = true; chat.mic.classList.add("live");
+  }
+  function stop(chat) { chat.hands.checked = false; if (rec) rec.stop(); }
+  return {
+    attach(chat) {
+      if (!SR) { chat.mic.disabled = true; chat.mic.title = "Voice needs Chrome or Safari"; return; }
+      chat.mic.onclick = () => listening ? stop(chat) : start(chat);
+      chat.hands.onchange = () => chat.hands.checked ? start(chat) : stop(chat);
+    },
+    speak(text, chat) {
+      if (!("speechSynthesis" in window)) return;
+      const plain = text.replace(/```[\s\S]*?```/g, " (code on screen) ").replace(/https?:\/\/\S+/g, " link on screen ").replace(/[*`#]/g, "").slice(0, 1200);
+      const u = new SpeechSynthesisUtterance(plain), vs = speechSynthesis.getVoices();
+      u.voice = vs.find(v => /Samantha|Daniel|Ava|Zoe|Google US English/.test(v.name)) || vs.find(v => v.lang.startsWith("en")) || null;
+      u.rate = 1.05;
+      u.onstart = () => { speaking = true; if (rec && listening) rec.stop(); };
+      u.onend = () => { speaking = false; if (chat.hands.checked) start(chat); };
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    },
   };
-  rec.onend = () => { listening = false; $("mic").classList.remove("live"); if ($("handsfree").checked && !speaking) setTimeout(startListening, 300); };
-  rec.onerror = () => { listening = false; $("mic").classList.remove("live"); };
-  rec.start(); listening = true; $("mic").classList.add("live");
-}
-function stopListening() { $("handsfree").checked = false; if (rec) rec.stop(); }
-$("mic").onclick = () => listening ? stopListening() : startListening();
-$("handsfree").onchange = () => $("handsfree").checked ? startListening() : stopListening();
+})();
 
-renderChips(); poll();
+const coach = new Chat($("chat-coach"), "coach", [["hint","Hint"],["simpler","Explain simpler"],["complexity","My complexity?"],["review","Review my code"],
+  ["resources","Video & reading"],["similar","Similar problem"],["end","Finish & debrief"]]);
+const interviewer = new Chat($("chat-interview"), "interview", [["hint","Ask for a hint"],["end","End & grade"]]);
+
+// ---------------------------------------------------------------- TODAY
+const lvlName = { "easy-set": "easy set", medium: "medium day", hard: "hard day", final: "final week" };
+function probRow(p, tag) {
+  const star = p.core ? " ⭐" : "";
+  return '<div class="item"><span class="check">' + (p.done ? "✅" : "⬜") + '</span><div class="grow">' + (tag ? '<span class="tag">' + tag + "</span> " : "") +
+    '<a href="' + p.url + '" target="_blank">' + p.number + ". " + esc(p.title) + "</a>" + star + ' <span class="' + p.difficulty + '">' + p.difficulty + "</span> " +
+    '<span class="muted">' + esc(p.pattern || "") + "</span></div>" +
+    '<button class="small" onclick="pick(' + p.number + ",'go')\">GoLand</button><button class=\"small\" onclick=\"pick(" + p.number + ",'swift')\">Xcode</button></div>";
+}
+async function loadToday() {
+  const t = await (await fetch("/api/today")).json(); const d = t.plan || {};
+  let h = "<h2>Day " + t.day + " of " + t.planDays + (d.week ? " · week " + d.week : "") + "</h2>" +
+    '<div class="sub">' + (lvlName[d.kind] || "") + (d.minutes ? " · about " + d.minutes + " min" : "") + (t.branch ? " · on branch <code>" + esc(t.branch) + "</code>" : "") + "</div>";
+  h += '<div class="row"><button class="primary" onclick="dayAction(\'start\')">Start day</button><button onclick="dayAction(\'finish\')">Finish day (commit, push, PR)</button>' +
+       '<button onclick="dayAction(\'done\')">Mark done (no git)</button></div><pre id="day-out" style="display:none"></pre>';
+  if (t.reviewDue) h += '<div class="card">📝 Your weekly review is due. <button class="small" onclick="show(\'progress\')">Do it in Progress</button></div>';
+  if ((t.needs || []).length) h += '<div class="card"><b>What the AI is working on with you</b><ul class="needs">' + t.needs.map(n => "<li>" + esc(n) + "</li>").join("") + "</ul></div>";
+  h += "<h3>Problems</h3><div class=\"card\">";
+  if (d.kata && !d.kataDone) h += '<div class="item"><span class="check">⬜</span><div class="grow"><span class="tag">kata</span> ' + esc(d.kata) + ' <span class="muted">language mechanics for this pattern: go/katas, swift/Sources/Katas</span></div></div>';
+  for (const p of (d.main || [])) h += probRow(p, "");
+  if (d.warmup) h += probRow(d.warmup, "🔥 warm-up");
+  if (d.review) h += probRow(d.review, "🔁 review");
+  for (const r of (t.due || [])) h += probRow({ ...r, pattern: "due again (last: " + r.last + ")" }, "🔁 due");
+  if (d.final) h += '<div class="item"><div class="grow"><b>' + esc(d.final) + "</b></div></div>";
+  h += "</div>";
+  const lessons = [];
+  if (d.go) lessons.push('<div class="item"><span class="tag">Go ' + d.go.n + '</span><div class="grow"><b>' + esc(d.go.topic) + '</b><br><span class="muted">' + esc(d.go.read) + "<br>Drill: " + esc(d.go.drill) + "</span></div></div>");
+  if (d.swift) lessons.push('<div class="item"><span class="tag">Swift ' + d.swift.n + '</span><div class="grow"><a href="' + d.swift.url + '" target="_blank">' + esc(d.swift.title) + "</a>" + (d.swift.tie ? '<br><span class="muted">Then: ' + esc(d.swift.tie) + "</span>" : "") + "</div></div>");
+  if (d.git) lessons.push('<div class="item"><span class="tag">Git ' + d.git.n + '</span><div class="grow"><b>' + esc(d.git.topic) + '</b><br><span class="muted">docs/GIT.md #' + d.git.n + (d.git.lab ? " · lab: tools/git-labs/" + d.git.lab + ".sh" : "") + "</span></div></div>");
+  if (d.api) lessons.push('<div class="item"><span class="tag">API ' + d.api.n + '</span><div class="grow"><b>' + esc(d.api.topic) + '</b><br><span class="muted">docs/API_TRACK.md #' + d.api.n + "</span></div></div>");
+  if (d.engineering) lessons.push('<div class="item"><div class="grow">' + esc(d.engineering) + "</div></div>");
+  if (lessons.length) h += "<h3>Learning</h3><div class=\"card\">" + lessons.join("") + "</div>";
+  const extra = [];
+  if (d.ticket) extra.push('<div class="item"><span class="tag">🎫 ticket</span><div class="grow">' + esc(d.ticket) + ' <span class="muted">see the TICKETS file for its codebase</span></div></div>');
+  if (d.design) extra.push('<div class="item"><span class="tag">🏗 design</span><div class="grow">' + esc(d.design) + ' <span class="muted">write it in system-design/designs/' + esc(d.design) + '.md first</span></div><button class="small" onclick="startRound(\'design\',\'' + d.design + '\')">Interview me on it</button></div>');
+  if (d.mock) extra.push('<div class="item"><span class="tag">🎤 mock</span><div class="grow">' + esc(d.mock) + '</div><button class="small primary" onclick="startRound(\'' + d.mock + '\')">Start mock</button></div>');
+  if (extra.length) h += "<h3>This week's extras</h3><div class=\"card\">" + extra.join("") + "</div>";
+  $("today").innerHTML = h;
+}
+async function dayAction(a) {
+  if (a === "finish" && !confirm("Commit today's work, push it and open a pull request?")) return;
+  const out = $("day-out"); out.style.display = "block"; out.textContent = "Working…";
+  const r = await (await post("/api/day", { action: a })).json(); out.textContent = r.output; loadToday();
+}
+async function pick(n, lang) {
+  const out = $("day-out"); if (out) { out.style.display = "block"; out.textContent = "Pulling " + n + " (" + lang + ")…"; }
+  const r = await (await post("/api/pick", { number: n, lang })).json();
+  if (out) out.textContent = r.output + "\n" + (r.message || "");
+  setTimeout(() => show("practice"), 600);
+}
+
+// ---------------------------------------------------------------- PRACTICE
+let ptab = "problem", pkey = null, started = {};
+document.querySelectorAll("#v-practice .tabs button").forEach(b => b.onclick = () => { ptab = b.dataset.tab; renderPane(); });
+function renderPane() {
+  document.querySelectorAll("#v-practice .tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === ptab));
+  const p = state.problem;
+  if (!p) { $("p-pane").innerHTML = '<div class="empty">' + esc(state.error || "Open a problem from Today, or save a solution file in your editor.") + "</div>"; return; }
+  if (ptab === "problem") $("p-pane").innerHTML = md(p.statement || "No statement saved locally. Open it on LeetCode: " + (p.item ? p.item.url : ""));
+  else if (ptab === "code") $("p-pane").innerHTML = '<div class="who">' + esc(p.current.file) + "</div><pre>" + esc(p.code) + "</pre>";
+  else $("p-pane").innerHTML = state.lastRun ? "<pre>" + esc(state.lastRun.command + "\n\n" + state.lastRun.output) + "</pre>" : '<div class="empty">No runs yet.</div>';
+}
+function renderPracticeHeader() {
+  const p = state.problem; if (!p) return; const it = p.item;
+  $("p-title").innerHTML = it ? '<a href="' + it.url + '" target="_blank">' + it.number + ". " + esc(it.title) + "</a>" : "Problem " + p.current.number;
+  $("p-diff").textContent = it ? it.difficulty : ""; $("p-diff").className = "tag " + (it ? it.difficulty : "");
+  $("p-pattern").textContent = p.pattern || "";
+  $("p-lang").textContent = (p.current.lang === "swift" ? "Swift" : "Go") + (p.current.source === "variant" ? " · variant" : "");
+  const v = state.lastRun; $("p-verdict").textContent = v ? (v.passed ? "✅ " : "❌ ") + v.status : ""; $("p-verdict").className = "verdict " + (v ? (v.passed ? "ok" : "no") : "");
+}
+async function run(m) {
+  document.querySelectorAll("#v-practice .runbar button").forEach(b => b.disabled = true);
+  $("p-verdict").textContent = m === "submit" ? "Submitting…" : "Running…"; $("p-verdict").className = "verdict";
+  try { await post("/api/run", { mode: m }); } catch (e) {}
+  document.querySelectorAll("#v-practice .runbar button").forEach(b => b.disabled = false);
+  await poll(); ptab = "result"; renderPane();
+  if (coach.react.checked) coach.talk("", "run-result");
+  if (state.interview && !state.interview.done && state.interview.kind === "coding") interviewer.talk("", "run-result");
+}
+
+// ---------------------------------------------------------------- INTERVIEW
+const ROUNDS = [
+  ["coding", "Coding (picked for you)", "A problem at your stretch level, usually from a weak pattern. No AI."],
+  ["coding-current", "Coding on my open problem", "Interview on the problem you have open right now."],
+  ["coding-hard", "Hard coding", "Well above your level, like a top-company onsite."],
+  ["ai-assisted", "AI-assisted coding", "2026 format: you may use an AI assistant in the shipments/Inventory code."],
+  ["debug", "Debugging / code comprehension", "Find a real bug in this repo's code."],
+  ["design", "System design (back end)", "Picked from what you haven't passed yet."],
+  ["design-frontend", "System design (iOS)", "Mobile and client architecture."],
+  ["design-api", "API design", "REST, GraphQL, gRPC, webhooks, auth."],
+  ["lld", "Object-oriented design", "Classes and patterns: parking lot, elevator…"],
+  ["behavioral", "Behavioral", "3 STAR questions, probed hard."],
+  ["domain-backend", "Back end & Go deep-dive", "Databases, HTTP, concurrency, Go internals."],
+  ["domain-ios", "iOS & Swift deep-dive", "ARC, concurrency, SwiftUI, performance."],
+  ["domain-api", "API deep-dive", "Status codes, pagination, OAuth, webhooks…"],
+  ["ios-build", "Live SwiftUI build", "Build a screen in 45-60 minutes."],
+];
+let catalog = null, chosen = "coding";
+async function renderInterview() {
+  const iv = state.interview;
+  if (iv && !iv.done) { $("iv-picker").style.display = "none"; $("iv-live").style.display = "grid"; renderLive(); return; }
+  if (iv && iv.done && iv.chat && iv.chat.length) { $("iv-picker").style.display = "none"; $("iv-live").style.display = "grid"; renderLive(); return; }
+  $("iv-picker").style.display = "block"; $("iv-live").style.display = "none";
+  if (!catalog) catalog = await (await fetch("/api/catalog")).json();
+  let h = "<h2>Mock interviews</h2><div class=\"sub\">Strict, pass/fail. Picks are tuned to your history; grading never is.</div>";
+  if ((catalog.needs || []).length) h += '<div class="card"><b>The interviewer will probe:</b> ' + esc(catalog.needs.slice(0, 3).join("; ")) + "</div>";
+  h += '<div class="grid">' + ROUNDS.map(([k, t, d]) => '<div class="round' + (k === chosen ? " on" : "") + '" onclick="chosen=\'' + k + '\';renderInterview()"><b>' + t + "</b><span>" + d + "</span></div>").join("") + "</div>";
+  const designs = (catalog.designs || []).filter(d => ({ design: "backend", "design-frontend": "frontend", "design-api": "api", lld: "lld" })[chosen] === d.track);
+  const prac = (catalog.practical || []).filter(x => ({ "ai-assisted": "ai-assisted", debug: "debug", "ios-build": "frontend-build" })[chosen] === x.kind);
+  h += '<div class="row" style="margin-top:14px">';
+  if (designs.length) h += '<select id="iv-id"><option value="">Pick for me</option>' + designs.map(d => '<option value="' + d.id + '">' + d.id + " · L" + d.level + " · " + esc(d.title) + "</option>").join("") + "</select>";
+  if (prac.length) h += '<select id="iv-id"><option value="">Pick for me</option>' + prac.map(d => '<option value="' + d.id + '">' + d.id + " · " + esc(d.title) + "</option>").join("") + "</select>";
+  if (chosen.startsWith("coding")) h += '<select id="iv-lang"><option value="go">Go</option><option value="swift">Swift</option></select>';
+  h += '<label class="muted">Minutes <input type="number" id="iv-min" min="15" max="90" placeholder="auto" style="width:70px"></label>';
+  h += '<button class="primary" onclick="startRound(chosen)">Start interview</button></div>';
+  h += "<h3>Full loop (several rounds, then a hiring-committee decision)</h3><div class=\"row\"><select id=\"iv-loop\">" +
+       (catalog.loops || []).map(l => '<option value="' + l.id + '">' + esc(l.title) + "</option>").join("") + '</select><button onclick="startLoop()">Start loop</button></div>';
+  $("iv-picker").innerHTML = h;
+}
+async function startRound(kind, id) {
+  const body = { kind, id: id || ($("iv-id") ? $("iv-id").value : ""), lang: $("iv-lang") ? $("iv-lang").value : "go", minutes: +($("iv-min") ? $("iv-min").value : 0) || 0 };
+  const r = await post("/api/interview/start", body);
+  if (!r.ok) { alert(await r.text()); return; }
+  await poll(); show("interview"); interviewer.clear([]); interviewer.talk("", "start");
+}
+async function startLoop() {
+  const r = await post("/api/interview/start", { loop: $("iv-loop").value });
+  if (!r.ok) { alert(await r.text()); return; }
+  await poll(); show("interview"); interviewer.clear([]); interviewer.talk("", "start");
+}
+let ivkey = null;
+function renderLive() {
+  const iv = state.interview; if (!iv) return;
+  $("iv-title").textContent = (iv.loop ? iv.loop + " · " : "") + iv.title + " · " + iv.id;
+  let brief = md(iv.brief);
+  if ((iv.tuned || []).length) brief += '<h3>Tuned to you</h3><ul class="needs">' + iv.tuned.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul>";
+  $("iv-brief").innerHTML = brief;
+  const practical = ["ai-assisted", "debug", "frontend-build"].includes(iv.kind);
+  $("iv-runbar").innerHTML = (iv.kind === "coding" ? '<span class="muted">Code in your editor. Run and submit from Practice; the interviewer sees the results.</span><button onclick="show(\'practice\')">Go to Practice</button>' :
+    practical ? '<button onclick="ivRun()">Run the tests</button><span class="muted">Your saved changes under company/ are shared automatically.</span>' : '<span class="muted">Talk or type. Use a notes file or whiteboard for diagrams and paste text here.</span>') +
+    '<span class="spacer"></span>' + (iv.done ? '<button class="primary" onclick="newInterview()">New interview</button>' :
+    !(iv.chat || []).some(m => m.who === "interviewer") ? '<button class="primary" onclick="interviewer.talk(\'\', \'start\')">Start round</button>' : "");
+  const k = iv.id + iv.title + iv.loop;
+  if (k !== ivkey) { ivkey = k; interviewer.clear(iv.chat); }
+}
+async function ivRun() { const r = await (await post("/api/interview/run")).json(); interviewer.add("system", r.output); interviewer.talk("", "run-result"); }
+function newInterview() {
+  state.interview = null; ivkey = null; $("iv-live").style.display = "none"; renderInterview();
+}
+
+// ---------------------------------------------------------------- PROGRESS
+async function loadProgress() {
+  const p = await (await fetch("/api/progress")).json();
+  const card = (v, l) => '<div class="stat"><b>' + v + "</b><span>" + l + "</span></div>";
+  let h = "<h2>Progress</h2><div class=\"sub\">Everything here comes from your activity log; the coach and the interviewer read the same data.</div>";
+  h += '<div class="cards">' + card(p.day + " / " + p.planDays, "plan day" + (p.daysBehind ? " · " + p.daysBehind + " behind" : "")) + card(p.solved + " / " + p.totalProblems, "problems solved") +
+    card(p.streak + " 🔥", "day streak") + card(Math.round(p.cleanRate * 100) + "%", "clean solves (last 20)") +
+    card(p.submissions ? Math.round(p.firstTryRate * 100) + "%" : "—", "accepted first try") + card(p.minutes7, "minutes this week") +
+    card(p.interviews, "mock interviews") + card(p.hintsAsked, "hints asked") + "</div>";
+  h += '<button class="primary" id="review-btn">Weekly review with the AI</button>';
+  const list = (t, xs) => xs && xs.length ? "<h3>" + t + '</h3><div class="card"><ul class="needs">' + xs.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" : "";
+  h += list("What you need most", p.needs) + list("Strengths", p.strengths) + list("Recent mistakes", p.recentMistakes);
+  if (p.focus && p.focus.length) h += "<h3>This week's focus</h3>" + esc(p.focus.join(" · "));
+  h += "<h3>Patterns</h3>";
+  for (const s of p.patterns) {
+    const pct = Math.max(0, Math.min(100, (s.rating - 800) / 10));
+    h += '<div class="pbar' + (s.unlocked ? "" : " locked") + '"><span>' + esc(s.name) + '</span><div class="track"><div class="fill" style="width:' + pct + '%"></div></div><span>' + Math.round(s.rating) + " · " + s.solved + "/" + s.total + "</span></div>";
+  }
+  const dims = Object.entries(p.dimAverages || {});
+  if (dims.length) h += "<h3>Interview scores (average of 4)</h3>" + dims.sort((a, b) => a[1] - b[1]).map(([k, v]) => '<div class="pbar"><span>' + esc(k.replace(/_/g, " ")) + '</span><div class="track"><div class="fill" style="width:' + (v / 4 * 100) + '%"></div></div><span>' + v.toFixed(1) + "</span></div>").join("");
+  if (p.interviewPass && Object.keys(p.interviewPass).length) h += "<h3>Pass rate by round</h3>" + esc(Object.entries(p.interviewPass).map(([k, v]) => k + " " + v).join(" · "));
+  $("progress").innerHTML = h;
+  $("review-btn").onclick = async () => {
+    $("review-btn").disabled = true; $("review-btn").textContent = "The AI is reading your history…";
+    const r = await (await post("/api/review")).json();
+    $("progress").insertAdjacentHTML("afterbegin", '<div class="card">' + md(r.review) + "</div>");
+    $("review-btn").textContent = "Done: saved to progress/reviews/";
+  };
+}
+
+// ---------------------------------------------------------------- LOG
+const ICON = { day_start: "🌅", day_finish: "🏁", pick: "📂", run: "▶️", submit: "📤", logged: "📝", hint: "💡", coach_end: "🎓", interview_end: "🎤", review: "📊", variant: "🧪" };
+let logFilter = "";
+async function loadLog() {
+  const evs = await (await fetch("/api/log?n=400")).json() || [];
+  const types = [...new Set(evs.map(e => e.type))];
+  let h = '<h2>Activity log</h2><div class="sub">Everything you do, newest first. Saved in progress/activity.jsonl; it\'s what the coach and interviewer adapt to.</div>' +
+    '<div class="row"><select onchange="logFilter=this.value;loadLog()"><option value="">All events</option>' + types.map(t => '<option' + (t === logFilter ? " selected" : "") + ">" + t + "</option>").join("") + "</select></div><div style=\"margin-top:10px\">";
+  for (const e of evs.filter(e => !logFilter || e.type === logFilter)) {
+    const when = new Date(e.at);
+    let text = "<b>" + esc(e.id || "") + "</b> " + esc(e.outcome || "") + " " + (e.detail ? '<span class="muted">' + esc(e.detail) + "</span>" : "");
+    if (e.notes && e.notes.length) text += '<ul class="needs">' + e.notes.slice(0, 6).map(n => "<li>" + esc(n) + "</li>").join("") + "</ul>";
+    h += '<div class="ev"><time>' + when.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " " + when.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) +
+      "</time><span>" + (ICON[e.type] || "•") + "</span><div>" + text + "</div></div>";
+  }
+  $("log").innerHTML = h + (evs.length ? "" : '<div class="empty">Nothing yet. Start your day from Today.</div>') + "</div>";
+}
+
+// ---------------------------------------------------------------- SETUP
+async function loadSetup() {
+  $("setup").innerHTML = "<h2>Setup</h2><div class=\"sub\">Checking your tools and model…</div>";
+  const h = await (await fetch("/api/health")).json();
+  const ok = (b, t, fix) => '<div class="item"><span class="check">' + (b ? "✅" : "❌") + '</span><div class="grow">' + t + (b ? "" : '<br><span class="muted">' + fix + "</span>") + "</div></div>";
+  $("setup").innerHTML = "<h2>Setup</h2><div class=\"sub\">Full guide: docs/IDE_SETUP.md and docs/LOCAL_AI.md</div><div class=\"card\">" +
+    ok(!h.modelError, "Local model <code>" + esc(h.model) + "</code> at " + esc(h.url) + (h.modelReply ? ' <span class="muted">replied: ' + esc(h.modelReply) + "</span>" : ""), esc(h.modelError || "") + " · start mlx_lm.server / Ollama / LM Studio and set GYM_LLM_URL and GYM_LLM_MODEL before launching the panel") +
+    ok(h.has_leetgo, "leetgo (problems, LeetCode tests, submit)", "go install github.com/j178/leetgo@latest, then log in to leetcode.com in Chrome or Safari") +
+    ok(h.has_git, "git", "xcode-select --install") + ok(h.has_gh, "GitHub CLI (pull requests from Finish day)", "brew install gh && gh auth login") +
+    ok(h.has_swift, "Swift toolchain", "Install Xcode 16+") + ok(h.has_go, "Go", "go.dev/dl") + "</div>" +
+    '<h3>Local model</h3><div class="card"><div class="row"><label class="muted">Server URL <input id="set-url" value="' + esc(h.url) + '" style="width:280px"></label>' +
+    '<label class="muted">Model name <input id="set-model" value="' + esc(h.model) + '" style="width:260px"></label><button class="primary" onclick="saveSettings()">Save &amp; test</button></div>' +
+    '<div class="muted" style="margin-top:8px">mlx_lm.server: http://localhost:8080/v1 · Ollama: http://localhost:11434/v1 · LM Studio: http://localhost:1234/v1. The model name is whatever your server lists (e.g. an mlx-community Gemma 4 instruct model).</div></div>';
+}
+async function saveSettings() {
+  const r = await post("/api/settings", { url: $("set-url").value.trim(), model: $("set-model").value.trim() });
+  if (!r.ok) { alert(await r.text()); return; }
+  loadSetup(); fetch("/api/health").then(r => r.json()).then(h => { $("model-dot").className = "dot " + (h.modelError ? "no" : "ok"); $("model-name").textContent = h.model; });
+}
+
+// ---------------------------------------------------------------- polling
+async function poll() {
+  try { state = await (await fetch("/api/state")).json(); } catch (e) { return; }
+  if (view === "practice") {
+    renderPracticeHeader();
+    if (ptab !== "code" || !document.querySelector("#p-pane pre:hover")) renderPane();
+  }
+  const p = state.problem;
+  const k = p ? [p.current.source, p.current.number, p.current.lang].join("/") : null;
+  if (k && k !== pkey) {
+    pkey = k; coach.clear(state.chat);
+    if (!(state.chat || []).length && !started[k] && view === "practice") { started[k] = true; coach.talk("", "start"); }
+  }
+  if (view === "interview" && state.interview) renderLive();
+  $("branch").textContent = state.interview && !state.interview.done ? "🎤 interview running" : "";
+}
+setInterval(poll, 2000);
+setInterval(() => {
+  for (const [obj, el] of [[state.interview, "iv-timer"]]) {
+    if (!obj || obj.done) { $(el).textContent = ""; continue; }
+    obj.elapsed = (obj.elapsed || 0) + 1;
+    const m = Math.floor(obj.elapsed / 60), s = Math.floor(obj.elapsed % 60);
+    $(el).textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0") + " / " + obj.minutes + ":00";
+  }
+}, 1000);
+document.querySelector('nav button[data-view="practice"]').addEventListener("click", () => {
+  poll().then(() => { const p = state.problem; const k = p ? [p.current.source, p.current.number, p.current.lang].join("/") : null;
+    if (k && !(state.chat || []).length && !started[k]) { started[k] = true; coach.talk("", "start"); } });
+});
+fetch("/api/health").then(r => r.json()).then(h => { $("model-dot").className = "dot " + (h.modelError ? "no" : "ok"); $("model-name").textContent = h.model; });
+poll(); loadToday();
 </script>
 </body>
 </html>

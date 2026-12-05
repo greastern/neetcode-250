@@ -66,9 +66,13 @@ Save the file (⌘S), then press the shortcut. A macOS notification shows the ve
 
 To get autocompletion for a leetgo Swift file, open the file directly in Xcode (File → Open). For bigger Swift work (katas, InventoryKit, the Dispatch app), open the `Package.swift` in that folder instead.
 
-## 6. The coach panel
+## 6. The coach (one window for everything)
 
-`go run ./ai panel` serves a page at http://127.0.0.1:4747 (only your machine can reach it).
+Start it by double-clicking **`Start Coach.command`** in the repo folder, by running **Coach - Panel** in GoLand, or with `tools/xcode/coach.sh` as an Xcode Behavior. It's a page at http://127.0.0.1:4747 that only your machine can reach. Sections: **Today · Practice · Interview · Progress · Log · Setup**. Today replaces `coach day start/finish` and `coach new`, Practice replaces `coach run/submit` and `ai tutor`, and Interview replaces every `ai <round>` command.
+
+Every action is written to **`progress/activity.jsonl`** (see it in the Log section). The coach and the interviewer both read that log: your weak patterns, the rules that keep costing you in interviews, your lowest interview dimensions, and your recent mistakes. From that it builds a short list of *needs*, shown on Today and in Progress. The coach works on those needs while it helps you. The interviewer picks problems from your weak patterns and designs you haven't passed, and probes your known weak spots, without going easier on the grade.
+
+The Practice section:
 
 - **Problem / My code / Result / Progress** tabs on the left; the conversation on the right.
 - **Talk:** press 🎙 and speak; it sends when you pause. Tick *Hands-free* to keep listening, and *Read replies aloud* to hear the coach. Voice uses the browser's built-in speech recognition, so use **Chrome or Safari** and allow the microphone. Your code and answers go only to your local model.

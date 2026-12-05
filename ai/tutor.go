@@ -2,7 +2,9 @@ package main
 
 import (
 	"encoding/json"
+
 	"fmt"
+	"gym/internal/activity"
 	"net/url"
 	"strings"
 )
@@ -79,7 +81,7 @@ Return ONLY JSON:
 func finishTutor(s *Session, p *Packs, c *Curriculum) {
 	s.askSubmission()
 	fmt.Fprintln(s.Out, "\nWriting your debrief...")
-	md, outcome := debrief(s, c)
+	md, outcome, _ := debrief(s, c)
 	fmt.Fprintln(s.Out, md)
 	it := s.R.Problem
 	appendFile(fmt.Sprintf("notes/%s-%s.md", it.ID, it.Slug), md)
@@ -87,7 +89,7 @@ func finishTutor(s *Session, p *Packs, c *Curriculum) {
 }
 
 // debrief writes the end-of-session teaching summary and decides the coach outcome.
-func debrief(s *Session, c *Curriculum) (string, string) {
+func debrief(s *Session, c *Curriculum) (string, string, Debrief) {
 	f := measure(s)
 	msgs := []Message{
 		{Role: "system", Content: fmt.Sprintf(debriefPrompt, s.R.Packet, s.Hints, min(s.Hints, 5), f.TestRuns, f.TestPasses, s.Submission)},
@@ -150,7 +152,16 @@ func debrief(s *Session, c *Curriculum) (string, string) {
 		}
 		fmt.Fprintf(&b, "- Or a brand-new variant: ask for a similar problem\n")
 	}
-	return b.String(), outcome
+	notes := append([]string{}, d.Mistakes...)
+	if d.Remember != "" {
+		notes = append(notes, "Lesson: "+d.Remember)
+	}
+	if !d.Optimal {
+		notes = append(notes, "Not optimal: "+d.TheirComplexity+" vs target "+d.BestComplexity)
+	}
+	activity.Add(".", activity.Event{Type: activity.CoachEnd, ID: it.ID, Pattern: it.Pattern, Lang: s.R.Lang, Outcome: outcome,
+		Minutes: int(f.ElapsedMin), Detail: fmt.Sprintf("hints %d, solved %v, optimal %v", s.Hints, d.Solved, d.Optimal), Notes: notes})
+	return b.String(), outcome, d
 }
 
 // similarFromCurriculum returns unsolved-looking neighbours: same pattern, nearest rating.

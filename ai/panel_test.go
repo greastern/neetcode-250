@@ -76,7 +76,7 @@ func TestPanelFollowsYourCodeAndTalks(t *testing.T) {
 	if got := readSSE(t, rec.Body.String()); !strings.Contains(got, "time complexity") || strings.Contains(got, "<think>") {
 		t.Fatalf("unexpected reply %q", got)
 	}
-	cv := p.conv["leetgo/1/go/false"]
+	cv := p.conv["leetgo/1/go"]
 	if cv == nil || !strings.Contains(cv.sess.Msgs[1].Content, "[CODE") || cv.sess.CodeShares != 1 {
 		t.Fatalf("code wasn't attached to the conversation")
 	}

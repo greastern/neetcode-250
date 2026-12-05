@@ -80,6 +80,9 @@ func inTempRepo(t *testing.T) {
 	}
 	_ = os.MkdirAll(filepath.Join(dir, "curriculum"), 0o755)
 	_ = os.WriteFile(filepath.Join(dir, "curriculum", "curriculum.json"), cur, 0o644)
+	if plan, err := os.ReadFile(filepath.Join(wd, "..", "curriculum", "plan.json")); err == nil {
+		_ = os.WriteFile(filepath.Join(dir, "curriculum", "plan.json"), plan, 0o644)
+	}
 	_ = os.WriteFile(filepath.Join(dir, "go.mod"), []byte("module tmp\n\ngo 1.22\n"), 0o644)
 	_ = os.Chdir(dir)
 	t.Cleanup(func() { _ = os.Chdir(wd) })
