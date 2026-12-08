@@ -35,3 +35,7 @@ interviews/train/
 
 # Python caches
 __pycache__/
+
+# Built binaries
+/ai/ai
+/coach/coach
