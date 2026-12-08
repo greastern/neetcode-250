@@ -47,7 +47,7 @@ func main() {
 	case "list":
 		list(packs)
 	case "export":
-		must(export())
+		must(export(os.Stdout))
 	case "review":
 		root, err := ws.Root()
 		must(err)
@@ -130,6 +130,8 @@ func main() {
 		}
 		fmt.Println()
 		must(generateVariant(llm, it, packs.Problems[it.ID], os.Stdout))
+	case "calibrate":
+		must(calibrate(llm, packs, os.Stdout))
 	case "loop":
 		fs := flag.NewFlagSet("loop", flag.ExitOnError)
 		id := fs.String("l", "bigtech", "loop template id (see `list`)")
@@ -408,7 +410,8 @@ func usage() {
   go run ./ai fe-ui [-t FE-UI-03] | design-web [-s WEB-02]          front end UI coding and system design
   go run ./ai loop -l bigtech                a full onsite, then a hiring-committee decision
   go run ./ai list                           everything available
-  go run ./ai export                         build fine-tuning data from your saved interviews
+  go run ./ai export                         build fine-tuning data (reference answers + your own sessions)
+  go run ./ai calibrate                      test how strict and accurate your model's scoring is
 
 Model: GYM_LLM_URL (default http://localhost:8080/v1) and GYM_LLM_MODEL.
 `)

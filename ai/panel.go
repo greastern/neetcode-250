@@ -154,6 +154,8 @@ func (p *Panel) routes() *http.ServeMux {
 	mux.HandleFunc("POST /api/bank/refresh", p.bankRefresh)
 	mux.HandleFunc("POST /api/bank/paste", p.bankPaste)
 	mux.HandleFunc("POST /api/bank/item", p.bankItem)
+	mux.HandleFunc("POST /api/calibrate", p.calibrateHandler)
+	mux.HandleFunc("POST /api/export", p.exportHandler)
 	mux.HandleFunc("GET /api/log", p.log)
 	mux.HandleFunc("GET /api/health", p.health)
 	mux.HandleFunc("POST /api/settings", func(w http.ResponseWriter, r *http.Request) {
@@ -259,6 +261,9 @@ func (p *Panel) convoFor(info *probInfo) *convo {
 		r.Packet += "\n\nThe learner is solving a generated VARIANT of this problem, not the original. Its statement:\n" + info.Statement
 	} else if info.Statement != "" {
 		r.Packet += "\n\nProblem statement (for your reference):\n" + truncate(info.Statement, 4000)
+	}
+	if pb := p.packs.PlaybookByKey("coding"); pb != nil {
+		r.Packet += "\n\n" + pb.Prompt()
 	}
 	r.Packet += "\n\n" + buildProfile(p.root, p.cur, time.Now()).Brief()
 	s := &Session{R: r, L: p.llm, Out: io.Discard, Now: time.Now}

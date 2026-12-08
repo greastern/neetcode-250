@@ -170,7 +170,7 @@ func TestCodingInterviewEndToEnd(t *testing.T) {
 	if len(files) != 1 || rec.Realism != 4 || rec.GradeCheck != "right" {
 		t.Fatalf("record not saved/rated: %v %+v", files, rec)
 	}
-	if err := export(); err != nil {
+	if err := export(io.Discard); err != nil {
 		t.Fatal(err)
 	}
 	b, _ := os.ReadFile("interviews/train/interviewer_sft/train.jsonl")

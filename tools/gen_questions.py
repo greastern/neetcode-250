@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 import qbank  # noqa: E402
 from qbank import shared, se, backend, ios, frontend  # noqa: E402,F401
+from qbank import playbooks, calibration  # noqa: E402
 
 DATA = os.path.join(ROOT, "ai", "data")
 
@@ -261,6 +262,47 @@ def main():
     with open(path, "w") as f:
         json.dump(designs, f, indent=1)
         f.write("\n")
+
+    # Playbooks: the coach's knowledge per section, and a readable copy for you.
+    with open(os.path.join(DATA, "playbooks.json"), "w") as f:
+        json.dump(playbooks.PLAYBOOKS, f, indent=1)
+        f.write("\n")
+    md = ["# Playbooks", "", "What a 10/10 looks like in each kind of interview, the method to follow, what loses offers, how to practise,",
+          "and what to study. The coach works from these same playbooks. Source: `tools/qbank/playbooks.py`.", ""]
+    for pb in playbooks.PLAYBOOKS:
+        md += [f"## {pb['name']}", "", f"**The bar:** {pb['bar']}", "", "**Method**", ""]
+        md += [f"{i}. {m}" for i, m in enumerate(pb["method"], 1)]
+        md += ["", "**What loses offers**", ""] + [f"- {m}" for m in pb["mistakes"]]
+        md += ["", "**How to practise**", ""] + [f"- {m}" for m in pb["drills"]]
+        md += ["", "**Study**", ""]
+        for st in pb["study"]:
+            link = f"[{st['title']}]({st['url']})" if st["url"].startswith("http") else f"{st['title']} {st['url']}"
+            md.append(f"- {link}: {st['why']}")
+        md.append("")
+    with open(os.path.join(ROOT, "docs", "PLAYBOOKS.md"), "w") as f:
+        f.write("\n".join(md))
+
+    # Calibration: graded example answers. Every quote must be in its answer, word for word.
+    bank = {q["id"]: q for q in qbank.BANK}
+    out = []
+    for c in calibration.CAL:
+        q = bank[c["id"]]
+        must = []
+        for i, point in enumerate(q["ten"]):
+            quote = c["hits"].get(i, "")
+            assert quote in c["answer"], (c["id"], c["score"], quote)
+            must.append({"point": point, "hit": bool(quote), "quote": quote})
+        for _, quote in c["flags"] + c["errors"]:
+            assert quote in c["answer"], (c["id"], c["score"], quote)
+        grade = {"must": must, "flags": [{"flag": f, "quote": qt} for f, qt in c["flags"]],
+                 "errors": [{"flag": f, "quote": qt} for f, qt in c["errors"]], "score": c["score"],
+                 "strengths": [m["point"] for m in must if m["hit"]][:2], "fix": c["fix"],
+                 "follow_up": q["follow"][0] if q["follow"] else "", "why_not_10": c["why"]}
+        out.append({"id": c["id"], "score": c["score"], "answer": c["answer"], "grade": grade})
+    with open(os.path.join(DATA, "calibration.json"), "w") as f:
+        json.dump(out, f, indent=1)
+        f.write("\n")
+    print(f"playbooks {len(playbooks.PLAYBOOKS)} · calibration examples {len(out)}")
 
     for r, items in sorted(by_role.items()):
         print(f"{r:9} {len(items)} questions")

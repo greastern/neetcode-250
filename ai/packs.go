@@ -78,6 +78,9 @@ type Packs struct {
 	Questions  []Question
 	Roles      RoleMap
 	Scenarios  []Scenario
+
+	Playbooks   []Playbook
+	Calibration []Calibration
 }
 
 func loadPacks() (*Packs, error) {
@@ -103,6 +106,9 @@ func loadPacks() (*Packs, error) {
 		}
 	}
 	if err := loadBank(p); err != nil {
+		return nil, err
+	}
+	if err := loadTraining(p); err != nil {
 		return nil, err
 	}
 	return p, nil

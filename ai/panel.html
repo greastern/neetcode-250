@@ -548,6 +548,9 @@ async function loadSetup() {
     '<label class="muted">Model name <input id="set-model" value="' + esc(h.model) + '" style="width:260px"></label><button class="primary" onclick="saveSettings()">Save &amp; test</button></div>' +
     '<div class="muted" style="margin-top:8px">mlx_lm.server: http://localhost:8080/v1 · Ollama: http://localhost:11434/v1 · LM Studio: http://localhost:1234/v1. The model name is whatever your server lists (e.g. an mlx-community Gemma 4 instruct model).</div></div>';
   $("setup").insertAdjacentHTML("beforeend", await targetSetup());
+  $("setup").insertAdjacentHTML("beforeend", '<h3>Train and test your model</h3><div class="card"><div class="muted">The coach already works from a playbook for each section and a set of graded reference answers. These two buttons tell you how good your model\'s scoring is and build the files to fine-tune it. Guide: docs/TRAINING.md</div>' +
+    '<div class="row" style="margin-top:8px"><button class="primary" onclick="streamTo(\'/api/calibrate\',{},$(\'train-out\'))">Test the scorer</button>' +
+    '<button onclick="streamTo(\'/api/export\',{},$(\'train-out\'))">Build training data</button></div><div id="train-out" style="white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;margin-top:8px"></div></div>');
 }
 async function saveSettings() {
   const r = await post("/api/settings", { url: $("set-url").value.trim(), model: $("set-model").value.trim() });
@@ -610,10 +613,15 @@ function renderQCard() {
     (st.bestMemory >= 9 ? " · 🔒 interview-ready" : "") + (st.due ? " · next review " + new Date(st.due).toLocaleDateString() : "") + "</div>";
   if (!rehearse) {
     h += '<div class="card"><b>What they\'re really testing:</b> ' + esc(q.tests) + '<br><b>How to answer this type:</b> ' + esc(f.how || "") +
-      (f.words ? ' <span class="muted">(' + f.words[0] + "–" + f.words[1] + " words, about " + Math.round(f.words[1] / 150 * 60) + " seconds max)</span>" : "") + "</div>";
+      (f.words ? ' <span class="muted">(' + f.words[0] + "–" + f.words[1] + " words" + (q.format === "design" ? "" : ", about " + Math.round(f.words[1] / 150 * 60) + " seconds max") + ")</span>" : "") + "</div>";
     h += "<details><summary>The 10/10 checklist (" + q.ten.length + ")</summary><ul>" + q.ten.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul>" +
       (q.flags && q.flags.length ? "<b>Red flags:</b><ul>" + q.flags.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul>" : "") +
       (q.follow && q.follow.length ? "<b>Follow-ups they'll ask:</b><ul>" + q.follow.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul>" : "") + "</details>";
+    const pb = curQ.playbook;
+    if (pb) h += "<details><summary>Playbook: " + esc(pb.name) + "</summary><div class=\"card\"><b>The bar:</b> " + esc(pb.bar) +
+      "<br><b>Method</b><ol>" + pb.method.map(t => "<li>" + esc(t) + "</li>").join("") + "</ol><b>What loses offers</b><ul>" + pb.mistakes.map(t => "<li>" + esc(t) + "</li>").join("") +
+      "</ul><b>How to practise</b><ul>" + pb.drills.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul><b>Study</b><ul>" +
+      pb.study.map(st => "<li>" + (st.url.startsWith("http") ? '<a href="' + st.url + '" target="_blank">' + esc(st.title) + "</a>" : esc(st.title) + " " + esc(st.url)) + ": " + esc(st.why) + "</li>").join("") + "</ul></div></details>";
     if (curQ.variants && curQ.variants.length) h += "<details><summary>Other ways they ask it (" + curQ.variants.length + ")</summary><ul>" + curQ.variants.map(v => "<li>" + esc(v.text) + ' <span class="muted">(' + esc(v.source) + ")</span></li>").join("") + "</ul></details>";
     if (curQ.saved) h += "<details><summary>My saved answer</summary><div class=\"card\" style=\"white-space:pre-wrap\">" + esc(curQ.saved) + '</div><button class="small" onclick="$(\'q-draft\').value=curQ.saved">Edit it</button></details>';
   } else h += '<div class="card">🎤 Answer out loud without notes, like the real interview. The checklist and your saved answer are hidden until you\'ve been scored.</div>';

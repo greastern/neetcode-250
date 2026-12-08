@@ -70,7 +70,7 @@ func (p *Panel) question(w http.ResponseWriter, r *http.Request) {
 	}
 	ab := loadAnswers(p.root)
 	out := map[string]any{"question": q, "sectionName": p.packs.Roles.Sections[q.Section], "format": p.packs.Roles.Formats[q.Format],
-		"saved": readSavedAnswer(p.root, q), "variants": loadVariants(p.root)[q.ID]}
+		"saved": readSavedAnswer(p.root, q), "variants": loadVariants(p.root)[q.ID], "playbook": p.packs.PlaybookForQuestion(q)}
 	if a := ab.Answers[q.ID]; a != nil {
 		out["state"] = a
 	}
@@ -109,6 +109,7 @@ func (p *Panel) recordAnswer(q *Question, res *AnswerResult, mode string) *Answe
 		a.History[len(a.History)-1].Filler = d.FillersPer100
 	}
 	ab.save(p.root)
+	logAnswerRecord(p.root, p.llm.Model, q, res)
 	var missing []string
 	for _, m := range res.Must {
 		if !m.Hit {

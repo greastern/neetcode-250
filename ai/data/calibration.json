@@ -1,0 +1,875 @@
+[
+ {
+  "id": "SH-BEH-02",
+  "score": 10,
+  "answer": "In March last year I was the engineer on call for our booking service, and I shipped a database migration on a Friday afternoon without testing it against a copy of production data. The migration locked the reservations table and checkout was down for 47 minutes, which cost us about 300 bookings. That was my failure: I had skipped the staging run because I was rushing to finish before the weekend. I rolled the migration back myself, then I wrote to the support team and our two largest customers within the hour to explain what happened and what I was doing about it. The next week I rewrote the migration to run in small batches, and I added a rule to our pipeline that blocks any migration that has not run against a production-sized copy first. In the eight months since, we have run 31 migrations with zero downtime. What I learned is that when I feel rushed, that is exactly the moment to slow down and follow the checklist, so now I never ship schema changes after Thursday noon.",
+  "grade": {
+   "must": [
+    {
+     "point": "real story with a specific situation and when it happened",
+     "hit": true,
+     "quote": "In March last year I was the engineer on call"
+    },
+    {
+     "point": "your own actions, said with 'I' rather than 'we'",
+     "hit": true,
+     "quote": "I rolled the migration back myself"
+    },
+    {
+     "point": "a measurable result (number, time saved, outcome)",
+     "hit": true,
+     "quote": "we have run 31 migrations with zero downtime"
+    },
+    {
+     "point": "what you learned or would do differently",
+     "hit": true,
+     "quote": "What I learned is that when I feel rushed"
+    },
+    {
+     "point": "2 minutes or less, structured situation, task, action, result",
+     "hit": true,
+     "quote": "The next week I rewrote the migration to run in small batches"
+    },
+    {
+     "point": "a real failure that cost something",
+     "hit": true,
+     "quote": "checkout was down for 47 minutes, which cost us about 300 bookings"
+    },
+    {
+     "point": "clear root cause owned by you",
+     "hit": true,
+     "quote": "I had skipped the staging run because I was rushing"
+    },
+    {
+     "point": "a concrete change you made afterwards, and proof it worked",
+     "hit": true,
+     "quote": "I added a rule to our pipeline that blocks any migration"
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 10,
+   "strengths": [
+    "real story with a specific situation and when it happened",
+    "your own actions, said with 'I' rather than 'we'"
+   ],
+   "fix": [],
+   "follow_up": "What would you do differently today?",
+   "why_not_10": ""
+  }
+ },
+ {
+  "id": "SH-BEH-02",
+  "score": 6,
+  "answer": "A while back I was on call for our booking service and I shipped a database migration without testing it properly first. It locked a big table and checkout went down for most of an hour, so customers could not book. It was my mistake because I skipped the staging run. I rolled it back myself and told the support team what had happened. After that we talked about it as a team and agreed to be more careful with migrations in future. I think the main lesson was that testing matters and that you should not rush things on a Friday. Since then things have been a lot better and we have not had the same problem again, which I am happy about. I also try to communicate more with the team when I am doing something risky, because it is better for everyone to know what is going on.",
+  "grade": {
+   "must": [
+    {
+     "point": "real story with a specific situation and when it happened",
+     "hit": true,
+     "quote": "I was on call for our booking service and I shipped"
+    },
+    {
+     "point": "your own actions, said with 'I' rather than 'we'",
+     "hit": true,
+     "quote": "I rolled it back myself and told the support team"
+    },
+    {
+     "point": "a measurable result (number, time saved, outcome)",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "what you learned or would do differently",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "2 minutes or less, structured situation, task, action, result",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "a real failure that cost something",
+     "hit": true,
+     "quote": "checkout went down for most of an hour"
+    },
+    {
+     "point": "clear root cause owned by you",
+     "hit": true,
+     "quote": "It was my mistake because I skipped the staging run"
+    },
+    {
+     "point": "a concrete change you made afterwards, and proof it worked",
+     "hit": false,
+     "quote": ""
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 6,
+   "strengths": [
+    "real story with a specific situation and when it happened",
+    "your own actions, said with 'I' rather than 'we'"
+   ],
+   "fix": [
+    "Put numbers on it: how long checkout was down, how many bookings it cost, and how many migrations have run cleanly since",
+    "Replace 'be more careful' with the specific change you made (a pipeline rule, batching) and the proof it worked",
+    "Make the lesson concrete: what do you do differently now, and when did you last apply it?"
+   ],
+   "follow_up": "What would you do differently today?",
+   "why_not_10": "No measured result, no concrete change afterwards, and the lesson is generic."
+  }
+ },
+ {
+  "id": "SH-BEH-02",
+  "score": 3,
+  "answer": "Honestly I can't think of a big failure. I'm a perfectionist so sometimes I work too hard and take on too much, and we missed a deadline once because the team was not aligned. But we fixed it and it worked out fine in the end.",
+  "grade": {
+   "must": [
+    {
+     "point": "real story with a specific situation and when it happened",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "your own actions, said with 'I' rather than 'we'",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "a measurable result (number, time saved, outcome)",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "what you learned or would do differently",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "2 minutes or less, structured situation, task, action, result",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "a real failure that cost something",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "clear root cause owned by you",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "a concrete change you made afterwards, and proof it worked",
+     "hit": false,
+     "quote": ""
+    }
+   ],
+   "flags": [
+    {
+     "flag": "a humble-brag failure",
+     "quote": "I'm a perfectionist so sometimes I work too hard"
+    },
+    {
+     "flag": "blames others or bad luck",
+     "quote": "because the team was not aligned"
+    }
+   ],
+   "errors": [],
+   "score": 3,
+   "strengths": [],
+   "fix": [
+    "Pick a real failure that cost something and that was yours: a bug you shipped, a deadline you missed, a call you got wrong",
+    "Tell it as situation, what you did, the measured result, and what you changed afterwards"
+   ],
+   "follow_up": "What would you do differently today?",
+   "why_not_10": "A disguised strength instead of a failure, blame on the team, no story."
+  }
+ },
+ {
+  "id": "SH-SCR-01",
+  "score": 10,
+  "answer": "I'm a back end engineer at a payments company, where I build the Go services that move money between merchants and banks. Last year I led the rewrite of our refunds service, which cut failed refunds from 3 percent to 0.2 percent. Before engineering I taught high school physics for four years, and that is where I learned to explain hard ideas simply and to read a room. Those two threads are why this sales engineering role is the logical next step: I want to be the engineer who sits with customers, understands their problem and proves the product solves it. What would you most like this hire to take on first?",
+  "grade": {
+   "must": [
+    {
+     "point": "present: what you do now, in one sentence",
+     "hit": true,
+     "quote": "I'm a back end engineer at a payments company"
+    },
+    {
+     "point": "one concrete accomplishment with a number or a named result",
+     "hit": true,
+     "quote": "cut failed refunds from 3 percent to 0.2 percent"
+    },
+    {
+     "point": "past: the thread that led here, not a r\u00e9sum\u00e9 recital",
+     "hit": true,
+     "quote": "Before engineering I taught high school physics for four years"
+    },
+    {
+     "point": "future: why this specific role is the logical next step",
+     "hit": true,
+     "quote": "why this sales engineering role is the logical next step"
+    },
+    {
+     "point": "ends by handing back the conversation, under 2 minutes",
+     "hit": true,
+     "quote": "What would you most like this hire to take on first"
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 10,
+   "strengths": [
+    "present: what you do now, in one sentence",
+    "one concrete accomplishment with a number or a named result"
+   ],
+   "fix": [],
+   "follow_up": "What are you looking for in your next role?",
+   "why_not_10": ""
+  }
+ },
+ {
+  "id": "SH-SCR-01",
+  "score": 5,
+  "answer": "I'm a back end engineer at a payments company and I mostly work in Go. I have been there about three years and I have worked on a lot of different services, like refunds, payouts and reporting, so I have seen most of the stack. Before that I was a teacher for a few years, then I did a bootcamp and got my first job at a small agency, and then I moved to my current company. I'm looking for a new role now because I want to grow and take on new challenges, and this position looked really interesting to me when I saw it.",
+  "grade": {
+   "must": [
+    {
+     "point": "present: what you do now, in one sentence",
+     "hit": true,
+     "quote": "I'm a back end engineer at a payments company"
+    },
+    {
+     "point": "one concrete accomplishment with a number or a named result",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "past: the thread that led here, not a r\u00e9sum\u00e9 recital",
+     "hit": true,
+     "quote": "Before that I was a teacher for a few years"
+    },
+    {
+     "point": "future: why this specific role is the logical next step",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "ends by handing back the conversation, under 2 minutes",
+     "hit": false,
+     "quote": ""
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 5,
+   "strengths": [
+    "present: what you do now, in one sentence",
+    "past: the thread that led here, not a r\u00e9sum\u00e9 recital"
+   ],
+   "fix": [
+    "Add one accomplishment with a number (what you built and what it changed)",
+    "Say why THIS role is the next step, using something specific about it; 'grow and take on new challenges' fits any job",
+    "End by handing the conversation back with a question"
+   ],
+   "follow_up": "What are you looking for in your next role?",
+   "why_not_10": "No accomplishment, no specific reason for this role, and it trails off instead of handing back."
+  }
+ },
+ {
+  "id": "SE-DISC-01",
+  "score": 10,
+  "answer": "I run discovery in four steps. First I prepare: I read the company's site, look up who will be on the call, and check with my account executive what we already know and what is only a guess. Second, I open by confirming the agenda, how much time we have, and what they want to get out of the call. Third, I ask open questions that move from how the process works today, to where it hurts, to what that costs them in hours or money, and then to what a good outcome would look like. Along the way I ask about the systems involved, what has to integrate, and any security constraints. Fourth, I qualify: who else is involved in the decision, what the timeline is, who owns the budget, and what else they are looking at. I close by summarising what I heard in their words and agreeing a concrete next step with a date. On my last discovery call that summary surfaced a wrong assumption about their CRM before we built the demo.",
+  "grade": {
+   "must": [
+    {
+     "point": "prepare: research the company, stakeholders and stack before the call",
+     "hit": true,
+     "quote": "I read the company's site, look up who will be on the call"
+    },
+    {
+     "point": "open by confirming agenda, time and their goals for the call",
+     "hit": true,
+     "quote": "I open by confirming the agenda, how much time we have"
+    },
+    {
+     "point": "ask open questions that move from current state to pain to impact to desired outcome",
+     "hit": true,
+     "quote": "to what that costs them in hours or money"
+    },
+    {
+     "point": "uncover technical requirements, integrations and constraints",
+     "hit": true,
+     "quote": "what has to integrate, and any security constraints"
+    },
+    {
+     "point": "qualify: decision process, timeline, budget owner, competition",
+     "hit": true,
+     "quote": "who owns the budget, and what else they are looking at"
+    },
+    {
+     "point": "summarise what you heard and agree a concrete next step",
+     "hit": true,
+     "quote": "agreeing a concrete next step with a date"
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 10,
+   "strengths": [
+    "prepare: research the company, stakeholders and stack before the call",
+    "open by confirming agenda, time and their goals for the call"
+   ],
+   "fix": [],
+   "follow_up": "What do you do when the prospect won't open up?",
+   "why_not_10": ""
+  }
+ },
+ {
+  "id": "SE-DISC-01",
+  "score": 6,
+  "answer": "First I research the company and who will be on the call. I open by confirming the agenda and what they want to get out of the call. Then I ask open questions about how things work today and what is painful about it, and I try to really listen instead of jumping to the product. I think the most important thing is not to demo too early, because if you do not understand the problem you end up showing features nobody cares about. I take notes during the call so I can share them with my account executive afterwards. When we are near the end of the time I thank them, summarise what I heard, and tell them I will follow up by email. Then I use what I learned to plan the demo around the two or three things that mattered most to them.",
+  "grade": {
+   "must": [
+    {
+     "point": "prepare: research the company, stakeholders and stack before the call",
+     "hit": true,
+     "quote": "I research the company and who will be on the call"
+    },
+    {
+     "point": "open by confirming agenda, time and their goals for the call",
+     "hit": true,
+     "quote": "I open by confirming the agenda and what they want"
+    },
+    {
+     "point": "ask open questions that move from current state to pain to impact to desired outcome",
+     "hit": true,
+     "quote": "open questions about how things work today and what is painful"
+    },
+    {
+     "point": "uncover technical requirements, integrations and constraints",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "qualify: decision process, timeline, budget owner, competition",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "summarise what you heard and agree a concrete next step",
+     "hit": false,
+     "quote": ""
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 6,
+   "strengths": [
+    "prepare: research the company, stakeholders and stack before the call",
+    "open by confirming agenda, time and their goals for the call"
+   ],
+   "fix": [
+    "Add impact: ask what the problem costs in hours, money or lost deals, and say that you do",
+    "Add qualification: who else decides, the timeline and what's driving it, who owns the budget, what else they're considering",
+    "Replace 'I will follow up by email' with a concrete next step: what, who and when"
+   ],
+   "follow_up": "What do you do when the prospect won't open up?",
+   "why_not_10": "No impact questions, no technical requirements, no qualification and a vague next step."
+  }
+ },
+ {
+  "id": "SE-DISC-01",
+  "score": 3,
+  "answer": "I would start by introducing our product and showing the main features so they understand what it does. Then I would ask if they have any questions and whether it fits what they need.",
+  "grade": {
+   "must": [
+    {
+     "point": "prepare: research the company, stakeholders and stack before the call",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "open by confirming agenda, time and their goals for the call",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "ask open questions that move from current state to pain to impact to desired outcome",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "uncover technical requirements, integrations and constraints",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "qualify: decision process, timeline, budget owner, competition",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "summarise what you heard and agree a concrete next step",
+     "hit": false,
+     "quote": ""
+    }
+   ],
+   "flags": [
+    {
+     "flag": "demos or pitches before understanding the problem",
+     "quote": "start by introducing our product and showing the main features"
+    }
+   ],
+   "errors": [],
+   "score": 3,
+   "strengths": [],
+   "fix": [
+    "Discovery is asking, not showing. Start from how they work today and what hurts",
+    "Give your steps: prepare, open, current state, pain and impact, requirements, qualify, summarise and next step"
+   ],
+   "follow_up": "What do you do when the prospect won't open up?",
+   "why_not_10": "This describes a pitch, not discovery."
+  }
+ },
+ {
+  "id": "SE-OBJ-01",
+  "score": 10,
+  "answer": "That's fair, and I appreciate you saying it directly. Can I ask what you're comparing us against: another vendor, building it yourselves, or leaving things as they are? You told me your nine reps spend about 60 percent of their day on quote emails and that you lose roughly a quarter of quotes to faster brokers. If we get turnaround from three hours to fifteen minutes, what would winning back even a third of those be worth in a month? If the value is there but the number still doesn't work, I'd like to bring in Maria, your account executive, to talk through the commercial options, because that part is hers to shape.",
+  "grade": {
+   "must": [
+    {
+     "point": "acknowledges the concern without arguing",
+     "hit": true,
+     "quote": "That's fair, and I appreciate you saying it directly"
+    },
+    {
+     "point": "asks what they're comparing against (competitor, building it, doing nothing)",
+     "hit": true,
+     "quote": "what you're comparing us against: another vendor, building it yourselves"
+    },
+    {
+     "point": "reframes around cost of the problem and value (time saved, risk avoided), with numbers",
+     "hit": true,
+     "quote": "what would winning back even a third of those be worth in a month"
+    },
+    {
+     "point": "brings in the AE for commercial terms rather than discounting yourself",
+     "hit": true,
+     "quote": "I'd like to bring in Maria, your account executive"
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 10,
+   "strengths": [
+    "acknowledges the concern without arguing",
+    "asks what they're comparing against (competitor, building it, doing nothing)"
+   ],
+   "fix": [],
+   "follow_up": "",
+   "why_not_10": ""
+  }
+ },
+ {
+  "id": "SE-OBJ-01",
+  "score": 4,
+  "answer": "I understand, budgets are tight everywhere right now. But honestly when you look at everything the product does, it's actually very good value. It saves your team a lot of time on quoting and it pays for itself quickly, and most of our customers see a return within the first few months. I could also check whether we can do something on the price for you, maybe a discount for the first year, if that helps you get it approved. Would that work?",
+  "grade": {
+   "must": [
+    {
+     "point": "acknowledges the concern without arguing",
+     "hit": true,
+     "quote": "I understand, budgets are tight everywhere right now"
+    },
+    {
+     "point": "asks what they're comparing against (competitor, building it, doing nothing)",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "reframes around cost of the problem and value (time saved, risk avoided), with numbers",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "brings in the AE for commercial terms rather than discounting yourself",
+     "hit": false,
+     "quote": ""
+    }
+   ],
+   "flags": [
+    {
+     "flag": "immediately offers a discount",
+     "quote": "maybe a discount for the first year"
+    },
+    {
+     "flag": "argues that it isn't expensive",
+     "quote": "it's actually very good value"
+    }
+   ],
+   "errors": [],
+   "score": 4,
+   "strengths": [
+    "acknowledges the concern without arguing"
+   ],
+   "fix": [
+    "Ask what they're comparing against before you answer anything",
+    "Use their own numbers from discovery to show what the problem costs them",
+    "Never offer a discount yourself: bring in the account executive for commercial terms"
+   ],
+   "follow_up": "",
+   "why_not_10": "Argues, offers a discount unprompted, and never finds out what's behind the objection."
+  }
+ },
+ {
+  "id": "SE-TECH-01",
+  "score": 10,
+  "answer": "Think of an API like a waiter in a restaurant. You don't walk into the kitchen and cook; you give your order to the waiter, the waiter takes it to the kitchen, and brings back exactly what you asked for. An API does the same job between two pieces of software: one system asks for something in an agreed way, and the other sends back the answer. For your business that means your systems can talk to each other without someone retyping data. For example, when a load is booked in your transport management system, an API can send it straight to billing, so nobody copies it into a spreadsheet at the end of the day. Does that match how you picture it, or would a different example from your team help?",
+  "grade": {
+   "must": [
+    {
+     "point": "a clear everyday analogy (e.g. a waiter between you and the kitchen)",
+     "hit": true,
+     "quote": "Think of an API like a waiter in a restaurant"
+    },
+    {
+     "point": "what it means for their business: systems talk to each other without manual work",
+     "hit": true,
+     "quote": "your systems can talk to each other without someone retyping data"
+    },
+    {
+     "point": "one concrete example from their world",
+     "hit": true,
+     "quote": "when a load is booked in your transport management system"
+    },
+    {
+     "point": "checks understanding and avoids jargon",
+     "hit": true,
+     "quote": "Does that match how you picture it"
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 10,
+   "strengths": [
+    "a clear everyday analogy (e.g. a waiter between you and the kitchen)",
+    "what it means for their business: systems talk to each other without manual work"
+   ],
+   "fix": [],
+   "follow_up": "Now explain it to their engineer.",
+   "why_not_10": ""
+  }
+ },
+ {
+  "id": "SE-TECH-01",
+  "score": 4,
+  "answer": "An API is an application programming interface. It is basically a set of endpoints that one application exposes so that other applications can send requests, usually over HTTP with JSON payloads, and get responses back. So for example a client can call a GET endpoint to fetch a resource or a POST endpoint to create one, and the server returns a status code. Companies use APIs to integrate their systems so that data flows automatically between them instead of being entered by hand, which saves time and reduces errors. Most modern software has an API, and ours does too, which is how we connect to the tools you already use every day.",
+  "grade": {
+   "must": [
+    {
+     "point": "a clear everyday analogy (e.g. a waiter between you and the kitchen)",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "what it means for their business: systems talk to each other without manual work",
+     "hit": true,
+     "quote": "data flows automatically between them instead of being entered by hand"
+    },
+    {
+     "point": "one concrete example from their world",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "checks understanding and avoids jargon",
+     "hit": false,
+     "quote": ""
+    }
+   ],
+   "flags": [
+    {
+     "flag": "jargon like endpoints or JSON without explanation",
+     "quote": "usually over HTTP with JSON payloads"
+    }
+   ],
+   "errors": [],
+   "score": 4,
+   "strengths": [
+    "what it means for their business: systems talk to each other without manual work"
+   ],
+   "fix": [
+    "Open with an everyday analogy (a waiter, a power socket) instead of the definition",
+    "Give one example from the buyer's own day",
+    "Drop endpoints, HTTP, JSON and status codes; check they followed you"
+   ],
+   "follow_up": "Now explain it to their engineer.",
+   "why_not_10": "Correct, but it's an answer for an engineer. A non-technical buyer is lost by the second sentence."
+  }
+ },
+ {
+  "id": "BE-DB-01",
+  "score": 10,
+  "answer": "An index is a separate sorted structure, usually a B-tree, that lets the database find rows in logarithmic time instead of scanning the whole table, and it also makes range scans and ORDER BY cheap. With a composite index the column order matters: an index on customer and created date helps a query that filters on customer, but not one that filters only on the date, because of the leftmost prefix rule. Indexes are not free. Every insert, update and delete has to maintain each index, so write-heavy tables get slower and you use more storage. They can also simply not help: on a low-selectivity column like a boolean status the planner will often ignore the index. So I check with EXPLAIN before and after, and I add indexes for the queries I actually see in the slow query log.",
+  "grade": {
+   "must": [
+    {
+     "point": "usually a B-tree: sorted structure giving O(log n) lookups and range scans",
+     "hit": true,
+     "quote": "usually a B-tree, that lets the database find rows in logarithmic time"
+    },
+    {
+     "point": "composite index column order matters (leftmost prefix)",
+     "hit": true,
+     "quote": "because of the leftmost prefix rule"
+    },
+    {
+     "point": "costs: slower writes, more storage",
+     "hit": true,
+     "quote": "Every insert, update and delete has to maintain each index"
+    },
+    {
+     "point": "low-selectivity columns rarely help; check with EXPLAIN",
+     "hit": true,
+     "quote": "on a low-selectivity column like a boolean status"
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 10,
+   "strengths": [
+    "usually a B-tree: sorted structure giving O(log n) lookups and range scans",
+    "composite index column order matters (leftmost prefix)"
+   ],
+   "fix": [],
+   "follow_up": "What's a covering index?",
+   "why_not_10": ""
+  }
+ },
+ {
+  "id": "BE-DB-01",
+  "score": 6,
+  "answer": "An index is like the index at the back of a book: instead of reading every page the database jumps straight to the right place. Under the hood it is usually a B-tree, which keeps the keys sorted so lookups take logarithmic time, and that is why primary key lookups are so fast. You normally add indexes on the columns you filter and join on. The downside is that indexes cost something: every insert, update and delete has to maintain each index, so if you add too many, writes slow down and the table takes more disk space. So my rule is to index the columns in my WHERE clauses and foreign keys, and to remove indexes nobody uses.",
+  "grade": {
+   "must": [
+    {
+     "point": "usually a B-tree: sorted structure giving O(log n) lookups and range scans",
+     "hit": true,
+     "quote": "it is usually a B-tree, which keeps the keys sorted"
+    },
+    {
+     "point": "composite index column order matters (leftmost prefix)",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "costs: slower writes, more storage",
+     "hit": true,
+     "quote": "every insert, update and delete has to maintain each index"
+    },
+    {
+     "point": "low-selectivity columns rarely help; check with EXPLAIN",
+     "hit": false,
+     "quote": ""
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 6,
+   "strengths": [
+    "usually a B-tree: sorted structure giving O(log n) lookups and range scans",
+    "costs: slower writes, more storage"
+   ],
+   "fix": [
+    "Add composite indexes: column order matters, with an example of a query the index can't serve",
+    "Add when an index doesn't help (low selectivity) and that you verify with EXPLAIN"
+   ],
+   "follow_up": "What's a covering index?",
+   "why_not_10": "Solid basics, but nothing on composite index order or on checking that the index is used."
+  }
+ },
+ {
+  "id": "IOS-MEM-01",
+  "score": 10,
+  "answer": "ARC, automatic reference counting, keeps a count of the strong references to each class instance, and when that count drops to zero the object is deallocated straight away. The compiler inserts the retain and release calls, so there is no garbage collector pause. The classic problem is a retain cycle: two objects hold strong references to each other, so neither count ever reaches zero and both leak. I see it most in three places: a closure stored on an object that captures self, a delegate declared as a strong property, and a child that points back to its parent. The fix is to make one side weak or unowned. I use weak for delegates and for self in escaping closures, and unowned only when the other object is guaranteed to outlive the reference. To find leaks I use the memory graph debugger in Xcode.",
+  "grade": {
+   "must": [
+    {
+     "point": "ARC counts strong references and frees an object when the count hits zero",
+     "hit": true,
+     "quote": "keeps a count of the strong references to each class instance"
+    },
+    {
+     "point": "retain cycle: two objects hold each other strongly, so neither is freed",
+     "hit": true,
+     "quote": "two objects hold strong references to each other"
+    },
+    {
+     "point": "common cases: closures capturing self, delegates, parent and child",
+     "hit": true,
+     "quote": "a closure stored on an object that captures self"
+    },
+    {
+     "point": "fix with weak or unowned",
+     "hit": true,
+     "quote": "make one side weak or unowned"
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 10,
+   "strengths": [
+    "ARC counts strong references and frees an object when the count hits zero",
+    "retain cycle: two objects hold each other strongly, so neither is freed"
+   ],
+   "fix": [],
+   "follow_up": "How would you find a leak in a real app?",
+   "why_not_10": ""
+  }
+ },
+ {
+  "id": "IOS-MEM-01",
+  "score": 6,
+  "answer": "ARC is Swift's garbage collector. It runs in the background and periodically cleans up objects that are no longer used, so you mostly do not need to think about memory. The main thing to watch for is retain cycles, where two objects hold strong references to each other and so they never get cleaned up. You fix that by using weak references, for example writing weak self inside closures, and I usually just add weak self to every closure to be safe. Delegates should also be weak. If the app uses too much memory you can look at Instruments to see what is going on and find the objects that are leaking.",
+  "grade": {
+   "must": [
+    {
+     "point": "ARC counts strong references and frees an object when the count hits zero",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "retain cycle: two objects hold each other strongly, so neither is freed",
+     "hit": true,
+     "quote": "two objects hold strong references to each other"
+    },
+    {
+     "point": "common cases: closures capturing self, delegates, parent and child",
+     "hit": true,
+     "quote": "for example writing weak self inside closures"
+    },
+    {
+     "point": "fix with weak or unowned",
+     "hit": true,
+     "quote": "You fix that by using weak references"
+    }
+   ],
+   "flags": [],
+   "errors": [
+    {
+     "flag": "ARC is not a garbage collector and nothing runs in the background: the compiler inserts retain and release, and objects are freed the moment the count hits zero",
+     "quote": "ARC is Swift's garbage collector"
+    }
+   ],
+   "score": 6,
+   "strengths": [
+    "retain cycle: two objects hold each other strongly, so neither is freed",
+    "common cases: closures capturing self, delegates, parent and child"
+   ],
+   "fix": [
+    "Fix the definition: ARC counts strong references at compile-inserted retain/release points; there is no background collector",
+    "Explain when weak self is needed (the object owns the closure) instead of adding it everywhere",
+    "Mention unowned and when it's safe"
+   ],
+   "follow_up": "How would you find a leak in a real app?",
+   "why_not_10": "The retain cycle part is right, but calling ARC a garbage collector is a factual error interviewers listen for."
+  }
+ },
+ {
+  "id": "FE-JS-01",
+  "score": 10,
+  "answer": "JavaScript runs on a single thread with one call stack, so synchronous code always runs to completion before anything else happens. Asynchronous work like timers, network requests and clicks is handled by the browser, and when it finishes, its callback is put in a queue. There are two kinds of queue. Promise callbacks go in the microtask queue, and timers and events go in the macrotask queue. After each task the engine empties the whole microtask queue before it takes the next macrotask, and the browser can only render between tasks, which is why one long task freezes the page. So if I log A, set a timeout of zero that logs B, resolve a promise that logs C, and then log D, the output is A, D, C, B: the synchronous logs first, then the promise, then the timer.",
+  "grade": {
+   "must": [
+    {
+     "point": "single-threaded call stack runs synchronous code to completion",
+     "hit": true,
+     "quote": "JavaScript runs on a single thread with one call stack"
+    },
+    {
+     "point": "async work (timers, network) is handled by the browser or Node and queued",
+     "hit": true,
+     "quote": "its callback is put in a queue"
+    },
+    {
+     "point": "microtasks (promise callbacks, queueMicrotask) run before the next macrotask (setTimeout, events)",
+     "hit": true,
+     "quote": "empties the whole microtask queue before it takes the next macrotask"
+    },
+    {
+     "point": "rendering happens between tasks, so long tasks block the UI",
+     "hit": true,
+     "quote": "the browser can only render between tasks"
+    },
+    {
+     "point": "predicts the order of a small example correctly",
+     "hit": true,
+     "quote": "the output is A, D, C, B"
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 10,
+   "strengths": [
+    "single-threaded call stack runs synchronous code to completion",
+    "async work (timers, network) is handled by the browser or Node and queued"
+   ],
+   "fix": [],
+   "follow_up": "What prints first: setTimeout(0) or Promise.resolve().then?",
+   "why_not_10": ""
+  }
+ },
+ {
+  "id": "FE-JS-01",
+  "score": 7,
+  "answer": "JavaScript is single threaded, so it can only do one thing at a time on the call stack. When you do something asynchronous, like a fetch or a setTimeout, the browser handles it in the background and when it is done the callback goes into a queue. The event loop is the thing that keeps checking whether the call stack is empty, and when it is, it takes the next callback from the queue and runs it. That is how JavaScript can feel like it is doing many things at once even though it has one thread. Promise callbacks are microtasks, which run before the next timer callback, and async await is just nicer syntax on top of promises.",
+  "grade": {
+   "must": [
+    {
+     "point": "single-threaded call stack runs synchronous code to completion",
+     "hit": true,
+     "quote": "it can only do one thing at a time on the call stack"
+    },
+    {
+     "point": "async work (timers, network) is handled by the browser or Node and queued",
+     "hit": true,
+     "quote": "when it is done the callback goes into a queue"
+    },
+    {
+     "point": "microtasks (promise callbacks, queueMicrotask) run before the next macrotask (setTimeout, events)",
+     "hit": true,
+     "quote": "Promise callbacks are microtasks, which run before the next timer callback"
+    },
+    {
+     "point": "rendering happens between tasks, so long tasks block the UI",
+     "hit": false,
+     "quote": ""
+    },
+    {
+     "point": "predicts the order of a small example correctly",
+     "hit": false,
+     "quote": ""
+    }
+   ],
+   "flags": [],
+   "errors": [],
+   "score": 7,
+   "strengths": [
+    "single-threaded call stack runs synchronous code to completion",
+    "async work (timers, network) is handled by the browser or Node and queued"
+   ],
+   "fix": [
+    "Walk through a small example and give its exact output (log, setTimeout 0, promise, log)",
+    "Add rendering: the browser paints between tasks, so a long task blocks the page"
+   ],
+   "follow_up": "What prints first: setTimeout(0) or Promise.resolve().then?",
+   "why_not_10": "Correct model, but no worked example and nothing about rendering."
+  }
+ }
+]

@@ -57,6 +57,8 @@ The report lists every cap that fired, your flaws tied to moments in the transcr
 
 ## Making it better over time: fine-tuning
 
+**See `docs/TRAINING.md` for the full picture**: the playbooks and graded reference answers the AI works from, how to test your model's scoring, and the answer-scoring training sets. This section covers the interview-round sets.
+
 After each session you rate the interviewer's realism (1–5) and whether the grade was right, too generous or too harsh. If it was off, you enter the scores you think were fair and one sentence on what it missed. That is your training data.
 
 ```

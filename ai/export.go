@@ -3,8 +3,10 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 )
 
@@ -17,11 +19,14 @@ import (
 //	                                                      scores, rejected = the model's
 //
 // Each folder is a data directory in the layout mlx_lm.lora expects (--data <folder>).
-func export() error {
+//
+//	interviews/train/answer_sft/{train,valid}.jsonl       the graded reference answers, plus your
+//	                                                      scored answers that passed every check
+//	interviews/train/answer_dpo/{train,valid}.jsonl       chosen = the strict, evidenced grade;
+//	                                                      rejected = a generous one (including
+//	                                                      every time the rules corrected the model)
+func export(out io.Writer) error {
 	files, _ := filepath.Glob("interviews/data/*.json")
-	if len(files) == 0 {
-		return fmt.Errorf("no saved interviews yet in interviews/data/")
-	}
 	var sft, gsft, dpo []any
 	for _, f := range files {
 		b, err := os.ReadFile(f)
@@ -63,7 +68,17 @@ func export() error {
 			}
 		}
 	}
-	for name, rows := range map[string][]any{"interviewer_sft": sft, "grader_sft": gsft, "grader_dpo": dpo} {
+	sets := map[string][]any{"interviewer_sft": sft, "grader_sft": gsft, "grader_dpo": dpo}
+	if packs, err := loadPacks(); err == nil {
+		sets["answer_sft"], sets["answer_dpo"] = answerTrainingRows(".", packs)
+	}
+	names := make([]string, 0, len(sets))
+	for name := range sets {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		rows := sets[name]
 		dir := filepath.Join("interviews/train", name)
 		must(os.MkdirAll(dir, 0o755))
 		nValid := len(rows) / 10
@@ -73,9 +88,9 @@ func export() error {
 		if err := writeJSONL(filepath.Join(dir, "valid.jsonl"), rows[:nValid]); err != nil {
 			return err
 		}
-		fmt.Printf("  %-16s %3d examples\n", name, len(rows))
+		fmt.Fprintf(out, "  %-16s %3d examples\n", name, len(rows))
 	}
-	fmt.Println("Wrote interviews/train/. See docs/LOCAL_AI.md, section \"Fine-tuning\".")
+	fmt.Fprintln(out, "Wrote interviews/train/. See docs/TRAINING.md for what each set is for and how to train on it.")
 	return nil
 }
 

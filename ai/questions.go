@@ -360,7 +360,7 @@ func dueQuestions(p *Packs, root string, now time.Time, n int) []Question {
 	seen := map[string]bool{}
 	for _, r := range roles {
 		for _, q := range p.ForRole(r) {
-			if seen[q.ID] || q.Format == "code" {
+			if seen[q.ID] || q.Format == "code" || q.Format == "design" {
 				continue
 			}
 			seen[q.ID] = true

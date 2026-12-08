@@ -49,8 +49,8 @@ func gradeBankSession(s *Session) (*Record, string, Verdict, bool) {
 		rows = append(rows, row{q, res, nil})
 		scores = append(scores, res.Score)
 		v.Final[q.ID] = res.Score
-		a := ab.record(q.ID, res.Score, "mock", res.Words, time.Now())
-		_ = a
+		ab.record(q.ID, res.Score, "mock", res.Words, time.Now())
+		logAnswerRecord(".", s.L.Model, q, res)
 		var missing []string
 		for _, m := range res.Must {
 			if !m.Hit {

@@ -53,6 +53,9 @@ type AnswerResult struct {
 	Secs      int       `json:"secs"`
 	Mode      string    `json:"mode"`
 	Delivery  *Delivery `json:"delivery,omitempty"`
+
+	raw    string    // the model's reply, kept for fine-tuning data
+	prompt []Message // what it was asked
 }
 
 func answerLabel(score int) string {
@@ -85,7 +88,7 @@ For each checklist item, set "hit" to true only if the answer clearly covers it,
 Return ONLY JSON:
 {"must": [{"point": "...", "hit": true, "quote": "..."}], "flags": [{"flag": "...", "quote": "..."}], "errors": [{"flag": "...", "quote": "..."}], "score": 0, "strengths": ["..."], "fix": ["..."], "follow_up": "...", "why_not_10": "..."}`
 
-func answerGraderMessages(roleName string, q *Question, f FormatInfo, answer, context string) []Message {
+func answerGraderMessages(p *Packs, roleName string, q *Question, f FormatInfo, answer, context string) []Message {
 	var b strings.Builder
 	fmt.Fprintf(&b, "QUESTION (%s, section: %s): %s\n", q.ID, q.Section, q.Q)
 	fmt.Fprintf(&b, "WHAT THE INTERVIEWER IS TESTING: %s\n", q.Tests)
@@ -105,7 +108,7 @@ func answerGraderMessages(roleName string, q *Question, f FormatInfo, answer, co
 	}
 	b.WriteString("\nTHE CANDIDATE'S ANSWER:\n" + answer)
 	return []Message{
-		{Role: "system", Content: fmt.Sprintf(answerGraderPrompt, roleName)},
+		{Role: "system", Content: fmt.Sprintf(answerGraderPrompt, roleName) + p.exampleBlock(q)},
 		{Role: "user", Content: b.String()},
 	}
 }
@@ -202,7 +205,7 @@ func decideAnswer(q *Question, f FormatInfo, g *answerGrade, answer string, secs
 
 	words := r.Words
 	text := stripCode(answer)
-	if mode != "mock" && q.Format != "code" { // in a mock, follow-up answers make it longer on purpose
+	if mode != "mock" && q.Format != "code" && !(q.Format == "design" && words >= f.Words[0]) { // in a mock, follow-up answers make it longer on purpose
 		if words < f.Words[0]*2/3 {
 			limit(5, fmt.Sprintf("too thin: %d words; a full answer is about %d to %d", words, f.Words[0], f.Words[1]))
 		} else if words < f.Words[0] {
@@ -233,6 +236,13 @@ func decideAnswer(q *Question, f FormatInfo, g *answerGrade, answer string, secs
 		if we >= 3 && we > i {
 			limit(6, fmt.Sprintf(`"we" %d times vs "I" %d: say what you did`, we, i))
 		}
+	case "design":
+		if q.Section != "design-lld" && !scaleRe.MatchString(text) {
+			limit(6, "no concrete scale numbers (users, requests per second, storage, latency)")
+		}
+		if !tradeoffRe.MatchString(text) {
+			limit(7, "no explicit trade-off: name the alternative you rejected and why")
+		}
 	case "roleplay":
 		if !questionRe.MatchString(text) {
 			limit(7, "you never asked them a question back; understand before you answer")
@@ -261,7 +271,8 @@ func scoreAnswer(l *LLM, p *Packs, q *Question, answer, context string, secs int
 	if role == "all" {
 		role = loadTarget(".").Primary
 	}
-	msgs := answerGraderMessages(p.RoleName(role), q, f, answer, context)
+	msgs := answerGraderMessages(p, p.RoleName(role), q, f, answer, context)
+	first := append([]Message{}, msgs...)
 	var lastErr error
 	for attempt := 0; attempt < 2; attempt++ {
 		out, err := l.Chat(msgs, 0.1, 1400, nil)
@@ -270,7 +281,9 @@ func scoreAnswer(l *LLM, p *Packs, q *Question, answer, context string, secs int
 		}
 		g, err := parseAnswerGrade(out)
 		if err == nil {
-			return decideAnswer(q, f, g, answer, secs, mode), nil
+			res := decideAnswer(q, f, g, answer, secs, mode)
+			res.raw, res.prompt = stripThinking(out), first
+			return res, nil
 		}
 		lastErr = err
 		msgs = append(msgs, Message{Role: "assistant", Content: out},
@@ -359,6 +372,9 @@ func labPacket(p *Packs, q *Question, root string) string {
 	}
 	if saved := readSavedAnswer(root, q); saved != "" {
 		b.WriteString("THEIR SAVED ANSWER:\n" + truncate(saved, 3000) + "\n")
+	}
+	if pb := p.PlaybookForQuestion(q); pb != nil {
+		b.WriteString(pb.Prompt())
 	}
 	if st := ab.stories(); len(st) > 0 {
 		b.WriteString("THEIR SAVED STORIES (story -> questions it answers): ")

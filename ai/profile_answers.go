@@ -157,7 +157,7 @@ func (p *Profile) fromAnswers(root string, events []activity.Event, now time.Tim
 		secSum, secN := map[string]int{}, map[string]int{}
 		sum := 0
 		for _, q := range packs.ForRole(r.ID) {
-			if q.Format == "code" {
+			if q.Format == "code" || q.Format == "design" {
 				continue
 			}
 			rr.Total++

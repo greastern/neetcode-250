@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"os"
 	"sort"
 	"strings"
 	"time"
@@ -115,7 +116,7 @@ func (p *Panel) drill(w http.ResponseWriter, r *http.Request) {
 	vs := loadVariants(p.root)
 	var pool []Question
 	for _, q := range p.packs.Questions {
-		if q.Format != "code" && (t.Primary == "" || q.Role == t.Primary || q.Role == "all") {
+		if q.Format != "code" && q.Format != "design" && (t.Primary == "" || q.Role == t.Primary || q.Role == "all") {
 			pool = append(pool, q)
 		}
 	}
@@ -347,4 +348,28 @@ func (p *Panel) autoRefresh() {
 func (p *Panel) modelUp() bool {
 	_, err := p.llm.Chat([]Message{{Role: "user", Content: "Reply with OK."}}, 0, 5, io.Discard)
 	return err == nil
+}
+
+// ======================================================================= training
+
+func (p *Panel) calibrateHandler(w http.ResponseWriter, r *http.Request) {
+	send := sseSender(w)
+	if err := calibrate(p.llm, p.packs, &sseWriter{send: send}); err != nil {
+		send("error", err.Error())
+	}
+	send("done", "")
+}
+
+func (p *Panel) exportHandler(w http.ResponseWriter, r *http.Request) {
+	send := sseSender(w)
+	p.mu.Lock()
+	cur, _ := os.Getwd()
+	_ = os.Chdir(p.root)
+	err := export(&sseWriter{send: send})
+	_ = os.Chdir(cur)
+	p.mu.Unlock()
+	if err != nil {
+		send("error", err.Error())
+	}
+	send("done", "")
 }
