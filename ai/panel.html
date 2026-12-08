@@ -87,6 +87,28 @@
   .pbar .track { height: 8px; background: var(--raise); border-radius: 4px; overflow: hidden; } .pbar .fill { height: 100%; background: var(--accent); }
   .pbar.locked { opacity: .45; }
   .ev { display: grid; grid-template-columns: 110px 28px 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+
+  /* questions */
+  .qcol { display: flex; flex-direction: column; min-height: 0; }
+  #q-card { flex: 1.25; overflow: auto; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  #chat-lab { flex: 1; min-height: 240px; display: flex; flex-direction: column; }
+  #q-list { overflow: auto; flex: 1; }
+  .qrow { display: flex; gap: 8px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .qrow:hover, .qrow.on { background: var(--raise); }
+  .qrow .grow { flex: 1; min-width: 0; }
+  .qrow .qt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qsec { padding: 10px 14px 4px; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+  .badge { min-width: 38px; text-align: center; font-weight: 700; font-size: 12px; border-radius: 6px; padding: 2px 6px; background: var(--raise); color: var(--muted); }
+  .b-hi { background: #1d3b2a; color: #68d391; } .b-mid { background: #3b351d; color: var(--warn); } .b-lo { background: #3b1d1d; color: var(--bad); }
+  .qtext { font-size: 17px; font-weight: 600; margin: 6px 0 10px; line-height: 1.4; }
+  textarea.draft { width: 100%; min-height: 130px; resize: vertical; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: inherit; }
+  details { margin: 6px 0; } summary { cursor: pointer; color: var(--muted); }
+  .result { margin-top: 12px; }
+  .scorebig { font-size: 28px; font-weight: 800; }
+  .opt { display: block; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; margin: 4px 0; cursor: pointer; }
+  .opt:hover { border-color: var(--accent); }
+  .spark { display: flex; gap: 3px; align-items: flex-end; height: 46px; margin: 6px 0; }
+  .spark div { width: 14px; background: var(--accent); border-radius: 2px 2px 0 0; min-height: 2px; }
   .ev time { color: var(--muted); font-family: var(--mono); font-size: 12px; }
 </style>
 </head>
@@ -96,6 +118,7 @@
     <div class="brand">Coach</div>
     <button data-view="today" class="on">Today</button>
     <button data-view="practice">Practice</button>
+    <button data-view="questions">Questions</button>
     <button data-view="interview">Interview</button>
     <button data-view="progress">Progress</button>
     <button data-view="log">Log</button>
@@ -119,6 +142,19 @@
         </div>
       </div>
       <div class="col" id="chat-coach"></div>
+    </div>
+  </section>
+
+  <!-- QUESTIONS (the Answer Lab) -->
+  <section class="view" id="v-questions">
+    <div class="split">
+      <div class="col left">
+        <div class="bar"><h1>Questions</h1><span class="spacer"></span><select id="q-role" onchange="loadQuestions()"></select></div>
+        <div class="tabs"><button data-qtab="all" class="on">All</button><button data-qtab="due">Due</button><button data-qtab="new">New from the web</button></div>
+        <div class="row" style="padding:8px 12px;background:var(--panel);border-top:1px solid var(--line)"><input id="q-search" placeholder="Search questions…" oninput="renderQList()" style="flex:1"><select id="q-section" onchange="renderQList()"></select></div>
+        <div id="q-list" style="background:var(--panel)"></div>
+      </div>
+      <div class="qcol"><div id="q-card"><div class="empty">Pick a question on the left, or start with the ones due today.</div></div><div id="chat-lab"></div></div>
     </div>
   </section>
 
@@ -162,7 +198,7 @@ function show(v) {
   view = v;
   document.querySelectorAll("nav button[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   document.querySelectorAll("section.view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
-  ({ today: loadToday, progress: loadProgress, log: loadLog, setup: loadSetup, interview: renderInterview, practice: () => {} })[v]();
+  ({ today: loadToday, questions: loadQuestions, progress: loadProgress, log: loadLog, setup: loadSetup, interview: renderInterview, practice: () => {} })[v]();
 }
 
 // ---------------------------------------------------------------- chat component (voice included)
@@ -198,14 +234,15 @@ class Chat {
   async talk(text, kind = "say") {
     if (this.busy || (kind === "say" && !text.trim())) return;
     this.busy = true; this.sendBtn.disabled = true;
-    const shown = { say: text, hint: "Can I get a hint?", simpler: "Explain that more simply.", complexity: "What's the complexity of my code?",
+    const shown = { say: text, start: this.mode === "lab" ? "Coach me on this question." : "", reword: "Ask it a different way.", followup: "Ask me the follow-up.",
+      model: "Show me what a 10/10 answer looks like.", rewrite: "Rewrite my answer to a 10, using only my facts.", hint: "Can I get a hint?", simpler: "Explain that more simply.", complexity: "What's the complexity of my code?",
       review: "Review my code.", resources: "Send me something to watch or read.", similar: "Give me a similar problem.",
       end: this.mode === "interview" ? "I'm done. Grade me." : "I'm done. Debrief me." }[kind];
     if (shown) this.add("you", shown);
     const el = this.add(this.mode === "interview" ? "interviewer" : "coach", "…");
     let full = "";
     try {
-      const r = await post("/api/say", { text, kind, mode: this.mode });
+      const r = await post("/api/say", { text, kind, mode: this.mode, ...(this.extra ? this.extra() : {}) });
       if (!r.ok) full = await r.text();
       else {
         const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "";
@@ -267,6 +304,9 @@ const voice = (() => {
 const coach = new Chat($("chat-coach"), "coach", [["hint","Hint"],["simpler","Explain simpler"],["complexity","My complexity?"],["review","Review my code"],
   ["resources","Video & reading"],["similar","Similar problem"],["end","Finish & debrief"]]);
 const interviewer = new Chat($("chat-interview"), "interview", [["hint","Ask for a hint"],["end","End & grade"]]);
+const lab = new Chat($("chat-lab"), "lab", [["start","Coach me"],["reword","Ask it differently"],["followup","Ask the follow-up"],["model","Show a 10/10"],["rewrite","Rewrite mine to 10"]]);
+lab.extra = () => ({ id: curQ ? curQ.question.id : "" });
+lab.input.placeholder = "Talk to your coach… (draft your answer in the box above)";
 
 // ---------------------------------------------------------------- TODAY
 const lvlName = { "easy-set": "easy set", medium: "medium day", hard: "hard day", final: "final week" };
@@ -285,6 +325,7 @@ async function loadToday() {
        '<button onclick="dayAction(\'done\')">Mark done (no git)</button></div><pre id="day-out" style="display:none"></pre>';
   if (t.reviewDue) h += '<div class="card">📝 Your weekly review is due. <button class="small" onclick="show(\'progress\')">Do it in Progress</button></div>';
   if ((t.needs || []).length) h += '<div class="card"><b>What the AI is working on with you</b><ul class="needs">' + t.needs.map(n => "<li>" + esc(n) + "</li>").join("") + "</ul></div>";
+  h += commCard(t.comm);
   h += "<h3>Problems</h3><div class=\"card\">";
   if (d.kata && !d.kataDone) h += '<div class="item"><span class="check">⬜</span><div class="grow"><span class="tag">kata</span> ' + esc(d.kata) + ' <span class="muted">language mechanics for this pattern: go/katas, swift/Sources/Katas</span></div></div>';
   for (const p of (d.main || [])) h += probRow(p, "");
@@ -349,22 +390,47 @@ async function run(m) {
 }
 
 // ---------------------------------------------------------------- INTERVIEW
-const ROUNDS = [
-  ["coding", "Coding (picked for you)", "A problem at your stretch level, usually from a weak pattern. No AI."],
-  ["coding-current", "Coding on my open problem", "Interview on the problem you have open right now."],
-  ["coding-hard", "Hard coding", "Well above your level, like a top-company onsite."],
-  ["ai-assisted", "AI-assisted coding", "2026 format: you may use an AI assistant in the shipments/Inventory code."],
-  ["debug", "Debugging / code comprehension", "Find a real bug in this repo's code."],
-  ["design", "System design (back end)", "Picked from what you haven't passed yet."],
-  ["design-frontend", "System design (iOS)", "Mobile and client architecture."],
-  ["design-api", "API design", "REST, GraphQL, gRPC, webhooks, auth."],
-  ["lld", "Object-oriented design", "Classes and patterns: parking lot, elevator…"],
-  ["behavioral", "Behavioral", "3 STAR questions, probed hard."],
-  ["domain-backend", "Back end & Go deep-dive", "Databases, HTTP, concurrency, Go internals."],
-  ["domain-ios", "iOS & Swift deep-dive", "ARC, concurrency, SwiftUI, performance."],
-  ["domain-api", "API deep-dive", "Status codes, pagination, OAuth, webhooks…"],
-  ["ios-build", "Live SwiftUI build", "Build a screen in 45-60 minutes."],
+const ROUND_GROUPS = [
+  ["Any role", [
+    ["behavioral", "Behavioral", "3 STAR questions, each scored /10."],
+    ["coding", "Coding (picked for you)", "A problem at your stretch level, usually from a weak pattern. No AI."],
+    ["coding-current", "Coding on my open problem", "Interview on the problem you have open right now."],
+    ["coding-hard", "Hard coding", "Well above your level, like a top-company onsite."],
+    ["ai-assisted", "AI-assisted coding", "2026 format: you may use an AI assistant in the shipments/Inventory code."],
+    ["debug", "Debugging / code comprehension", "Find a real bug in this repo's code."],
+  ]],
+  ["Sales engineering", [
+    ["screen-se", "Recruiter screen (SE)", "Why SE, your story, your background. 20 min."],
+    ["hm-se", "Hiring manager (SE)", "Do you get the job and will you partner with sales?"],
+    ["se-technical", "SE technical evaluation", "APIs, SSO, integrations, AI, networking: to engineers and execs."],
+    ["se-discovery", "Discovery call role-play", "A buyer who hides facts until you ask well."],
+    ["se-demo", "Demo role-play", "A panel that interrupts, breaks your demo and asks what you can't know."],
+    ["se-objections", "Objection handling", "Price, build vs buy, competitors, security, AI trust."],
+  ]],
+  ["Back end", [
+    ["screen-backend", "Recruiter screen", "Story, motivation, logistics."],
+    ["knowledge-backend", "Back end deep-dive", "Networking, APIs, databases, Go, reliability: each answer /10."],
+    ["hm-backend", "Project deep-dive + HM", "What you've built, how you work."],
+    ["design", "System design", "Picked from what you haven't passed yet."],
+    ["design-api", "API design", "REST, GraphQL, gRPC, webhooks, auth."],
+    ["lld", "Object-oriented design", "Classes and patterns: parking lot, elevator…"],
+  ]],
+  ["iOS", [
+    ["screen-ios", "Recruiter screen", "Story, motivation, logistics."],
+    ["knowledge-ios", "Swift & iOS deep-dive", "ARC, concurrency, SwiftUI, UIKit, architecture: each answer /10."],
+    ["hm-ios", "Portfolio + HM", "Walk through apps you've built."],
+    ["ios-build", "Live SwiftUI build", "Build a screen in 45-60 minutes."],
+    ["design-frontend", "Mobile system design", "Client architecture."],
+  ]],
+  ["Web front end", [
+    ["screen-frontend", "Recruiter screen", "Story, motivation, logistics."],
+    ["knowledge-frontend", "Front end fundamentals", "JavaScript, CSS, browser, React: each answer /10."],
+    ["fe-ui", "UI coding", "Debounce, typeahead, tabs, tables: paste your code as you go."],
+    ["design-web", "Front end system design", "Feeds, chat, autocomplete, editors."],
+    ["hm-frontend", "Project deep-dive + HM", "What you've built, how you work."],
+  ]],
 ];
+const ROUNDS = ROUND_GROUPS.flatMap(g => g[1]);
 let catalog = null, chosen = "coding";
 async function renderInterview() {
   const iv = state.interview;
@@ -374,11 +440,12 @@ async function renderInterview() {
   if (!catalog) catalog = await (await fetch("/api/catalog")).json();
   let h = "<h2>Mock interviews</h2><div class=\"sub\">Strict, pass/fail. Picks are tuned to your history; grading never is.</div>";
   if ((catalog.needs || []).length) h += '<div class="card"><b>The interviewer will probe:</b> ' + esc(catalog.needs.slice(0, 3).join("; ")) + "</div>";
-  h += '<div class="grid">' + ROUNDS.map(([k, t, d]) => '<div class="round' + (k === chosen ? " on" : "") + '" onclick="chosen=\'' + k + '\';renderInterview()"><b>' + t + "</b><span>" + d + "</span></div>").join("") + "</div>";
-  const designs = (catalog.designs || []).filter(d => ({ design: "backend", "design-frontend": "frontend", "design-api": "api", lld: "lld" })[chosen] === d.track);
+  for (const [g, rs] of ROUND_GROUPS) h += "<h3>" + g + '</h3><div class="grid">' + rs.map(([k, t, d]) => '<div class="round' + (k === chosen ? " on" : "") + '" onclick="chosen=\'' + k + '\';renderInterview()"><b>' + t + "</b><span>" + d + "</span></div>").join("") + "</div>";
+  const designs = [...(catalog.designs || []).filter(d => ({ design: "backend", "design-frontend": "frontend", "design-api": "api", lld: "lld", "design-web": "web" })[chosen] === d.track),
+    ...(catalog.scenarios || []).filter(x => "se-" + x.kind === chosen), ...(chosen === "fe-ui" ? (catalog.ui || []) : [])];
   const prac = (catalog.practical || []).filter(x => ({ "ai-assisted": "ai-assisted", debug: "debug", "ios-build": "frontend-build" })[chosen] === x.kind);
   h += '<div class="row" style="margin-top:14px">';
-  if (designs.length) h += '<select id="iv-id"><option value="">Pick for me</option>' + designs.map(d => '<option value="' + d.id + '">' + d.id + " · L" + d.level + " · " + esc(d.title) + "</option>").join("") + "</select>";
+  if (designs.length) h += '<select id="iv-id"><option value="">Pick for me</option>' + designs.map(d => '<option value="' + d.id + '">' + d.id + (d.level ? " · L" + d.level : "") + " · " + esc(d.title) + "</option>").join("") + "</select>";
   if (prac.length) h += '<select id="iv-id"><option value="">Pick for me</option>' + prac.map(d => '<option value="' + d.id + '">' + d.id + " · " + esc(d.title) + "</option>").join("") + "</select>";
   if (chosen.startsWith("coding")) h += '<select id="iv-lang"><option value="go">Go</option><option value="swift">Swift</option></select>';
   h += '<label class="muted">Minutes <input type="number" id="iv-min" min="15" max="90" placeholder="auto" style="width:70px"></label>';
@@ -430,6 +497,7 @@ async function loadProgress() {
   h += '<button class="primary" id="review-btn">Weekly review with the AI</button>';
   const list = (t, xs) => xs && xs.length ? "<h3>" + t + '</h3><div class="card"><ul class="needs">' + xs.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" : "";
   h += list("What you need most", p.needs) + list("Strengths", p.strengths) + list("Recent mistakes", p.recentMistakes);
+  h += rolesProgress(p);
   if (p.focus && p.focus.length) h += "<h3>This week's focus</h3>" + esc(p.focus.join(" · "));
   h += "<h3>Patterns</h3>";
   for (const s of p.patterns) {
@@ -479,6 +547,7 @@ async function loadSetup() {
     '<h3>Local model</h3><div class="card"><div class="row"><label class="muted">Server URL <input id="set-url" value="' + esc(h.url) + '" style="width:280px"></label>' +
     '<label class="muted">Model name <input id="set-model" value="' + esc(h.model) + '" style="width:260px"></label><button class="primary" onclick="saveSettings()">Save &amp; test</button></div>' +
     '<div class="muted" style="margin-top:8px">mlx_lm.server: http://localhost:8080/v1 · Ollama: http://localhost:11434/v1 · LM Studio: http://localhost:1234/v1. The model name is whatever your server lists (e.g. an mlx-community Gemma 4 instruct model).</div></div>';
+  $("setup").insertAdjacentHTML("beforeend", await targetSetup());
 }
 async function saveSettings() {
   const r = await post("/api/settings", { url: $("set-url").value.trim(), model: $("set-model").value.trim() });
@@ -487,6 +556,212 @@ async function saveSettings() {
 }
 
 // ---------------------------------------------------------------- polling
+// ---------------------------------------------------------------- QUESTIONS (Answer Lab)
+let qdata = null, qtab = "all", curQ = null, rehearse = false, draftSecs = 0;
+const ROLE_NAMES = { all: "All roles", se: "Sales engineering", backend: "Back end", ios: "iOS", frontend: "Web front end" };
+document.querySelectorAll("#v-questions .tabs button").forEach(b => b.onclick = () => { qtab = b.dataset.qtab;
+  document.querySelectorAll("#v-questions .tabs button").forEach(x => x.classList.toggle("on", x === b)); renderQList(); });
+const badge = (s) => s == null ? '<span class="badge">—</span>' : '<span class="badge ' + (s >= 9 ? "b-hi" : s >= 7 ? "b-mid" : "b-lo") + '">' + s + "/10</span>";
+async function loadQuestions() {
+  const sel = $("q-role");
+  if (!sel.options.length) {
+    const t = await (await fetch("/api/target")).json();
+    sel.innerHTML = Object.entries(ROLE_NAMES).map(([k, v]) => '<option value="' + k + '"' + (k === (t.primary || "all") ? " selected" : "") + ">" + v + "</option>").join("");
+  }
+  qdata = await (await fetch("/api/questions?role=" + sel.value)).json();
+  const secs = [...new Set(qdata.questions.map(q => q.section))];
+  const cur = $("q-section").value;
+  $("q-section").innerHTML = '<option value="">All sections</option>' + secs.map(s => '<option value="' + s + '"' + (s === cur ? " selected" : "") + ">" + esc(qdata.sections[s] || s) + "</option>").join("");
+  renderQList();
+}
+function renderQList() {
+  if (qtab === "new") { renderBank(); return; }
+  if (!qdata) return;
+  const term = $("q-search").value.toLowerCase(), sec = $("q-section").value;
+  let qs = qdata.questions.filter(q => (!sec || q.section === sec) && (!term || (q.q + " " + q.id).toLowerCase().includes(term)));
+  if (qtab === "due") qs = qs.filter(q => q.due || (qdata.due || []).includes(q.id));
+  let h = "", last = "";
+  const tried = qdata.questions.filter(q => q.state).length, locked = qdata.questions.filter(q => q.locked).length;
+  h += '<div class="qsec">' + qdata.questions.length + " questions · " + tried + " tried · " + locked + " ready from memory 🔒</div>";
+  for (const q of qs) {
+    if (q.sectionName !== last) { last = q.sectionName; h += '<div class="qsec">' + esc(last) + "</div>"; }
+    h += '<div class="qrow' + (curQ && curQ.question.id === q.id ? " on" : "") + '" onclick="openQuestion(\'' + q.id + '\')">' + badge(q.state ? q.state.best : null) +
+      '<div class="grow"><div class="qt">' + esc(q.q) + '</div><span class="muted" style="font-size:11.5px">' + q.id + " · " + esc((qdata.formats[q.format] || {}).name || q.format) +
+      (q.community ? " · 🌐 found " + q.seen + "×" : "") + "</span></div>" + (q.locked ? "🔒" : q.due ? '<span class="tag">due</span>' : "") + "</div>";
+  }
+  if (!qs.length) h += '<div class="empty">' + (qtab === "due" ? "Nothing due. Answer something new, or rehearse a saved answer." : "No questions match.") + "</div>";
+  $("q-list").innerHTML = h;
+}
+async function openQuestion(id, opts = {}) {
+  if (view !== "questions") show("questions");
+  const r = await fetch("/api/question?id=" + encodeURIComponent(id));
+  if (!r.ok) { alert(await r.text()); return; }
+  curQ = await r.json(); rehearse = !!opts.rehearse; draftSecs = 0;
+  renderQCard(); lab.clear(curQ.chat || []); renderQList();
+  if (rehearse && lab.speakBox.checked) voice.speak(curQ.question.q, lab);
+}
+function renderQCard() {
+  const q = curQ.question, f = curQ.format || {}, st = curQ.state;
+  let h = '<div class="row"><span class="tag">' + q.id + '</span><span class="tag">' + esc(curQ.sectionName || q.section) + '</span><span class="tag">' + esc(f.name || q.format) + "</span>" +
+    (q.level > 1 ? '<span class="tag">level ' + q.level + "</span>" : "") + '<span class="spacer"></span>' +
+    '<label class="muted" style="font-size:12.5px"><input type="checkbox" id="q-rehearse"' + (rehearse ? " checked" : "") + ' onchange="rehearse=this.checked;renderQCard()"> Rehearse from memory</label></div>';
+  h += '<div class="qtext">' + esc(q.q) + "</div>";
+  if (st) h += '<div class="muted" style="margin-bottom:8px">Best ' + st.best + "/10 · from memory " + st.bestMemory + "/10 · last " + st.last + "/10 · " + st.attempts + " tries" +
+    (st.bestMemory >= 9 ? " · 🔒 interview-ready" : "") + (st.due ? " · next review " + new Date(st.due).toLocaleDateString() : "") + "</div>";
+  if (!rehearse) {
+    h += '<div class="card"><b>What they\'re really testing:</b> ' + esc(q.tests) + '<br><b>How to answer this type:</b> ' + esc(f.how || "") +
+      (f.words ? ' <span class="muted">(' + f.words[0] + "–" + f.words[1] + " words, about " + Math.round(f.words[1] / 150 * 60) + " seconds max)</span>" : "") + "</div>";
+    h += "<details><summary>The 10/10 checklist (" + q.ten.length + ")</summary><ul>" + q.ten.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul>" +
+      (q.flags && q.flags.length ? "<b>Red flags:</b><ul>" + q.flags.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul>" : "") +
+      (q.follow && q.follow.length ? "<b>Follow-ups they'll ask:</b><ul>" + q.follow.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul>" : "") + "</details>";
+    if (curQ.variants && curQ.variants.length) h += "<details><summary>Other ways they ask it (" + curQ.variants.length + ")</summary><ul>" + curQ.variants.map(v => "<li>" + esc(v.text) + ' <span class="muted">(' + esc(v.source) + ")</span></li>").join("") + "</ul></details>";
+    if (curQ.saved) h += "<details><summary>My saved answer</summary><div class=\"card\" style=\"white-space:pre-wrap\">" + esc(curQ.saved) + '</div><button class="small" onclick="$(\'q-draft\').value=curQ.saved">Edit it</button></details>';
+  } else h += '<div class="card">🎤 Answer out loud without notes, like the real interview. The checklist and your saved answer are hidden until you\'ve been scored.</div>';
+  h += '<textarea class="draft" id="q-draft" placeholder="' + (rehearse ? "Press Speak, answer out loud, then Score." : "Type or speak your answer…") + '"></textarea>';
+  h += '<div class="row" style="margin-top:8px"><button id="q-mic" onclick="dictate()">🎙 Speak</button><span class="timer" id="q-secs"></span>' +
+    '<button class="primary" onclick="scoreDraft()">Score it /10</button>' +
+    '<input id="q-story" placeholder="Story name (optional)" style="width:170px"><button onclick="saveDraft()">Save as my answer</button></div>';
+  h += '<div class="result" id="q-result"></div>';
+  $("q-card").innerHTML = h;
+}
+const dict = (() => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null, t0 = 0, tick = null;
+  return {
+    on: () => !!rec,
+    start() {
+      if (!SR) { alert("Speaking needs Chrome or Safari"); return; }
+      rec = new SR(); rec.lang = "en-US"; rec.continuous = true; rec.interimResults = false;
+      rec.onresult = (e) => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) { const d = $("q-draft"); d.value = (d.value + " " + e.results[i][0].transcript).trim(); } };
+      rec.onend = () => { if (rec) { draftSecs += Math.round((Date.now() - t0) / 1000); rec = null; clearInterval(tick); $("q-mic").textContent = "🎙 Speak"; $("q-mic").classList.remove("live"); } };
+      t0 = Date.now(); rec.start(); $("q-mic").textContent = "⏹ Stop"; $("q-mic").classList.add("live");
+      tick = setInterval(() => { const s = draftSecs + Math.round((Date.now() - t0) / 1000); $("q-secs").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }, 500);
+    },
+    stop() { if (rec) rec.stop(); },
+  };
+})();
+function dictate() { dict.on() ? dict.stop() : dict.start(); }
+async function scoreDraft() {
+  dict.stop();
+  const text = $("q-draft").value.trim(); if (!text) return;
+  $("q-result").innerHTML = '<div class="muted">Scoring like a strict interviewer…</div>';
+  const r = await post("/api/answer/score", { id: curQ.question.id, text, secs: draftSecs, mode: rehearse ? "memory" : "practice" });
+  if (!r.ok) { $("q-result").innerHTML = "⚠ " + esc(await r.text()); return; }
+  const j = await r.json();
+  $("q-result").innerHTML = '<div class="card"><span class="scorebig">' + j.result.score + '/10</span> ' + esc(j.result.label) + "<div style=\"white-space:pre-wrap;margin-top:6px\">" + md(j.markdown.replace(/^\*\*.*?\*\*.*\n/, "")) + "</div></div>";
+  curQ.state = j.state;
+  setTimeout(() => $("q-result").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  if (rehearse) { rehearse = false; const keep = $("q-result").innerHTML, txt = text; renderQCard(); $("q-result").innerHTML = keep; $("q-draft").value = txt; }
+  draftSecs = 0; loadQuestions();
+}
+async function saveDraft() {
+  const text = $("q-draft").value.trim(); if (!text) { alert("Write or speak the answer you want to keep first."); return; }
+  const r = await post("/api/answer/save", { id: curQ.question.id, text, story: $("q-story").value });
+  if (!r.ok) { alert(await r.text()); return; }
+  curQ.saved = text; $("q-result").insertAdjacentHTML("afterbegin", '<div class="card">💾 Saved to <code>' + esc((await r.json()).path) + "</code>. Rehearse it from memory until it scores 9+.</div>");
+}
+
+// ---------------------------------------------------------------- the bank: new questions from the web
+async function streamTo(url, body, el) {
+  el.textContent = ""; const r = await post(url, body);
+  if (!r.ok) { el.textContent = await r.text(); return; }
+  const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "", full = "";
+  for (;;) { const { value, done } = await reader.read(); if (done) break; buf += dec.decode(value, { stream: true }); let i;
+    while ((i = buf.indexOf("\n\n")) >= 0) { const line = buf.slice(0, i).replace(/^data: /, ""); buf = buf.slice(i + 2); if (!line) continue;
+      const ev = JSON.parse(line); if (ev.kind === "text" || ev.kind === "error") { full += (ev.kind === "error" ? "\n⚠ " : "") + ev.text; el.innerHTML = md(full); } } }
+}
+async function renderBank() {
+  const b = await (await fetch("/api/bank")).json();
+  b.inbox = b.inbox || []; b.sources = b.sources || []; b.lastRun = b.lastRun || {};
+  let h = '<div style="padding:12px 14px"><b>Keep the bank current.</b> <span class="muted">Open question collections on GitHub (weekly) and Hacker News interview reports (daily) are checked automatically while this app is open. Glassdoor, Blind and Reddit don\'t allow automated collection: paste posts from there below.</span>' +
+    '<div class="row" style="margin-top:8px"><button class="primary" onclick="streamTo(\'/api/bank/refresh\',{force:true},$(\'bank-log\')).then(renderBank)">Check all sources now</button>' +
+    (b.running ? '<span class="muted">a refresh is running…</span>' : "") + (b.waiting ? '<span class="muted">' + b.waiting + " found, waiting to be sorted</span>" : "") + "</div>" +
+    '<div id="bank-log" class="muted" style="white-space:pre-wrap;margin-top:6px">' + esc(b.log || "") + "</div>";
+  h += '<h3>Paste an interview report</h3><textarea class="draft" id="bank-paste" style="min-height:90px" placeholder="Paste a Glassdoor or Blind review, a Reddit or Discord post, a recruiter email, or your own notes after a real interview."></textarea>' +
+    '<div class="row" style="margin-top:6px"><input id="bank-label" placeholder="Where from? e.g. My Pallet SE screen" style="flex:1"><select id="bank-role"><option value="">Role?</option>' +
+    Object.entries(ROLE_NAMES).filter(([k]) => k !== "all").map(([k, v]) => '<option value="' + k + '">' + v + "</option>").join("") + "</select>" +
+    '<button onclick="streamTo(\'/api/bank/paste\',{text:$(\'bank-paste\').value,label:$(\'bank-label\').value,role:$(\'bank-role\').value},$(\'bank-log\')).then(renderBank)">Add questions</button></div>';
+  h += "<h3>Inbox · " + b.inbox.length + " new · " + b.accepted + " accepted so far</h3>";
+  for (const it of b.inbox) {
+    h += '<div class="card"><div>' + esc(it.q) + '</div><div class="muted" style="font-size:12px">' + esc(b.sections[it.section] || it.section) + " · " + esc(ROLE_NAMES[it.role] || it.role) + " · seen " + it.seen + "× · " +
+      it.sources.slice(-2).map(s => s.url ? '<a href="' + s.url + '" target="_blank">' + esc(s.source) + "</a>" : esc(s.source)).join(", ") + "</div>" +
+      '<div class="row" style="margin-top:6px"><button class="small primary" onclick="bankItem(\'' + it.id + '\',\'accept\')">Add to my questions</button><button class="small" onclick="bankItem(\'' + it.id + '\',\'hide\')">Hide</button>' +
+      '<input id="merge-' + it.id + '" placeholder="or same as… (e.g. SH-BEH-01)" style="width:190px"><button class="small" onclick="bankItem(\'' + it.id + '\',\'merge\')">Merge</button></div></div>';
+  }
+  if (!b.inbox.length) h += '<div class="muted">Nothing waiting.</div>';
+  if ((b.trending || []).length) h += "<h3>Most reported lately</h3>" + b.trending.map(t => '<div class="qrow" onclick="openQuestion(\'' + t.id + '\')"><span class="badge">' + t.seen + '×</span><div class="grow qt">' + esc(t.q) + "</div></div>").join("");
+  h += "<h3>Sources</h3>" + b.sources.map(s => '<div class="muted" style="font-size:12.5px">' + (s.enabled ? "✅ " : "⏸ ") + esc(s.name) + " · " + s.every + (b.lastRun[s.id] ? " · last " + new Date(b.lastRun[s.id]).toLocaleString() : " · not run yet") + (s.license ? " · " + esc(s.license) : "") + "</div>").join("") +
+    '<div class="muted" style="font-size:12px;margin-top:4px">Edit or add sources in progress/bank/sources.json.</div></div>';
+  $("q-list").innerHTML = h;
+}
+async function bankItem(id, action) {
+  const into = action === "merge" ? $("merge-" + id).value.trim() : "";
+  const r = await post("/api/bank/item", { id, action, into }); if (!r.ok) { alert(await r.text()); return; }
+  renderBank(); qdata = null; loadQuestions();
+}
+
+// ---------------------------------------------------------------- daily communication reps (on Today)
+function commCard(c) {
+  if (!c) return "";
+  let h = "<h3>Communication reps · about 15 minutes</h3><div class=\"card\"><div class=\"muted\">" + (c.repsToday ? "✅ " + c.repsToday + " reps today. " : "") + "Speak every answer out loud: pace, filler and structure are scored too.</div>";
+  h += '<div class="item"><span class="check">1</span><div class="grow"><b>What are they really asking?</b> 3 reworded questions: spot the question and the answer type.</div><button class="small" onclick="startDrill()">Start</button></div><div id="drill"></div>';
+  h += '<div class="item"><span class="check">2</span><div class="grow"><b>Answer out loud</b>' + (c.answers || []).map(a => '<div><a href="#" onclick="openQuestion(\'' + a.id + '\',{rehearse:true});return false">' + esc(a.q) + '</a> <span class="muted">' + esc(a.section) + "</span></div>").join("") + "</div></div>";
+  if (c.explain) h += '<div class="item"><span class="check">3</span><div class="grow"><b>Explain it simply</b> to ' + esc(c.explain.persona) + ", in 60 seconds: " + esc(c.explain.concept) + '</div><button class="small" onclick="openQuestion(\'' + c.explain.id + '\',{rehearse:true})">Do it</button></div>';
+  return h + "</div>";
+}
+let drillItems = [];
+async function startDrill() {
+  $("drill").innerHTML = '<div class="muted">Writing rewordings…</div>';
+  const r = await fetch("/api/drill"); if (!r.ok) { $("drill").innerHTML = "⚠ " + esc(await r.text()); return; }
+  const d = await r.json(); drillItems = d.items;
+  $("drill").innerHTML = drillItems.map((it, i) => '<div class="card" id="dr-' + i + '"><b>They ask:</b> “' + esc(it.asked) + '”<div class="muted" style="margin:6px 0 2px">Which question is this really?</div>' +
+    it.options.map(o => '<label class="opt"><input type="radio" name="dq' + i + '" value="' + o.id + '"> ' + esc(o.q) + "</label>").join("") +
+    '<div class="row" style="margin-top:6px"><select id="df-' + i + '"><option value="">What kind of answer?</option>' + Object.entries(it.formats).map(([k, v]) => '<option value="' + k + '">' + esc(v) + "</option>").join("") +
+    '</select><button class="small primary" onclick="checkDrill(' + i + ')">Check</button></div><div id="dres-' + i + '"></div></div>').join("");
+}
+async function checkDrill(i) {
+  const it = drillItems[i], chosen = (document.querySelector('input[name="dq' + i + '"]:checked') || {}).value || "";
+  const r = await (await post("/api/drill/answer", { id: it.id, chosen, format: $("df-" + i).value, asked: it.asked })).json();
+  $("dres-" + i).innerHTML = '<div style="margin-top:6px">' + (r.right ? "✅ Right question." : "❌ It was: " + esc(r.question)) + " " + (r.formatRight ? "✅ Right answer type." : "❌ They want: " + esc(r.format) + ".") +
+    '<br><span class="muted">' + esc(r.tests) + "<br>" + esc(r.cue) + "</span></div>";
+}
+
+// ---------------------------------------------------------------- progress and setup additions
+function rolesProgress(p) {
+  let h = "";
+  if ((p.roles || []).length) {
+    h += "<h3>Interview answers by role</h3>";
+    for (const r of p.roles) {
+      const pct = r.total ? Math.round(r.locked / r.total * 100) : 0;
+      h += '<div class="pbar"><span>' + esc(r.name) + '</span><div class="track"><div class="fill" style="width:' + pct + '%"></div></div><span>' + r.locked + "/" + r.total + " ready</span></div>" +
+        '<div class="muted" style="font-size:12px;margin:-2px 0 6px 178px">' + r.tried + " tried · average " + (r.tried ? r.average.toFixed(1) : "—") + "/10" + (r.weakest ? " · weakest: " + esc(r.weakest) + " (" + r.weakAvg.toFixed(1) + ")" : "") + "</div>";
+    }
+  }
+  const c = p.comm || {};
+  if (c.daily) {
+    const top = Math.max(1, ...c.daily.map(d => d.reps));
+    h += "<h3>Communication, last 14 days</h3>" + '<div class="cards">' +
+      ['<div class="stat"><b>' + (c.reps14 || 0) + "</b><span>reps on " + (c.daysActive || 0) + " days</span></div>",
+       '<div class="stat"><b>' + (c.avgScore14 ? c.avgScore14.toFixed(1) : "—") + "</b><span>average answer /10" + (c.avgScorePrev ? " (was " + c.avgScorePrev.toFixed(1) + ")" : "") + "</span></div>",
+       '<div class="stat"><b>' + (c.wpm14 || "—") + "</b><span>words per minute (aim 130–160)</span></div>",
+       '<div class="stat"><b>' + (c.wpm14 ? c.filler14.toFixed(1) : "—") + "</b><span>fillers per 100 words</span></div>",
+       '<div class="stat"><b>' + (c.streak || 0) + " 🔥</b><span>day streak</span></div>",
+       '<div class="stat"><b>' + (c.drillRight ? Math.round(c.drillRight * 100) + "%" : "—") + "</b><span>reworded questions recognised</span></div>"].join("") + "</div>" +
+      '<div class="spark">' + c.daily.map(d => '<div title="' + d.day + ": " + d.reps + " reps" + (d.score ? ", " + d.score.toFixed(1) + "/10" : "") + '" style="height:' + Math.round(d.reps / top * 100) + '%"></div>').join("") + "</div>";
+  }
+  return h;
+}
+async function targetSetup() {
+  const t = await (await fetch("/api/target")).json();
+  const roles = ["se", "backend", "ios", "frontend"];
+  return '<h3>Roles you\'re interviewing for</h3><div class="card"><div class="row">' + roles.map(r => '<label><input type="checkbox" class="tg-role" value="' + r + '"' + ((t.roles || []).includes(r) ? " checked" : "") + "> " + ROLE_NAMES[r] + "</label>").join("") +
+    '</div><div class="row" style="margin-top:8px"><label class="muted">Interviewing next for <select id="tg-primary"><option value="">a mix</option>' + roles.map(r => '<option value="' + r + '"' + (t.primary === r ? " selected" : "") + ">" + ROLE_NAMES[r] + "</option>").join("") +
+    '</select></label><button onclick="saveTarget()">Save</button></div><div class="muted" style="margin-top:6px">Today\'s answer reps, the explain-it drill and mock interviews lean towards the role you\'re interviewing for next.</div></div>';
+}
+async function saveTarget() {
+  const roles = [...document.querySelectorAll(".tg-role:checked")].map(x => x.value);
+  await post("/api/target", { primary: $("tg-primary").value, roles }); $("q-role").innerHTML = ""; alert("Saved.");
+}
+
 async function poll() {
   try { state = await (await fetch("/api/state")).json(); } catch (e) { return; }
   if (view === "practice") {

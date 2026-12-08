@@ -23,6 +23,11 @@ type Round struct {
 	Packet  string // hidden interviewer instructions and notes
 	Dims    []Dim
 	Problem *CurItem
+
+	Persona  string     // replaces the default interviewer persona when set
+	Bank     []Question // bank rounds: these questions are graded one by one out of 10
+	Scenario *Scenario  // sales engineering role-plays
+	Role     string     // se | backend | ios | frontend
 }
 
 const persona = `You are a senior software engineer at a well-known technology company, conducting a real %s interview in 2026. You collect evidence for a hiring committee. You do not teach, encourage or reassure.
@@ -60,6 +65,16 @@ var anchors = map[string]string{
 	"judgment":        "1: no practical sense. 2: textbook answers without context. 3: ties answers to real situations and trade-offs. 4: strong production judgment, war stories.",
 	"ui_correctness":  "1: screen doesn't work. 2: happy path only. 3: handles loading, empty and error states. 4: polished, accessible, edge cases covered.",
 	"state":           "1: state is tangled or wrong. 2: works but logic lives in views, hard to test. 3: clear ownership of state, testable view model. 4: clean architecture, concurrency handled correctly.",
+	"accessibility":   "1: not considered. 2: mentioned only when asked. 3: semantic markup, keyboard support and labels built in. 4: full keyboard and screen reader behaviour, focus management, tested.",
+	"discovery":       "1: pitched instead of asking, or yes/no questions only. 2: surface requirements, little pain or impact. 3: uncovered the real pain, its cost and the technical context with open, layered questions. 4: uncovered almost everything, including what the buyer didn't plan to say.",
+	"qualification":   "1: no idea who decides or why now. 2: touched one of decision process, budget, timeline. 3: clear on decision process, timeline, budget owner and competition. 4: also tested the champion and spotted risks to the deal.",
+	"listening":       "1: talked over the buyer, ignored answers. 2: followed a script, little follow-up. 3: followed up on answers and summarised accurately. 4: summary in the buyer's words that the buyer agreed with, corrected the AE's wrong assumptions.",
+	"business_value":  "1: features only. 2: mentioned value generically. 3: tied the problem to money, time or risk with numbers. 4: built a clear, quantified case the buyer could repeat internally.",
+	"next_steps":      "1: no next step. 2: vague (\"I'll follow up\"). 3: concrete next step with who and when. 4: mutual plan with the right stakeholders invited.",
+	"tailoring":       "1: generic feature tour. 2: some reference to their situation. 3: confirmed priorities first and mapped the demo to their pains. 4: every section tied to a stated pain, adapted live to the room.",
+	"storytelling":    "1: clicks and features. 2: some value statements. 3: tell-show-tell with clear value for each part. 4: a memorable story with a 'wow' moment and crisp recap.",
+	"recovery":        "1: froze, blamed the product, or ignored the problem. 2: recovered slowly or awkwardly. 3: calm, acknowledged it, moved on with a fallback. 4: turned the disruption into a point in their favour.",
+	"honesty":         "1: bluffed or claimed things the product can't do. 2: vague evasions. 3: honest about limits and unknowns, offered to confirm. 4: honest and still redirected to real value, with a clear follow-up.",
 }
 
 func dims(keys ...string) []Dim {
@@ -198,6 +213,9 @@ func langName(l string) string {
 }
 
 func systemPrompt(r *Round) string {
+	if r.Persona != "" {
+		return r.Persona + "\n\n" + r.Packet
+	}
 	if r.Kind == "tutor" {
 		return fmt.Sprintf(tutorPersona, langName(r.Lang), langName(r.Lang)) + "\n\n" + r.Packet
 	}

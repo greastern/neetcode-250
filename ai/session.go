@@ -30,6 +30,8 @@ type Session struct {
 	Submission string // accepted | wrong | tle | none | n/a
 	EndReason  string // interviewer | candidate | time | aborted
 	Elapsed    time.Duration
+	Found      map[string]bool // role-play facts the candidate uncovered
+	Disrupted  []string        // demo disruptions the interviewer raised
 }
 
 func (s *Session) elapsed() time.Duration { return s.Now().Sub(s.start) }
@@ -62,6 +64,7 @@ func (s *Session) say(text string) (bool, error) {
 	}
 	fmt.Fprintln(s.Out)
 	s.Msgs = append(s.Msgs, Message{Role: "assistant", Content: reply})
+	s.noteTags(reply)
 	return strings.Contains(reply, doneToken), nil
 }
 
@@ -73,12 +76,16 @@ type tokenHider struct {
 }
 
 func (t *tokenHider) Write(p []byte) (int, error) {
-	t.buf = strings.ReplaceAll(t.buf+string(p), doneToken, "")
+	t.buf = tagRe.ReplaceAllString(strings.ReplaceAll(t.buf+string(p), doneToken, ""), "")
 	hold := 0
 	for k := 1; k < len(doneToken) && k <= len(t.buf); k++ {
 		if strings.HasSuffix(t.buf, doneToken[:k]) {
 			hold = k
 		}
+	}
+	// A tag like [Q:SE-DISC-01] may be split across chunks: hold back an unclosed "[".
+	if i := strings.LastIndex(t.buf, "["); i >= 0 && !strings.Contains(t.buf[i:], "]") && len(t.buf)-i <= 40 {
+		hold = max(hold, len(t.buf)-i)
 	}
 	_, err := io.WriteString(t.w, t.buf[:len(t.buf)-hold])
 	t.buf = t.buf[len(t.buf)-hold:]

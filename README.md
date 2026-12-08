@@ -1,10 +1,13 @@
 # neetcode-250 · interview gym
 
-A daily, adaptive interview-prep workspace for **Go and Swift**:
+A daily, adaptive interview-prep workspace for **Go and Swift**, aimed at **sales engineering, back end, iOS and web front end** roles:
 
 - **NeetCode 250 in your editor** with LeetCode's real verdicts. Problems come in through leetgo; you write them in GoLand or Xcode; run and submit to get Accepted, Wrong Answer or TLE.
 - **A local AI coach panel** next to your editor. It knows which problem you're on, reads your code, and talks with you by voice. It gives hints, explains things more simply, sends videos and reading, and writes new verified practice problems.
-- **Strict mock interviews** for every 2026 round type, with pass/fail grading the model can't inflate.
+- **Strict mock interviews** for every 2026 round type, with pass/fail grading the model can't inflate. This includes sales engineering discovery and demo role-plays, recruiter screens, hiring-manager rounds and a deep-dive for each role.
+- **An Answer Lab with 231 interview questions** across the four roles. Each is scored out of 10 against a checklist, and a coach helps you work each answer up to 10 in your own words. You then rehearse it from memory until it's interview-ready. See `docs/ROLES.md`.
+- **Fresh questions daily and weekly** from open GitHub collections and Hacker News interview reports, plus reports you paste. They're matched to the questions you have, or added to your inbox. See `docs/QUESTION_BANK.md`.
+- **About 15 minutes of communication reps a day**: spot what a reworded question is really asking, answer out loud, and explain something technical simply. Pace and filler words are tracked over time.
 - **Progress tracking** that the AI uses: your weak patterns, repeat mistakes and interview history shape its coaching and a weekly review.
 - **A 180-day plan:** 90–180 minutes a day of problems, Go and Swift lessons, Git, APIs, tickets, system design and mocks.
 - **Three company codebases with tickets:** a Go back end, a Swift package, and a SwiftUI app.
@@ -19,10 +22,11 @@ A daily, adaptive interview-prep workspace for **Go and Swift**:
 |---|---|
 | **Today** | See the day's plan; **Start day** (git branch + problems), open each problem in **GoLand** or **Xcode** with one click, **Finish day** (commit, push, pull request) |
 | **Practice** | The problem you have open: statement, your code, **Run / Run on LeetCode / Submit**, and the coach (voice or text): hints, simpler explanations, complexity, code review, videos, similar problems, debrief |
-| **Interview** | Every round type, plus full loops with a hiring-committee decision. Picks aim at your weak spots; grading stays strict |
+| **Questions** | The Answer Lab: every question for your target roles, scored /10. A coach helps you get each answer to 10, you save it and rehearse it from memory. **New from the web** holds new questions and the paste box |
+| **Interview** | Every round type, grouped by role, plus full loops with a hiring-committee decision. Picks aim at your weak spots; grading stays strict |
 | **Progress** | Ratings, streak, first-try rate, interview scores, what you need most, and the **weekly review** |
 | **Log** | Everything you've done, newest first; this is what the coach and interviewer adapt to |
-| **Setup** | Tool checks and your local model's address and name |
+| **Setup** | Tool checks, your local model's address and name, and the roles you're interviewing for |
 
 The terminal commands below still work, but you never need them.
 
@@ -50,7 +54,9 @@ The terminal commands below still work, but you never need them.
 | `company/shipments` | Go API: tested tickets + spec tickets |
 | `company/InventoryKit`, `company/DispatchApp` | Swift package and SwiftUI app: tested tickets + spec tickets |
 | `system-design/` | 73 design problems (back end, iOS, API, object-oriented, staff), template, a flawed doc to review |
-| `progress/` | Your progress, last run, weekly reviews, focus |
+| `progress/` | Your progress, last run, weekly reviews, focus, answer scores (`answers.json`) and the question bank's new finds (`bank/`) |
+| `answers/` | Your saved interview answers, one file per question |
+| `tools/qbank/` | The question bank's source (`python3 tools/gen_questions.py` rebuilds it) |
 | `interviews/` | Mock interview reports (and fine-tuning data) |
 | `notes/` | Your spoken plan and the tutor's debrief for each problem |
 | `tools/git-labs/` | 11 hands-on git scenarios |
@@ -69,10 +75,14 @@ go run ./ai tutor [-p 853]            coached session in the terminal
 go run ./ai similar -p 853            a new practice problem, checked against its tests
 go run ./ai review                    weekly review → this week's focus
 go run ./ai coding | ai-assisted | debug | design | lld | design-api | behavioral | domain -track api | ios-build
-go run ./ai loop -l bigtech|backend|startup|ios|senior|api
+go run ./ai loop -l bigtech|backend|startup|ios|senior|api|se|frontend
+go run ./ai screen-se | hm-se | se-technical | se-discovery | se-demo | se-objections | knowledge-ios | fe-ui | design-web
 ```
 
 ## Honest notes
+
+- **The repo is public.** Saved answers in `answers/` are your real stories, so consider making the repo private.
+- **No bank holds every question.** This one covers what's commonly reported for each role, and it grows from what you paste after real interviews.
 
 - The plan is ambitious. Mark days done only when they're done; it waits for you.
 - leetgo runs Go locally; Swift runs on LeetCode's servers (Run on LeetCode / Submit).

@@ -1649,5 +1649,229 @@
   "red_flags": [
    "sharing user passwords with apps"
   ]
+ },
+ {
+  "id": "WEB-01",
+  "title": "Autocomplete search box",
+  "track": "web",
+  "level": 1,
+  "prompt": "Design the front end of a search box with suggestions, like a store's search.",
+  "scale": "100M searches a day; suggestions under 100 ms",
+  "must_cover": [
+   "debounce and request cancellation",
+   "caching recent results",
+   "keyboard and screen reader support",
+   "API contract for suggestions",
+   "handling slow and failed requests"
+  ],
+  "deep_dives": [
+   "race conditions between responses",
+   "accessible combobox pattern",
+   "prefetching popular queries"
+  ],
+  "red_flags": [
+   "fires a request on every keystroke",
+   "no accessibility"
+  ]
+ },
+ {
+  "id": "WEB-02",
+  "title": "News feed",
+  "track": "web",
+  "level": 2,
+  "prompt": "Design the front end of a social news feed with infinite scroll.",
+  "scale": "10M daily users; posts with images and video",
+  "must_cover": [
+   "data model and pagination API (cursors)",
+   "rendering long lists (virtualisation)",
+   "optimistic likes and comments",
+   "image loading strategy",
+   "state management for feed items"
+  ],
+  "deep_dives": [
+   "virtualisation trade-offs",
+   "new posts arriving while scrolling",
+   "offline and slow network"
+  ],
+  "red_flags": [
+   "loads everything at once",
+   "no plan for memory"
+  ]
+ },
+ {
+  "id": "WEB-03",
+  "title": "Chat application",
+  "track": "web",
+  "level": 2,
+  "prompt": "Design a web chat client like Slack or Discord.",
+  "scale": "1M concurrent users; messages delivered under 1 second",
+  "must_cover": [
+   "transport choice (WebSocket vs SSE vs polling)",
+   "message ordering and delivery states",
+   "optimistic sending and retries",
+   "unread counts and presence",
+   "storing history locally"
+  ],
+  "deep_dives": [
+   "reconnects and missed messages",
+   "rendering thousands of messages",
+   "typing indicators without flooding"
+  ],
+  "red_flags": [
+   "polling every second",
+   "no reconnect plan"
+  ]
+ },
+ {
+  "id": "WEB-04",
+  "title": "Collaborative document editor",
+  "track": "web",
+  "level": 4,
+  "prompt": "Design a collaborative text editor like Google Docs.",
+  "scale": "Up to 50 editors on one document",
+  "must_cover": [
+   "real-time sync model (OT or CRDT)",
+   "cursor presence",
+   "offline edits and merging",
+   "undo per user",
+   "persistence and versions"
+  ],
+  "deep_dives": [
+   "conflict resolution",
+   "performance with large documents",
+   "permissions"
+  ],
+  "red_flags": [
+   "last write wins on whole document"
+  ]
+ },
+ {
+  "id": "WEB-05",
+  "title": "E-commerce product page and checkout",
+  "track": "web",
+  "level": 2,
+  "prompt": "Design the product page and checkout flow for an online store.",
+  "scale": "Peak 50k checkouts per minute on sale days",
+  "must_cover": [
+   "rendering strategy (SSR or static plus client) for SEO and speed",
+   "cart state across tabs and devices",
+   "checkout form validation and accessibility",
+   "payment integration and errors",
+   "performance budget (LCP)"
+  ],
+  "deep_dives": [
+   "inventory changing during checkout",
+   "A/B testing without layout shift",
+   "analytics without slowing the page"
+  ],
+  "red_flags": [
+   "client-only rendering for product pages"
+  ]
+ },
+ {
+  "id": "WEB-06",
+  "title": "Real-time analytics dashboard",
+  "track": "web",
+  "level": 3,
+  "prompt": "Design a dashboard that shows live metrics with charts and filters.",
+  "scale": "Updates every few seconds; 50 charts",
+  "must_cover": [
+   "data fetching and update strategy",
+   "chart rendering performance (canvas vs SVG)",
+   "filters in the URL",
+   "caching and stale data",
+   "error and empty states"
+  ],
+  "deep_dives": [
+   "throttling updates",
+   "large datasets in the browser",
+   "accessibility of charts"
+  ],
+  "red_flags": [
+   "re-renders everything on every update"
+  ]
+ },
+ {
+  "id": "WEB-07",
+  "title": "Image carousel and gallery",
+  "track": "web",
+  "level": 1,
+  "prompt": "Design a reusable image carousel component.",
+  "scale": "Used across a large site",
+  "must_cover": [
+   "component API",
+   "lazy loading and responsive images",
+   "keyboard, swipe and screen reader support",
+   "animation performance"
+  ],
+  "deep_dives": [
+   "preloading next images",
+   "reduced motion preference"
+  ],
+  "red_flags": [
+   "no keyboard support"
+  ]
+ },
+ {
+  "id": "WEB-08",
+  "title": "Video streaming player",
+  "track": "web",
+  "level": 3,
+  "prompt": "Design the web player for a video streaming service.",
+  "scale": "Millions of viewers; adaptive quality",
+  "must_cover": [
+   "adaptive streaming (HLS or DASH) and bitrate switching",
+   "buffering strategy",
+   "controls and accessibility (captions)",
+   "analytics events",
+   "DRM at a high level"
+  ],
+  "deep_dives": [
+   "startup time",
+   "resuming playback across devices"
+  ],
+  "red_flags": []
+ },
+ {
+  "id": "WEB-09",
+  "title": "Design system and component library",
+  "track": "web",
+  "level": 3,
+  "prompt": "Design a component library used by 20 product teams.",
+  "scale": "20 teams, several frameworks",
+  "must_cover": [
+   "design tokens",
+   "component API conventions",
+   "accessibility built in",
+   "versioning and release",
+   "documentation and testing"
+  ],
+  "deep_dives": [
+   "theming",
+   "breaking changes and migration"
+  ],
+  "red_flags": [
+   "no versioning plan"
+  ]
+ },
+ {
+  "id": "WEB-10",
+  "title": "Form builder",
+  "track": "web",
+  "level": 3,
+  "prompt": "Design a drag-and-drop form builder like Typeform or Google Forms.",
+  "scale": "100k forms created per day",
+  "must_cover": [
+   "schema for forms and fields",
+   "rendering forms from the schema",
+   "validation rules",
+   "drag and drop accessibility",
+   "saving drafts and autosave"
+  ],
+  "deep_dives": [
+   "conditional logic",
+   "large forms performance"
+  ],
+  "red_flags": []
  }
 ]

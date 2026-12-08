@@ -21,13 +21,13 @@
  {
   "id": "backend",
   "name": "Back end engineer onsite",
-  "note": "Coding, debugging in a codebase, system design, back end deep-dive, behavioral.",
+  "note": "Recruiter screen, coding, back end deep-dive, system design, project deep-dive with the hiring manager.",
   "rounds": [
+   "screen-backend",
    "coding",
-   "debug",
+   "knowledge-backend",
    "design",
-   "domain-backend",
-   "behavioral"
+   "hm-backend"
   ]
  },
  {
@@ -44,13 +44,14 @@
  {
   "id": "ios",
   "name": "iOS engineer onsite",
-  "note": "Coding, live SwiftUI build, mobile system design, Swift deep-dive, behavioral.",
+  "note": "Recruiter screen, coding in Swift, Swift and iOS deep-dive, live SwiftUI build, mobile system design, portfolio with the hiring manager.",
   "rounds": [
+   "screen-ios",
    "coding",
+   "knowledge-ios",
    "ios-build",
    "design-frontend",
-   "domain-ios",
-   "behavioral"
+   "hm-ios"
   ]
  },
  {
@@ -73,6 +74,31 @@
    "design-api",
    "domain-api",
    "debug"
+  ]
+ },
+ {
+  "id": "se",
+  "name": "Sales engineer loop",
+  "note": "Recruiter screen, hiring manager, technical evaluation, discovery role-play, demo, objection handling. The demo usually decides it.",
+  "rounds": [
+   "screen-se",
+   "hm-se",
+   "se-technical",
+   "se-discovery",
+   "se-demo",
+   "se-objections"
+  ]
+ },
+ {
+  "id": "frontend",
+  "name": "Front end engineer onsite",
+  "note": "Recruiter screen, fundamentals, UI coding, front end system design, behavioral.",
+  "rounds": [
+   "screen-frontend",
+   "knowledge-frontend",
+   "fe-ui",
+   "design-web",
+   "behavioral"
   ]
  }
 ]

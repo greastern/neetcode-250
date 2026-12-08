@@ -1,0 +1,306 @@
+[
+ {
+  "id": "DISC-01",
+  "kind": "discovery",
+  "title": "Freight broker drowning in quote emails",
+  "product": "Loadwise: AI agents that read freight emails, quote, book and update the transport management system (TMS).",
+  "buyer": "Dana Ruiz, VP of Operations at Crossline Logistics, a mid-size freight brokerage. Busy, practical, skeptical of AI hype.",
+  "ae_notes": "Inbound lead. ~200 employees. They want to 'use AI for quoting'. I think they use McLeod as their TMS. Budget unknown. They mentioned a competitor demo last month.",
+  "opening": "Thanks for making time, Dana. To make this useful, can I ask a few questions about how quoting works today?",
+  "facts": [
+   {
+    "id": "volume",
+    "fact": "They get about 1,800 quote request emails a day; 9 reps spend roughly 60% of their day on them.",
+    "unlock": "asks about volume, team size or time spent"
+   },
+   {
+    "id": "loss",
+    "fact": "Average quote turnaround is 3 hours; they estimate they lose about 25% of quotes to faster brokers.",
+    "unlock": "asks about speed, turnaround or what slow quoting costs them"
+   },
+   {
+    "id": "tms",
+    "fact": "The TMS is NOT McLeod: they moved to Turvo last year, and its API access is limited on their plan.",
+    "unlock": "asks which systems they use or how data gets into the TMS"
+   },
+   {
+    "id": "trigger",
+    "fact": "Peak season starts in 10 weeks and they can't hire enough reps in time. That's why now.",
+    "unlock": "asks why now, timeline or what happens if nothing changes"
+   },
+   {
+    "id": "decision",
+    "fact": "The CFO signs anything over $50k; the IT director (Sam) has veto on security and has blocked tools before.",
+    "unlock": "asks who else is involved, how decisions get made, or about security review"
+   },
+   {
+    "id": "competitor",
+    "fact": "The competitor demo looked good but couldn't handle their PDF rate confirmations.",
+    "unlock": "asks about other solutions they've looked at and what they thought"
+   },
+   {
+    "id": "success",
+    "fact": "Success for Dana = quote turnaround under 15 minutes and reps handling 2x the volume without new hires.",
+    "unlock": "asks what success looks like or how they'd measure it"
+   }
+  ]
+ },
+ {
+  "id": "DISC-02",
+  "kind": "discovery",
+  "title": "Finance team stuck on spreadsheet integrations",
+  "product": "Linkwell: an integration platform (iPaaS) with prebuilt connectors for ERPs, CRMs and HR systems.",
+  "buyer": "Priya Shah, Director of Finance Systems at a 900-person software company. Technical enough, tired of fragile scripts.",
+  "ae_notes": "They use NetSuite and Salesforce. Want to 'automate integrations'. Mid-market, probably a quick deal.",
+  "opening": "Thanks Priya. Before I show anything, can you walk me through how data moves between your systems today?",
+  "facts": [
+   {
+    "id": "scripts",
+    "fact": "Data moves through 14 Python scripts written by a contractor who left; nobody fully understands them.",
+    "unlock": "asks how integrations work today or who maintains them"
+   },
+   {
+    "id": "incident",
+    "fact": "Last quarter a failed sync double-billed 140 customers; it took 3 weeks to clean up.",
+    "unlock": "asks about problems, failures or impact"
+   },
+   {
+    "id": "close",
+    "fact": "Month-end close takes 9 days; the CFO wants 5.",
+    "unlock": "asks about business goals or what leadership cares about"
+   },
+   {
+    "id": "workday",
+    "fact": "They're migrating HR from BambooHR to Workday in Q2, which adds new integrations.",
+    "unlock": "asks about upcoming changes or other systems"
+   },
+   {
+    "id": "security",
+    "fact": "SOC 2 Type II and SSO are hard requirements from their security team.",
+    "unlock": "asks about security or IT requirements"
+   },
+   {
+    "id": "budget",
+    "fact": "Budget is approved for this fiscal year but must be spent by the end of Q3.",
+    "unlock": "asks about budget or timing"
+   }
+  ]
+ },
+ {
+  "id": "DISC-03",
+  "kind": "discovery",
+  "title": "School district network refresh",
+  "product": "Beacon: cloud-managed switches, Wi-Fi access points and security gateways.",
+  "buyer": "Marcus Lee, Network Manager for a 12-school district. Hands-on, overworked, burned by a past vendor.",
+  "ae_notes": "Their switches are end of life. E-Rate funding might apply. Wants Wi-Fi 7.",
+  "opening": "Thanks Marcus. Can you tell me about the network as it is today and what's prompting the refresh?",
+  "facts": [
+   {
+    "id": "team",
+    "fact": "Marcus and one technician manage 12 sites and about 9,000 devices.",
+    "unlock": "asks about team size or how the network is managed"
+   },
+   {
+    "id": "testing",
+    "fact": "State testing moved online; last spring 3 schools had Wi-Fi outages during testing.",
+    "unlock": "asks about problems or why now"
+   },
+   {
+    "id": "erate",
+    "fact": "E-Rate funding requires the bid to be filed by a deadline 8 weeks away.",
+    "unlock": "asks about funding, timeline or procurement"
+   },
+   {
+    "id": "poe",
+    "fact": "They're adding 400 PoE cameras next year, which the current switches can't power.",
+    "unlock": "asks about future plans or other devices on the network"
+   },
+   {
+    "id": "board",
+    "fact": "The school board approves purchases; the superintendent cares about safety and testing.",
+    "unlock": "asks how decisions are made"
+   },
+   {
+    "id": "vendor",
+    "fact": "The last vendor's support took days to respond; support quality matters more than price.",
+    "unlock": "asks about past vendors or what matters most"
+   }
+  ]
+ },
+ {
+  "id": "DISC-04",
+  "kind": "discovery",
+  "title": "Conference rooms that never work",
+  "product": "Clarity Rooms: networked audio, video and control for meeting rooms, managed from the cloud.",
+  "buyer": "Jordan Ellis, Head of Workplace Technology at a 2,000-person company with 3 offices.",
+  "ae_notes": "60 rooms. They use Teams. Complaints about audio.",
+  "opening": "Thanks Jordan. What's happening in the rooms today, from your users' side?",
+  "facts": [
+   {
+    "id": "tickets",
+    "fact": "Room issues are 30% of all IT helpdesk tickets; meetings start 10 minutes late on average.",
+    "unlock": "asks about impact or support load"
+   },
+   {
+    "id": "mix",
+    "fact": "Rooms are a mix of 4 different vendors installed over 6 years; no central monitoring.",
+    "unlock": "asks about current equipment or how rooms are managed"
+   },
+   {
+    "id": "network",
+    "fact": "AV is on the corporate network with no QoS or separate VLAN; IT network team is protective.",
+    "unlock": "asks about the network or IT involvement"
+   },
+   {
+    "id": "ceo",
+    "fact": "The CEO had an embarrassing failed board call in a showcase room last month.",
+    "unlock": "asks why now or who is pushing for this"
+   },
+   {
+    "id": "phases",
+    "fact": "Budget covers 20 rooms this year, the rest next year.",
+    "unlock": "asks about budget or rollout"
+   }
+  ]
+ },
+ {
+  "id": "DISC-05",
+  "kind": "discovery",
+  "title": "Shipment tracking API for a retailer",
+  "product": "Trackline: a shipments API and dashboard (you can demo the shipments service in this repo).",
+  "buyer": "Alex Kim, Engineering Manager at an online furniture retailer.",
+  "ae_notes": "Wants an API for shipment status. Engineering-led evaluation.",
+  "opening": "Thanks Alex. How do your customers and your team find out where an order is today?",
+  "facts": [
+   {
+    "id": "wism",
+    "fact": "'Where is my order' is 45% of support contacts, about 6,000 a week.",
+    "unlock": "asks about support load or customer impact"
+   },
+   {
+    "id": "carriers",
+    "fact": "They ship with 7 carriers including 2 regional freight carriers without good APIs.",
+    "unlock": "asks which carriers or how tracking data is collected"
+   },
+   {
+    "id": "webhooks",
+    "fact": "Their stack is event-driven; they need webhooks, not polling, and p95 delivery under 1 minute.",
+    "unlock": "asks about technical requirements or architecture"
+   },
+   {
+    "id": "build",
+    "fact": "Two engineers spent 4 months on an in-house tracker that still misses 20% of updates.",
+    "unlock": "asks about what they've tried or build versus buy"
+   },
+   {
+    "id": "deadline",
+    "fact": "Black Friday code freeze is in 9 weeks.",
+    "unlock": "asks about timeline"
+   }
+  ]
+ },
+ {
+  "id": "DEMO-01",
+  "kind": "demo",
+  "title": "Demo Loadwise to Crossline's ops and IT",
+  "product": "Loadwise: AI agents for freight brokers. Reads quote emails and PDFs, extracts lane, weight and dates into JSON, prices from rate tables and carrier APIs, drafts a quote for rep approval or auto-sends under rules, writes the load to the TMS via API or browser automation when no API exists. SOC 2 Type II, SSO via Okta or Entra ID, audit log of every agent action, human approval thresholds per customer.",
+  "audience": "Dana Ruiz (VP Ops: speed, rep capacity), Sam Patel (IT director: security, integration with Turvo), and later the CFO (cost).",
+  "discovery": "1,800 quote emails a day, 9 reps, 3-hour turnaround, losing ~25% of quotes to speed. Peak season in 10 weeks. Turvo TMS with limited API access. A competitor failed on PDF rate confirmations.",
+  "disruptions": [
+   {
+    "id": "break",
+    "say": "Wait, that extracted weight says 4,000 lbs but the email says 40,000. Is that a bug?"
+   },
+   {
+    "id": "exec",
+    "say": "(The CFO joins.) I've got five minutes. What does this cost and what do we get for it?"
+   },
+   {
+    "id": "security",
+    "say": "(Sam) Where do our emails go? Who can see them? Do you train your models on our data?"
+   },
+   {
+    "id": "unknown",
+    "say": "(Sam) Does it support EDI 204 tenders over AS2 with our custom segment for hazmat endorsements?"
+   }
+  ]
+ },
+ {
+  "id": "DEMO-02",
+  "kind": "demo",
+  "title": "Demo Linkwell to a finance systems team",
+  "product": "Linkwell: iPaaS with 300 prebuilt connectors including NetSuite, Salesforce, Workday and BambooHR. Visual flow builder, field mapping, retries with alerting, run history, versioned flows, SSO, SOC 2 Type II.",
+  "audience": "Priya Shah (finance systems), a skeptical senior data engineer who wrote some of the old scripts, the Controller.",
+  "discovery": "14 fragile Python scripts, a failed sync that double-billed 140 customers, 9-day month-end close, Workday migration in Q2.",
+  "disruptions": [
+   {
+    "id": "break",
+    "say": "The flow run just failed with a 401 from NetSuite. What happened?"
+   },
+   {
+    "id": "skeptic",
+    "say": "(Engineer) I can write this in Python in an afternoon. Why would we pay for a drag-and-drop tool?"
+   },
+   {
+    "id": "exec",
+    "say": "(Controller) How does this get our close from nine days to five?"
+   },
+   {
+    "id": "unknown",
+    "say": "(Engineer) Can it read NetSuite saved searches with more than 4 million rows in under a minute?"
+   }
+  ]
+ },
+ {
+  "id": "DEMO-03",
+  "kind": "demo",
+  "title": "Present a network design to a school district",
+  "product": "Beacon: cloud-managed switches (24/48 port, 740W or 1440W PoE budgets, PoE++ on 8 ports), Wi-Fi 7 access points, gateways. Single dashboard, zero-touch provisioning, alerts, 5-year warranty, 4-hour support response SLA.",
+  "audience": "Marcus Lee (network manager), the district's Director of Technology, and a school principal.",
+  "discovery": "12 schools, 2 staff, outages during online testing, 400 PoE cameras next year, E-Rate deadline in 8 weeks, burned by slow vendor support.",
+  "disruptions": [
+   {
+    "id": "break",
+    "say": "Your dashboard shows School 4 offline right now. Is that real?"
+   },
+   {
+    "id": "exec",
+    "say": "(Principal) I don't follow the tech. Will testing day work this spring or not?"
+   },
+   {
+    "id": "skeptic",
+    "say": "(Marcus) Cloud-managed means if your cloud is down, my network is down, right?"
+   },
+   {
+    "id": "unknown",
+    "say": "(Director) Is your hardware on our state's approved purchasing contract for next year?"
+   }
+  ]
+ },
+ {
+  "id": "DEMO-04",
+  "kind": "demo",
+  "title": "Demo the shipments API in this repo",
+  "product": "Trackline: the shipments service in company/shipments (REST API: create, list with pagination, get, update status) plus webhooks for status changes, rate limiting and a Swift client app (company/DispatchApp). Run it with `go run ./company/shipments/cmd/shipmentsd` if you want to show it live.",
+  "audience": "Alex Kim (engineering manager), a senior back end engineer, and the head of customer support.",
+  "discovery": "WISMO is 45% of support contacts, 7 carriers, event-driven stack needs webhooks under 1 minute, failed in-house build, code freeze in 9 weeks.",
+  "disruptions": [
+   {
+    "id": "break",
+    "say": "That list call returned the same shipment twice on page two. Is pagination broken?"
+   },
+   {
+    "id": "exec",
+    "say": "(Head of support) How many tickets does this take off my team, realistically?"
+   },
+   {
+    "id": "skeptic",
+    "say": "(Engineer) What happens when our webhook endpoint is down for an hour?"
+   },
+   {
+    "id": "unknown",
+    "say": "(Engineer) Do you have a signed BAA for HIPAA? Some of our orders are medical equipment."
+   }
+  ]
+ }
+]

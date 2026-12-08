@@ -5019,6 +5019,96 @@
    "unlock": {
     "minSolved": 100
    }
+  },
+  {
+   "id": "WEB-01",
+   "kind": "design",
+   "title": "Autocomplete search box (web)",
+   "level": 1,
+   "unlock": {
+    "minSolved": 15
+   }
+  },
+  {
+   "id": "WEB-02",
+   "kind": "design",
+   "title": "News feed (web)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "WEB-03",
+   "kind": "design",
+   "title": "Chat application (web)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "WEB-04",
+   "kind": "design",
+   "title": "Collaborative document editor (web)",
+   "level": 4,
+   "unlock": {
+    "minSolved": 100
+   }
+  },
+  {
+   "id": "WEB-05",
+   "kind": "design",
+   "title": "E-commerce product page and checkout (web)",
+   "level": 2,
+   "unlock": {
+    "minSolved": 30
+   }
+  },
+  {
+   "id": "WEB-06",
+   "kind": "design",
+   "title": "Real-time analytics dashboard (web)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "WEB-07",
+   "kind": "design",
+   "title": "Image carousel and gallery (web)",
+   "level": 1,
+   "unlock": {
+    "minSolved": 15
+   }
+  },
+  {
+   "id": "WEB-08",
+   "kind": "design",
+   "title": "Video streaming player (web)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "WEB-09",
+   "kind": "design",
+   "title": "Design system and component library (web)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
+  },
+  {
+   "id": "WEB-10",
+   "kind": "design",
+   "title": "Form builder (web)",
+   "level": 3,
+   "unlock": {
+    "minSolved": 60
+   }
   }
  ]
 }

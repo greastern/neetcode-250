@@ -1,0 +1,710 @@
+[
+ {
+  "id": "IOS-SW-01",
+  "role": "ios",
+  "section": "swift",
+  "q": "What's the difference between a struct and a class in Swift? When do you use each?",
+  "tests": "Value versus reference semantics: the first Swift question in most loops.",
+  "format": "explain",
+  "ten": [
+   "struct: value type, copied on assignment; class: reference type, shared",
+   "classes have inheritance, identity (===) and deinit; structs don't",
+   "structs are safer for concurrency and default in Swift; use a class for identity or shared mutable state",
+   "copy-on-write keeps large value types cheap"
+  ],
+  "flags": [
+   "says structs are always on the stack"
+  ],
+  "follow": [
+   "What's copy-on-write and how would you implement it?"
+  ],
+  "level": 1
+ },
+ {
+  "id": "IOS-SW-02",
+  "role": "ios",
+  "section": "swift",
+  "q": "Explain optionals, and the ways to unwrap them safely.",
+  "tests": "Swift fundamentals.",
+  "format": "explain",
+  "ten": [
+   "an optional is an enum: some value or none",
+   "if let, guard let, ?? default, optional chaining",
+   "force unwrap only when nil is a programmer error",
+   "map and flatMap on optionals"
+  ],
+  "flags": [
+   "force unwraps everywhere"
+  ],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-SW-03",
+  "role": "ios",
+  "section": "swift",
+  "q": "What is protocol-oriented programming? Give an example.",
+  "tests": "Swift design style.",
+  "format": "explain",
+  "ten": [
+   "protocols define capabilities; types conform, including structs and enums",
+   "protocol extensions give default implementations",
+   "composition instead of deep class hierarchies",
+   "example: a Cache protocol with an in-memory and a disk implementation, swapped in tests"
+  ],
+  "flags": [],
+  "follow": [
+   "What's the difference between a protocol extension default and a requirement?"
+  ],
+  "level": 2
+ },
+ {
+  "id": "IOS-SW-04",
+  "role": "ios",
+  "section": "swift",
+  "q": "Explain `some` versus `any` in Swift.",
+  "tests": "Modern Swift generics.",
+  "format": "explain",
+  "ten": [
+   "some: opaque type; one concrete type chosen by the implementation, known to the compiler",
+   "any: existential box; any conforming type at run time, with dynamic dispatch and boxing cost",
+   "some View in SwiftUI keeps type information for performance",
+   "prefer some or generics; use any for heterogeneous collections"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "IOS-SW-05",
+  "role": "ios",
+  "section": "swift",
+  "q": "How do enums with associated values help you model state?",
+  "tests": "Modelling skill.",
+  "format": "explain",
+  "ten": [
+   "each case carries its own data (e.g. loading, loaded([Item]), failed(Error))",
+   "impossible states can't be represented",
+   "switch forces you to handle every case",
+   "example from a real screen"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-SW-06",
+  "role": "ios",
+  "section": "swift",
+  "q": "What are property wrappers and result builders?",
+  "tests": "Language features behind SwiftUI.",
+  "format": "explain",
+  "ten": [
+   "property wrapper: reusable get/set logic attached to a property (@State, @Published, a custom @Clamped)",
+   "projected value with $",
+   "result builder: turns a list of statements into one value (ViewBuilder)",
+   "example of a custom one"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "IOS-SW-07",
+  "role": "ios",
+  "section": "swift",
+  "q": "How does error handling work in Swift? When would you use Result?",
+  "tests": "Swift error handling.",
+  "format": "explain",
+  "ten": [
+   "throws, try, do/catch; errors conform to Error",
+   "try? and try! and when each is fine",
+   "typed throws in Swift 6",
+   "Result for storing or passing outcomes, mostly replaced by async throws"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-MEM-01",
+  "role": "ios",
+  "section": "memory",
+  "q": "How does ARC work, and how do retain cycles happen?",
+  "tests": "Memory management: asked in almost every iOS loop.",
+  "format": "explain",
+  "ten": [
+   "ARC counts strong references and frees an object when the count hits zero",
+   "retain cycle: two objects hold each other strongly, so neither is freed",
+   "common cases: closures capturing self, delegates, parent and child",
+   "fix with weak or unowned"
+  ],
+  "flags": [],
+  "follow": [
+   "How would you find a leak in a real app?"
+  ],
+  "level": 1
+ },
+ {
+  "id": "IOS-MEM-02",
+  "role": "ios",
+  "section": "memory",
+  "q": "weak versus unowned: what's the difference and when do you use each?",
+  "tests": "Precision on memory.",
+  "format": "explain",
+  "ten": [
+   "weak: optional, becomes nil when the object is freed",
+   "unowned: non-optional, crashes if accessed after free",
+   "weak for delegates and most closures",
+   "unowned only when the other object definitely outlives the reference"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-MEM-03",
+  "role": "ios",
+  "section": "memory",
+  "q": "Explain capture lists in closures, with an example of a leak and the fix.",
+  "tests": "Closures and memory.",
+  "format": "explain",
+  "ten": [
+   "closures capture variables strongly by default",
+   "[weak self] breaks a cycle when self owns the closure",
+   "guard let self inside",
+   "not every closure needs weak self (non-escaping, or self doesn't own it)"
+  ],
+  "flags": [
+   "puts [weak self] everywhere without reason"
+  ],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "IOS-CON-01",
+  "role": "ios",
+  "section": "concurrency",
+  "q": "Explain async/await in Swift and how it compares with GCD and completion handlers.",
+  "tests": "Modern concurrency is baseline in 2026 iOS interviews.",
+  "format": "explain",
+  "ten": [
+   "async functions suspend without blocking a thread; code reads top to bottom",
+   "GCD: queues and closures; easy to get callback pyramids, thread explosion and missed completion calls",
+   "structured concurrency: child tasks are cancelled and awaited with their parent",
+   "bridging old APIs with withCheckedContinuation"
+  ],
+  "flags": [],
+  "follow": [
+   "What happens to the thread while a function is suspended?"
+  ],
+  "level": 1
+ },
+ {
+  "id": "IOS-CON-02",
+  "role": "ios",
+  "section": "concurrency",
+  "q": "What is an actor, and what problem does it solve?",
+  "tests": "Data race safety.",
+  "format": "explain",
+  "ten": [
+   "an actor protects its mutable state: one task at a time inside it",
+   "calls from outside are async (await)",
+   "reentrancy: state can change across an await inside the actor",
+   "@MainActor is a global actor for UI work"
+  ],
+  "flags": [],
+  "follow": [
+   "Show me a reentrancy bug."
+  ],
+  "level": 2
+ },
+ {
+  "id": "IOS-CON-03",
+  "role": "ios",
+  "section": "concurrency",
+  "q": "What does Swift 6 strict concurrency checking change, and what is Sendable?",
+  "tests": "Swift 6: no longer optional knowledge.",
+  "format": "explain",
+  "ten": [
+   "the compiler proves there are no data races at compile time",
+   "Sendable: a type safe to pass across concurrency domains (value types, actors, immutable or locked classes)",
+   "errors when non-Sendable values cross actors",
+   "fixes: make types Sendable, isolate to an actor or @MainActor, avoid @unchecked unless justified"
+  ],
+  "flags": [
+   "silences everything with @unchecked Sendable"
+  ],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "IOS-CON-04",
+  "role": "ios",
+  "section": "concurrency",
+  "q": "How do you run several network requests in parallel and combine the results?",
+  "tests": "Practical concurrency.",
+  "format": "explain",
+  "ten": [
+   "async let for a fixed number",
+   "withThrowingTaskGroup for a dynamic number",
+   "errors cancel the remaining children",
+   "limit concurrency if needed"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "IOS-CON-05",
+  "role": "ios",
+  "section": "concurrency",
+  "q": "How does task cancellation work in Swift?",
+  "tests": "Correctness with cancellation.",
+  "format": "explain",
+  "ten": [
+   "cooperative: tasks must check Task.isCancelled or try Task.checkCancellation()",
+   "SwiftUI .task cancels when the view disappears",
+   "URLSession async calls throw CancellationError",
+   "clean up partial work"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "IOS-CON-06",
+  "role": "ios",
+  "section": "concurrency",
+  "q": "How would you handle race conditions when threads share data in an iOS app?",
+  "tests": "A reported Apple interview question.",
+  "format": "explain",
+  "ten": [
+   "identify shared mutable state",
+   "options: actor, serial queue, lock (OSAllocatedUnfairLock), or making data immutable",
+   "keep UI updates on the main actor",
+   "use Thread Sanitizer to find races"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "IOS-SUI-01",
+  "role": "ios",
+  "section": "swiftui",
+  "q": "Explain @State, @Binding, @Observable, @Environment and when you use each.",
+  "tests": "SwiftUI state management.",
+  "format": "explain",
+  "ten": [
+   "@State: value owned by this view",
+   "@Binding: read-write reference to someone else's state",
+   "@Observable class (Observation framework) for shared model objects, held with @State or passed in",
+   "@Environment for app-wide values and injected dependencies",
+   "one source of truth"
+  ],
+  "flags": [],
+  "follow": [
+   "What's different from ObservableObject and @Published?"
+  ],
+  "level": 1
+ },
+ {
+  "id": "IOS-SUI-02",
+  "role": "ios",
+  "section": "swiftui",
+  "q": "@Observable versus ObservableObject: what's the difference?",
+  "tests": "Interviewers treat not knowing this as a red flag in 2026.",
+  "format": "explain",
+  "ten": [
+   "ObservableObject with @Published re-renders views on any published change",
+   "@Observable (macro, iOS 17+) tracks which properties each view reads and updates only those",
+   "no @StateObject or @ObservedObject needed: use @State, @Bindable and plain properties",
+   "better performance and simpler code"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-SUI-03",
+  "role": "ios",
+  "section": "swiftui",
+  "q": "How does SwiftUI decide when to redraw a view? How is view identity determined?",
+  "tests": "SwiftUI internals.",
+  "format": "explain",
+  "ten": [
+   "views are values describing UI; body re-runs when its dependencies change",
+   "structural identity (position in the view tree) and explicit identity (id, ForEach ids)",
+   "changing identity resets state and animations",
+   "stable ids in lists"
+  ],
+  "flags": [],
+  "follow": [
+   "Why might a view lose its state unexpectedly?"
+  ],
+  "level": 2
+ },
+ {
+  "id": "IOS-SUI-04",
+  "role": "ios",
+  "section": "swiftui",
+  "q": "A SwiftUI list is janky when scrolling. How do you fix it?",
+  "tests": "Performance debugging.",
+  "format": "framework",
+  "ten": [
+   "measure with Instruments (SwiftUI and Time Profiler templates)",
+   "use LazyVStack or List, stable identifiers",
+   "keep body cheap: no heavy work or formatting in body",
+   "move image decoding off the main actor, cache images",
+   "reduce unnecessary invalidation with @Observable"
+  ],
+  "flags": [
+   "guesses without measuring"
+  ],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "IOS-SUI-05",
+  "role": "ios",
+  "section": "swiftui",
+  "q": "How do you handle navigation in SwiftUI?",
+  "tests": "App structure.",
+  "format": "explain",
+  "ten": [
+   "NavigationStack with a path of values (data-driven)",
+   "navigationDestination(for:)",
+   "deep links by building the path",
+   "sheets and full-screen covers for modal flows"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-SUI-06",
+  "role": "ios",
+  "section": "swiftui",
+  "q": "How do you handle loading, empty and error states on a screen?",
+  "tests": "UI correctness.",
+  "format": "framework",
+  "ten": [
+   "model state as an enum (idle, loading, loaded, empty, failed)",
+   "each state has a clear view",
+   "retry action on error",
+   "accessibility labels"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-UIK-01",
+  "role": "ios",
+  "section": "uikit",
+  "q": "Walk me through the UIViewController lifecycle.",
+  "tests": "UIKit is still asked, especially at Apple and older codebases.",
+  "format": "explain",
+  "ten": [
+   "loadView, viewDidLoad (once)",
+   "viewWillAppear, viewIsAppearing, viewDidAppear",
+   "viewWillDisappear, viewDidDisappear",
+   "layout: viewWillLayoutSubviews and viewDidLayoutSubviews",
+   "where to do setup, refresh and teardown"
+  ],
+  "flags": [],
+  "follow": [
+   "How does this map to SwiftUI's onAppear and task?"
+  ],
+  "level": 1
+ },
+ {
+  "id": "IOS-UIK-02",
+  "role": "ios",
+  "section": "uikit",
+  "q": "UIKit versus SwiftUI lifecycles and when you'd still choose UIKit.",
+  "tests": "Reported as heavily probed at Apple.",
+  "format": "explain",
+  "ten": [
+   "UIKit: imperative, view controllers own views and lifecycle callbacks",
+   "SwiftUI: declarative, views are values, state drives rendering",
+   "UIKit for complex collection layouts, mature APIs, fine-grained control",
+   "bridge with UIViewRepresentable and UIHostingController"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "IOS-UIK-03",
+  "role": "ios",
+  "section": "uikit",
+  "q": "How do you build a performant UICollectionView with diffable data sources?",
+  "tests": "UIKit lists.",
+  "format": "explain",
+  "ten": [
+   "diffable data source with snapshots keyed by stable identifiers",
+   "apply snapshots for animated updates",
+   "compositional layout for sections",
+   "cell reuse and prefetching"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "IOS-UIK-04",
+  "role": "ios",
+  "section": "uikit",
+  "q": "Explain the delegate pattern and the responder chain.",
+  "tests": "Core Cocoa patterns.",
+  "format": "explain",
+  "ten": [
+   "delegate: one object acts on behalf of another via a protocol, weak reference",
+   "responder chain: events travel from the first responder up through views, controllers and the app",
+   "where you see each (UITableViewDelegate, touch handling)"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-ARC-01",
+  "role": "ios",
+  "section": "architecture",
+  "q": "How would you architect a medium-sized iOS app? MVVM, TCA, or something else?",
+  "tests": "Architecture round in miniature.",
+  "format": "framework",
+  "ten": [
+   "separate UI, state and logic, and data layers",
+   "view models or features own state and are testable",
+   "dependency injection for services (API, storage)",
+   "modules with Swift Package Manager",
+   "choose based on team and app size, not fashion"
+  ],
+  "flags": [
+   "names a pattern without explaining why"
+  ],
+  "follow": [
+   "How do you test a view model?"
+  ],
+  "level": 2
+ },
+ {
+  "id": "IOS-ARC-02",
+  "role": "ios",
+  "section": "architecture",
+  "q": "How do you do dependency injection in Swift?",
+  "tests": "Testability.",
+  "format": "explain",
+  "ten": [
+   "pass dependencies in through initialisers, typed as protocols",
+   "environment values in SwiftUI",
+   "a composition root at app start",
+   "test doubles in tests"
+  ],
+  "flags": [
+   "singletons everywhere"
+  ],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-DATA-01",
+  "role": "ios",
+  "section": "data",
+  "q": "How do you persist data in an iOS app? Compare the options.",
+  "tests": "Persistence knowledge.",
+  "format": "explain",
+  "ten": [
+   "UserDefaults for small settings only",
+   "Keychain for secrets and tokens",
+   "files with Codable for simple documents",
+   "SwiftData or Core Data for relational and queryable data",
+   "SQLite (GRDB) when you need full control"
+  ],
+  "flags": [
+   "tokens in UserDefaults"
+  ],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-DATA-02",
+  "role": "ios",
+  "section": "data",
+  "q": "Design the networking layer for an app.",
+  "tests": "Mobile system design starter.",
+  "format": "framework",
+  "ten": [
+   "an API client built on URLSession with async/await",
+   "typed endpoints and Codable models",
+   "error mapping, retries with backoff, auth token refresh",
+   "caching and offline handling",
+   "testable via a protocol and a fake"
+  ],
+  "flags": [],
+  "follow": [
+   "How do you refresh an expired token when five requests fail at once?"
+  ],
+  "level": 2
+ },
+ {
+  "id": "IOS-DATA-03",
+  "role": "ios",
+  "section": "data",
+  "q": "How would you make an app work offline and sync later?",
+  "tests": "Offline-first thinking.",
+  "format": "framework",
+  "ten": [
+   "local store as the source of truth for the UI",
+   "queue of pending changes with retries",
+   "conflict resolution strategy (last write wins, merge, server decides)",
+   "sync status shown to the user"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 3
+ },
+ {
+  "id": "IOS-TST-01",
+  "role": "ios",
+  "section": "testing",
+  "q": "How do you test an iOS app?",
+  "tests": "Quality discipline.",
+  "format": "framework",
+  "ten": [
+   "unit tests for view models and logic (Swift Testing or XCTest)",
+   "fakes for network and storage via protocols",
+   "snapshot or UI tests for key flows",
+   "test async code with async tests",
+   "CI on every pull request"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-PERF-01",
+  "role": "ios",
+  "section": "performance",
+  "q": "How do you find and fix a memory leak or a main-thread hang?",
+  "tests": "Instruments skill.",
+  "format": "framework",
+  "ten": [
+   "Memory Graph Debugger and the Leaks instrument for cycles",
+   "Time Profiler and the Hangs instrument for main-thread work",
+   "move heavy work off the main actor",
+   "verify the fix with the same measurement"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "IOS-PERF-02",
+  "role": "ios",
+  "section": "performance",
+  "q": "How would you improve app launch time?",
+  "tests": "Performance depth.",
+  "format": "framework",
+  "ten": [
+   "measure cold launch with Instruments (App Launch) and MetricKit",
+   "defer work not needed for the first frame",
+   "reduce dynamic frameworks and static initialisers",
+   "lazy load and cache"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 3
+ },
+ {
+  "id": "IOS-PLAT-01",
+  "role": "ios",
+  "section": "platform",
+  "q": "Explain the app lifecycle with scenes: foreground, background, suspended.",
+  "tests": "Platform basics.",
+  "format": "explain",
+  "ten": [
+   "scene phases: active, inactive, background",
+   "scenePhase in SwiftUI",
+   "limited background time; use BGTaskScheduler for deferred work",
+   "save state when moving to background"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-PLAT-02",
+  "role": "ios",
+  "section": "platform",
+  "q": "How do push notifications work end to end?",
+  "tests": "Platform plumbing.",
+  "format": "explain",
+  "ten": [
+   "app asks permission and registers; APNs returns a device token",
+   "your server sends to APNs with the token (token-based auth with a .p8 key)",
+   "APNs delivers; app handles it with UNUserNotificationCenter delegate",
+   "silent pushes for background refresh, with limits"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "IOS-PLAT-03",
+  "role": "ios",
+  "section": "platform",
+  "q": "How do you make an app accessible?",
+  "tests": "Accessibility is expected, not extra.",
+  "format": "framework",
+  "ten": [
+   "VoiceOver labels, hints and traits",
+   "Dynamic Type and layouts that grow",
+   "sufficient contrast and not relying on colour alone",
+   "test with VoiceOver and the Accessibility Inspector"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-PLAT-04",
+  "role": "ios",
+  "section": "platform",
+  "q": "Walk me through shipping an app update: signing, TestFlight, release.",
+  "tests": "Release experience.",
+  "format": "framework",
+  "ten": [
+   "certificates, provisioning profiles, automatic signing",
+   "archive and upload; TestFlight internal then external testers",
+   "App Review and phased release",
+   "crash reporting and a rollback plan (feature flags, server-driven switches)"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "IOS-PLAT-05",
+  "role": "ios",
+  "section": "platform",
+  "q": "Tell me about an app you've built or shipped. Walk me through it.",
+  "tests": "Portfolio deep-dive: the most common iOS opener.",
+  "format": "explain",
+  "ten": [
+   "what it does and who uses it",
+   "architecture and state management choices",
+   "one hard problem and how you solved it",
+   "what you'd improve",
+   "link to App Store or TestFlight if possible"
+  ],
+  "flags": [
+   "can't explain your own code"
+  ],
+  "follow": [],
+  "level": 1
+ }
+]

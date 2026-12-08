@@ -259,6 +259,11 @@ func buildRound(p *Packs, kind string, args []string, rng *rand.Rand) *Round {
 			return nil
 		}
 		return practicalRound(cands[rng.Intn(len(cands))], *minutes)
+	default: // role rounds, SE role-plays, UI coding, web design: same picker as the app
+		pp := &Panel{root: ".", packs: p, rng: rng}
+		if r, _, err := pp.chooseRound(kind, *task+*sd, *lang, *minutes, &Profile{}); err == nil {
+			return r
+		}
 	}
 	return nil
 }
@@ -395,6 +400,12 @@ func usage() {
   go run ./ai behavioral                     3 STAR questions, probed hard
   go run ./ai domain -track backend|ios|api  technical deep-dive questions
   go run ./ai ios-build [-t IOS-01]          build a SwiftUI screen live
+  go run ./ai screen-se|screen-backend|screen-ios|screen-frontend   recruiter screen, each answer /10
+  go run ./ai hm-se|hm-backend|hm-ios|hm-frontend                   hiring manager / project deep-dive
+  go run ./ai knowledge-backend|knowledge-ios|knowledge-frontend    role deep-dive, each answer /10
+  go run ./ai se-technical | se-objections                          sales engineering rounds
+  go run ./ai se-discovery [-t DISC-01] | se-demo [-t DEMO-01]      SE role-plays (hidden facts, planned disruptions)
+  go run ./ai fe-ui [-t FE-UI-03] | design-web [-s WEB-02]          front end UI coding and system design
   go run ./ai loop -l bigtech                a full onsite, then a hiring-committee decision
   go run ./ai list                           everything available
   go run ./ai export                         build fine-tuning data from your saved interviews

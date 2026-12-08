@@ -108,6 +108,9 @@ type Facts struct {
 	MentionedTrade  bool
 	HasNumbers      bool
 	WeCount, ICount int
+	FactsFound      int
+	FactsTotal      int
+	Disrupted       []string
 }
 
 func measure(s *Session) Facts {
@@ -124,6 +127,9 @@ func measure(s *Session) Facts {
 				f.AskedEarly = true
 			}
 		}
+	}
+	if s.R.Scenario != nil {
+		f.FactsFound, f.FactsTotal, f.Disrupted = len(s.Found), len(s.R.Scenario.Facts), s.Disrupted
 	}
 	for _, w := range wordRe.FindAllString(strings.ToLower(stripCode(text)), -1) {
 		switch w {
@@ -149,11 +155,18 @@ func (f Facts) String() string {
 - Candidate asked a question within their first three messages: %v
 - Candidate mentioned concrete scale numbers: %v; discussed trade-offs: %v
 `, f.ElapsedMin, f.LimitMin, f.EndReason, f.Hints, f.TestRuns, f.TestPasses, f.CodeShares, f.Submission,
-		f.StatedComplex, f.AskedEarly, f.MentionedScale, f.MentionedTrade)
+		f.StatedComplex, f.AskedEarly, f.MentionedScale, f.MentionedTrade) + f.roleplayLine()
+}
+
+func (f Facts) roleplayLine() string {
+	if f.FactsTotal == 0 && len(f.Disrupted) == 0 {
+		return ""
+	}
+	return fmt.Sprintf("- Role-play: hidden facts uncovered %d of %d; disruptions raised: %s\n", f.FactsFound, f.FactsTotal, strings.Join(f.Disrupted, ", "))
 }
 
 // decide turns the grader's scores into a verdict after applying the hard rules.
-func decide(r *Round, g *Grade, f Facts, candidateText string) Verdict {
+func decide(r *Round, g *Grade, f Facts, candidateText string, extra ...func(limit func(dim string, max int, why string))) Verdict {
 	v := Verdict{Final: map[string]int{}}
 	limit := func(dim string, max int, why string) {
 		if cur, ok := v.Final[dim]; ok && cur > max {
@@ -228,11 +241,19 @@ func decide(r *Round, g *Grade, f Facts, candidateText string) Verdict {
 		if f.WeCount > f.ICount {
 			limit("ownership", 2, fmt.Sprintf(`said "we/our" %d times vs "I/my" %d times`, f.WeCount, f.ICount))
 		}
+	case "fe-ui":
+		if !strings.Contains(candidateText, "```") {
+			limit("coding", 1, "no code was shown (paste it in ``` blocks)")
+		}
 	case "ai-assisted", "debug", "frontend-build":
 		if f.TestRuns == 0 {
 			limit(map[string]string{"ai-assisted": "verification", "debug": "fix_quality", "frontend-build": "coding"}[r.Kind],
 				2, "never ran the tests")
 		}
+	}
+
+	for _, fn := range extra {
+		fn(limit)
 	}
 
 	sum, ones, twos := 0, 0, 0

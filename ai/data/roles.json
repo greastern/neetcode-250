@@ -1,0 +1,365 @@
+{
+ "roles": [
+  {
+   "id": "se",
+   "name": "Sales engineering",
+   "short": "SE",
+   "summary": "Technical credibility plus commercial judgment. The demo or presentation round usually decides it, and 2026 loops role-play discovery with hidden facts and break demos on purpose.",
+   "stages": [
+    {
+     "name": "Recruiter screen",
+     "sections": [
+      "screen",
+      "why-se",
+      "pivot"
+     ],
+     "round": "screen-se",
+     "what": "Motivation, story, communication, logistics."
+    },
+    {
+     "name": "Hiring manager",
+     "sections": [
+      "why-se",
+      "hm",
+      "deal",
+      "behavioral"
+     ],
+     "round": "hm-se",
+     "what": "Do you understand the job and will you partner well with sales?"
+    },
+    {
+     "name": "Technical evaluation",
+     "sections": [
+      "technical",
+      "ai",
+      "hardware"
+     ],
+     "round": "se-technical",
+     "what": "Can you explain and design integrations credibly, to engineers and to executives?"
+    },
+    {
+     "name": "Discovery role-play",
+     "sections": [
+      "discovery"
+     ],
+     "round": "se-discovery",
+     "what": "A live mock call with a buyer who hides facts until you ask well."
+    },
+    {
+     "name": "Demo or presentation",
+     "sections": [
+      "demo"
+     ],
+     "round": "se-demo",
+     "what": "A tailored demo where the panel interrupts, breaks things and asks what you can't know."
+    },
+    {
+     "name": "Objections and proofs of concept",
+     "sections": [
+      "objections",
+      "poc"
+     ],
+     "round": "se-objections",
+     "what": "Handling pushback honestly and scoping evaluations that close."
+    },
+    {
+     "name": "Final with sales leadership",
+     "sections": [
+      "deal",
+      "behavioral",
+      "reverse"
+     ],
+     "round": "behavioral",
+     "what": "Judgment, integrity, and whether the team wants you in front of customers."
+    }
+   ]
+  },
+  {
+   "id": "backend",
+   "name": "Back end engineering",
+   "short": "BE",
+   "summary": "Coding, a technical deep-dive, system design and behavioral. Infrastructure companies push hard on networking, HTTP and reliability.",
+   "stages": [
+    {
+     "name": "Recruiter screen",
+     "sections": [
+      "screen",
+      "pivot"
+     ],
+     "round": "screen-backend",
+     "what": "Story, motivation, logistics."
+    },
+    {
+     "name": "Coding",
+     "sections": [],
+     "round": "coding",
+     "what": "NeetCode problems in Go: the Today plan covers this."
+    },
+    {
+     "name": "Back end deep-dive",
+     "sections": [
+      "networking",
+      "apis",
+      "databases",
+      "caching",
+      "messaging",
+      "go",
+      "distributed",
+      "reliability",
+      "security",
+      "practice"
+     ],
+     "round": "knowledge-backend",
+     "what": "How well you know the stack you'd work in, to the limit of your knowledge."
+    },
+    {
+     "name": "System and API design",
+     "sections": [],
+     "round": "design",
+     "what": "73 design prompts: the design rounds cover this."
+    },
+    {
+     "name": "Project deep-dive and behavioral",
+     "sections": [
+      "project",
+      "behavioral",
+      "hm",
+      "reverse"
+     ],
+     "round": "hm-backend",
+     "what": "Ownership, depth on what you've built, how you work."
+    }
+   ]
+  },
+  {
+   "id": "ios",
+   "name": "iOS engineering",
+   "short": "iOS",
+   "summary": "Swift and SwiftUI depth, Swift 6 concurrency as a baseline, often a live build, mobile system design, and a coding problem with a twist.",
+   "stages": [
+    {
+     "name": "Recruiter screen",
+     "sections": [
+      "screen",
+      "pivot"
+     ],
+     "round": "screen-ios",
+     "what": "Story, motivation, logistics."
+    },
+    {
+     "name": "Coding",
+     "sections": [],
+     "round": "coding",
+     "what": "NeetCode problems in Swift."
+    },
+    {
+     "name": "Swift and iOS deep-dive",
+     "sections": [
+      "swift",
+      "memory",
+      "concurrency",
+      "swiftui",
+      "uikit",
+      "architecture",
+      "data",
+      "testing",
+      "performance",
+      "platform"
+     ],
+     "round": "knowledge-ios",
+     "what": "ARC, concurrency, SwiftUI state, UIKit lifecycles, architecture."
+    },
+    {
+     "name": "Live build",
+     "sections": [],
+     "round": "ios-build",
+     "what": "Build a SwiftUI screen in 45 to 60 minutes."
+    },
+    {
+     "name": "Mobile system design",
+     "sections": [],
+     "round": "design-frontend",
+     "what": "Client architecture: networking, offline, caching, feeds."
+    },
+    {
+     "name": "Portfolio and behavioral",
+     "sections": [
+      "project",
+      "behavioral",
+      "hm",
+      "reverse"
+     ],
+     "round": "hm-ios",
+     "what": "Walk through apps you've shipped; how you work."
+    }
+   ]
+  },
+  {
+   "id": "frontend",
+   "name": "Web front end engineering",
+   "short": "FE",
+   "summary": "JavaScript depth, UI coding without libraries, React, browser fundamentals, front end system design and behavioral.",
+   "stages": [
+    {
+     "name": "Recruiter screen",
+     "sections": [
+      "screen",
+      "pivot"
+     ],
+     "round": "screen-frontend",
+     "what": "Story, motivation, logistics."
+    },
+    {
+     "name": "Front end fundamentals",
+     "sections": [
+      "javascript",
+      "typescript",
+      "html-a11y",
+      "css",
+      "browser"
+     ],
+     "round": "knowledge-frontend",
+     "what": "JavaScript, the DOM, CSS and the browser, asked directly."
+    },
+    {
+     "name": "UI coding",
+     "sections": [
+      "ui-coding"
+     ],
+     "round": "fe-ui",
+     "what": "Build a component or utility live: debounce, typeahead, modal, table."
+    },
+    {
+     "name": "React and performance",
+     "sections": [
+      "react",
+      "performance",
+      "tooling"
+     ],
+     "round": "knowledge-frontend",
+     "what": "Rendering, hooks, state, rendering strategies, Web Vitals."
+    },
+    {
+     "name": "Front end system design",
+     "sections": [],
+     "round": "design-web",
+     "what": "Design a client application: data, state, rendering, performance."
+    },
+    {
+     "name": "Behavioral",
+     "sections": [
+      "project",
+      "behavioral",
+      "hm",
+      "reverse"
+     ],
+     "round": "hm-frontend",
+     "what": "Ownership and collaboration with design and product."
+    }
+   ]
+  }
+ ],
+ "sections": {
+  "screen": "Recruiter screen",
+  "behavioral": "Behavioral",
+  "hm": "Hiring manager",
+  "project": "Project deep-dive",
+  "pivot": "Career change and background",
+  "reverse": "Your questions for them",
+  "why-se": "Why sales engineering",
+  "discovery": "Discovery",
+  "demo": "Demo and presentation",
+  "technical": "Technical depth for SEs",
+  "objections": "Objection handling",
+  "poc": "Proofs of concept",
+  "deal": "Deals and working with sales",
+  "ai": "AI products",
+  "hardware": "Hardware, networking and AV",
+  "networking": "Networking and HTTP",
+  "apis": "API design",
+  "databases": "Databases",
+  "caching": "Caching",
+  "messaging": "Queues and events",
+  "go": "Go",
+  "distributed": "Distributed systems",
+  "reliability": "Reliability and on-call",
+  "security": "Security",
+  "practice": "Engineering practice",
+  "swift": "Swift language",
+  "memory": "Memory and ARC",
+  "concurrency": "Concurrency",
+  "swiftui": "SwiftUI",
+  "uikit": "UIKit",
+  "architecture": "App architecture",
+  "data": "Persistence and networking",
+  "testing": "Testing",
+  "performance": "Performance",
+  "platform": "Platform, release and accessibility",
+  "javascript": "JavaScript",
+  "typescript": "TypeScript",
+  "html-a11y": "HTML and accessibility",
+  "css": "CSS",
+  "browser": "Browser and web security",
+  "react": "React",
+  "tooling": "Testing and tooling",
+  "ui-coding": "UI coding"
+ },
+ "formats": {
+  "story": {
+   "name": "Story (STAR)",
+   "words": [
+    180,
+    420
+   ],
+   "how": "Situation in one or two sentences, then what YOU did, then a measured result, then what you learned. About 2 minutes spoken."
+  },
+  "pitch": {
+   "name": "Short pitch",
+   "words": [
+    90,
+    260
+   ],
+   "how": "One clear message in 60 to 90 seconds. Lead with the point, back it with one fact, hand the conversation back."
+  },
+  "explain": {
+   "name": "Technical explanation",
+   "words": [
+    110,
+    340
+   ],
+   "how": "Define it in one sentence, explain how it works, give a real example, then when you would NOT use it."
+  },
+  "framework": {
+   "name": "Method or framework",
+   "words": [
+    140,
+    420
+   ],
+   "how": "Name your steps up front ('I do three things'), walk each with a short example, close with how you know it worked."
+  },
+  "roleplay": {
+   "name": "Say it to the customer",
+   "words": [
+    70,
+    300
+   ],
+   "how": "Answer as you'd speak to the person: acknowledge, ask a question to understand, respond with proof, agree a next step."
+  },
+  "code": {
+   "name": "Code it",
+   "words": [
+    60,
+    900
+   ],
+   "how": "Clarify the requirements, say your approach and its edge cases, write the code, then test it on an example out loud."
+  },
+  "ask": {
+   "name": "Your questions",
+   "words": [
+    30,
+    160
+   ],
+   "how": "Two or three sharp questions that show you've done your homework and care about doing the job well."
+  }
+ }
+}

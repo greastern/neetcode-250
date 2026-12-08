@@ -28,6 +28,9 @@ const (
 	InterviewEnd = "interview_end"
 	Review       = "review" // weekly review
 	Variant      = "variant"
+	Answer       = "answer"       // an interview answer scored out of 10 (Kind: role, Pattern: section)
+	Drill        = "drill"        // a recognise-the-question drill
+	BankRefresh  = "bank_refresh" // new questions pulled from sources or pasted reports
 )
 
 type Event struct {

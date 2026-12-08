@@ -92,10 +92,15 @@ type Panel struct {
 	rng    *rand.Rand
 	runCmd func(args ...string) (string, error) // runs the coach; replaceable in tests
 	opener func(path, app string) error
+
+	lab        map[string]*Session // Answer Lab conversations, by question id
+	labVisible map[string][]chatLine
+	refreshing bool
+	refreshLog string
 }
 
 func newPanel(root string, llm *LLM, packs *Packs, cur *Curriculum) *Panel {
-	p := &Panel{root: root, llm: llm, packs: packs, cur: cur, conv: map[string]*convo{}, rng: rand.New(rand.NewSource(time.Now().UnixNano()))}
+	p := &Panel{root: root, llm: llm, packs: packs, cur: cur, conv: map[string]*convo{}, lab: map[string]*Session{}, labVisible: map[string][]chatLine{}, rng: rand.New(rand.NewSource(time.Now().UnixNano()))}
 	p.runCmd = func(args ...string) (string, error) {
 		c := exec.Command("go", append([]string{"run", "./coach"}, args...)...)
 		c.Dir = root
@@ -137,6 +142,18 @@ func (p *Panel) routes() *http.ServeMux {
 		}
 		writeJSONResp(w, map[string]string{"review": md})
 	})
+	mux.HandleFunc("GET /api/questions", p.questions)
+	mux.HandleFunc("GET /api/question", p.question)
+	mux.HandleFunc("POST /api/answer/score", p.scoreAnswerHandler)
+	mux.HandleFunc("POST /api/answer/save", p.saveAnswerHandler)
+	mux.HandleFunc("GET /api/target", p.targetHandler)
+	mux.HandleFunc("POST /api/target", p.targetHandler)
+	mux.HandleFunc("GET /api/drill", p.drill)
+	mux.HandleFunc("POST /api/drill/answer", p.drillAnswer)
+	mux.HandleFunc("GET /api/bank", p.bank)
+	mux.HandleFunc("POST /api/bank/refresh", p.bankRefresh)
+	mux.HandleFunc("POST /api/bank/paste", p.bankPaste)
+	mux.HandleFunc("POST /api/bank/item", p.bankItem)
 	mux.HandleFunc("GET /api/log", p.log)
 	mux.HandleFunc("GET /api/health", p.health)
 	mux.HandleFunc("POST /api/settings", func(w http.ResponseWriter, r *http.Request) {
@@ -162,6 +179,7 @@ func servePanel(p *Panel, addr string) error {
 	if _, err := exec.LookPath("open"); err == nil {
 		_ = exec.Command("open", url).Start()
 	}
+	go p.autoRefresh()
 	return http.ListenAndServe(addr, p.routes())
 }
 
@@ -321,7 +339,7 @@ func (p *Panel) today(w http.ResponseWriter, r *http.Request) {
 	if d, err := strconv.Atoi(r.URL.Query().Get("day")); err == nil && d > 0 {
 		n = d
 	}
-	out := map[string]any{"day": n, "planDays": len(plan)}
+	out := map[string]any{"day": n, "planDays": len(plan), "comm": p.todayAnswers()}
 	if n <= len(plan) {
 		day := plan[n-1]
 		mark := func(v any) {
@@ -496,7 +514,8 @@ func (p *Panel) health(w http.ResponseWriter, r *http.Request) {
 type sayReq struct {
 	Text string `json:"text"`
 	Kind string `json:"kind"` // say | start | hint | simpler | complexity | review | resources | similar | run-result | end
-	Mode string `json:"mode"` // coach | interview
+	Mode string `json:"mode"` // coach | interview | lab
+	ID   string `json:"id"`   // lab: the question
 }
 
 var similarIntent = regexp.MustCompile(`(?i)\b(similar|another|new|different)\b.*\b(problem|question|one)\b`)
@@ -545,6 +564,10 @@ func (p *Panel) say(w http.ResponseWriter, r *http.Request) {
 	}
 	if req.Mode == "interview" {
 		p.sayInterview(w, req)
+		return
+	}
+	if req.Mode == "lab" {
+		p.sayLab(w, req)
 		return
 	}
 	p.mu.Lock()
@@ -621,7 +644,7 @@ func (p *Panel) say(w http.ResponseWriter, r *http.Request) {
 		send("error", err.Error())
 		return
 	}
-	c.visible = append(c.visible, chatLine{"coach", strings.TrimSpace(strings.ReplaceAll(reply, doneToken, ""))})
+	c.visible = append(c.visible, chatLine{"coach", stripTags(reply)})
 	send("done", "")
 }
 
@@ -739,6 +762,16 @@ func (p *Panel) catalog(w http.ResponseWriter, r *http.Request) {
 	for _, l := range p.packs.Loops {
 		loops = append(loops, catalogEntry{ID: l.ID, Title: l.Name + ": " + strings.Join(l.Rounds, ", ")})
 	}
+	var scenarios, ui []catalogEntry
+	for _, sc := range p.packs.Scenarios {
+		scenarios = append(scenarios, catalogEntry{ID: sc.ID, Title: sc.Title, Kind: sc.Kind})
+	}
+	for _, q := range p.packs.Questions {
+		if q.Section == "ui-coding" {
+			ui = append(ui, catalogEntry{ID: q.ID, Title: q.Q})
+		}
+	}
+	out["scenarios"], out["ui"] = scenarios, ui
 	out["designs"], out["practical"], out["loops"] = designs, practical, loops
 	out["needs"] = buildProfile(p.root, p.cur, time.Now()).Needs
 	writeJSONResp(w, out)
@@ -811,8 +844,8 @@ func (p *Panel) chooseRound(kind, id, lang string, minutes int, prof *Profile) (
 		}
 		it := pool[p.rng.Intn(len(pool))]
 		return codingRound(it, p.packs.Problems[it.ID], lang, minutes), tuned, nil
-	case "design", "design-frontend", "design-api", "lld":
-		track := map[string]string{"design": "backend", "design-frontend": "frontend", "design-api": "api", "lld": "lld"}[kind]
+	case "design", "design-frontend", "design-api", "lld", "design-web":
+		track := map[string]string{"design": "backend", "design-frontend": "frontend", "design-api": "api", "lld": "lld", "design-web": "web"}[kind]
 		var fresh, retake []Design
 		for _, d := range p.packs.Designs {
 			if id != "" && strings.EqualFold(d.ID, id) {
@@ -836,7 +869,40 @@ func (p *Panel) chooseRound(kind, id, lang string, minutes int, prof *Profile) (
 			return nil, nil, fmt.Errorf("nothing left at your level in this track; pick one by id")
 		}
 		return designRound(pool[p.rng.Intn(len(pool))], minutes), tuned, nil
-	case "behavioral":
+	case "behavioral", "screen-se", "screen-backend", "screen-ios", "screen-frontend", "hm-se", "hm-backend", "hm-ios", "hm-frontend",
+		"knowledge-backend", "knowledge-ios", "knowledge-frontend", "se-technical", "se-objections":
+		return p.roleRound(kind, minutes)
+	case "se-discovery", "se-demo":
+		pool := p.packs.Scenario(strings.TrimPrefix(kind, "se-"), id)
+		if len(pool) == 0 {
+			return nil, nil, fmt.Errorf("no %s scenario %q", kind, id)
+		}
+		var fresh []Scenario
+		for _, sc := range pool {
+			if !passed[sc.ID] {
+				fresh = append(fresh, sc)
+			}
+		}
+		if len(fresh) > 0 && id == "" {
+			pool = fresh
+		}
+		sc := pool[p.rng.Intn(len(pool))]
+		if kind == "se-demo" {
+			return demoRound(sc, minutes), nil, nil
+		}
+		return discoveryRound(sc, minutes), nil, nil
+	case "fe-ui":
+		var pool []Question
+		for _, q := range p.packs.Questions {
+			if q.Section == "ui-coding" && (id == "" || strings.EqualFold(q.ID, id)) && (id != "" || !passed["UI-"+q.ID]) {
+				pool = append(pool, q)
+			}
+		}
+		if len(pool) == 0 {
+			return nil, nil, fmt.Errorf("no UI coding task left; pick one by id")
+		}
+		return uiRound(pool[p.rng.Intn(len(pool))], minutes), nil, nil
+	case "behavioral-classic":
 		var qs []Behavioral
 		seen := map[string]bool{}
 		for _, i := range p.rng.Perm(len(p.packs.Behavioral)) {
@@ -1057,7 +1123,8 @@ func (p *Panel) sayInterview(w http.ResponseWriter, req sayReq) {
 		send("error", err.Error())
 		return
 	}
-	iv.visible = append(iv.visible, chatLine{"interviewer", strings.TrimSpace(strings.ReplaceAll(reply, doneToken, ""))})
+	s.noteTags(reply)
+	iv.visible = append(iv.visible, chatLine{"interviewer", stripTags(reply)})
 	if strings.Contains(reply, doneToken) {
 		send("text", "\n\n(The interviewer ended the call. Press “End & grade”.)")
 	}

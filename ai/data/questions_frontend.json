@@ -1,0 +1,731 @@
+[
+ {
+  "id": "FE-JS-01",
+  "role": "frontend",
+  "section": "javascript",
+  "q": "Explain the JavaScript event loop, including microtasks and macrotasks.",
+  "tests": "The most-asked JavaScript fundamental.",
+  "format": "explain",
+  "ten": [
+   "single-threaded call stack runs synchronous code to completion",
+   "async work (timers, network) is handled by the browser or Node and queued",
+   "microtasks (promise callbacks, queueMicrotask) run before the next macrotask (setTimeout, events)",
+   "rendering happens between tasks, so long tasks block the UI",
+   "predicts the order of a small example correctly"
+  ],
+  "flags": [],
+  "follow": [
+   "What prints first: setTimeout(0) or Promise.resolve().then?"
+  ],
+  "level": 1
+ },
+ {
+  "id": "FE-JS-02",
+  "role": "frontend",
+  "section": "javascript",
+  "q": "What is a closure? Give a practical use and a bug it can cause.",
+  "tests": "Core JavaScript.",
+  "format": "explain",
+  "ten": [
+   "a function keeps access to variables from the scope where it was created",
+   "uses: private state, factories, debounce, memoisation",
+   "classic bug: var in a loop with callbacks; fixed with let",
+   "can keep large objects alive (memory)"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-JS-03",
+  "role": "frontend",
+  "section": "javascript",
+  "q": "How does `this` work in JavaScript?",
+  "tests": "Language precision.",
+  "format": "explain",
+  "ten": [
+   "decided by how a function is called: method call, plain call, new, call/apply/bind",
+   "arrow functions take this from the surrounding scope",
+   "plain calls give undefined in strict mode",
+   "common bug: passing a method as a callback loses this"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-JS-04",
+  "role": "frontend",
+  "section": "javascript",
+  "q": "Explain promises and async/await. How do you run requests in parallel and handle errors?",
+  "tests": "Async JavaScript.",
+  "format": "explain",
+  "ten": [
+   "a promise represents a future value: pending, fulfilled, rejected",
+   "async/await is syntax over promises; use try/catch",
+   "Promise.all for parallel and fail-fast; allSettled for every result; race and any",
+   "avoid awaiting in a loop when calls are independent"
+  ],
+  "flags": [],
+  "follow": [
+   "Implement Promise.all."
+  ],
+  "level": 1
+ },
+ {
+  "id": "FE-JS-05",
+  "role": "frontend",
+  "section": "javascript",
+  "q": "Explain prototypal inheritance and how classes relate to it.",
+  "tests": "Language internals.",
+  "format": "explain",
+  "ten": [
+   "objects link to a prototype; property lookups walk the chain",
+   "class syntax sets up prototypes for you",
+   "Object.create and __proto__ versus prototype",
+   "methods live on the prototype, shared by instances"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "FE-JS-06",
+  "role": "frontend",
+  "section": "javascript",
+  "q": "var, let, const and hoisting: what's the difference?",
+  "tests": "Basics.",
+  "format": "explain",
+  "ten": [
+   "var is function-scoped and hoisted as undefined",
+   "let and const are block-scoped with a temporal dead zone",
+   "const prevents reassignment, not mutation",
+   "function declarations are hoisted fully"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-JS-07",
+  "role": "frontend",
+  "section": "javascript",
+  "q": "Explain event bubbling, capturing and event delegation.",
+  "tests": "DOM events.",
+  "format": "explain",
+  "ten": [
+   "events capture down from the window, then bubble up from the target",
+   "stopPropagation and preventDefault are different",
+   "delegation: one listener on a parent handles events for many children using event.target",
+   "better for dynamic lists and memory"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-JS-08",
+  "role": "frontend",
+  "section": "javascript",
+  "q": "== versus ===, and how type coercion causes bugs.",
+  "tests": "Basics.",
+  "format": "explain",
+  "ten": [
+   "=== compares without conversion; == converts types first",
+   "examples: 0 == '' is true, null == undefined is true",
+   "use === except for deliberate null checks",
+   "NaN is not equal to itself; use Number.isNaN"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-TS-01",
+  "role": "frontend",
+  "section": "typescript",
+  "q": "Type versus interface in TypeScript, and when to use each.",
+  "tests": "TypeScript basics.",
+  "format": "explain",
+  "ten": [
+   "both describe object shapes",
+   "interfaces can merge and extend; types handle unions, intersections and mapped types",
+   "team convention matters more",
+   "example of a union that needs type"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-TS-02",
+  "role": "frontend",
+  "section": "typescript",
+  "q": "Explain generics, union types and narrowing with an example.",
+  "tests": "Typing skill.",
+  "format": "explain",
+  "ten": [
+   "generics: functions and types parameterised by type (function first<T>(xs: T[]): T)",
+   "union: one of several types",
+   "narrowing with typeof, in, instanceof and discriminated unions",
+   "exhaustive checks with never"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "FE-TS-03",
+  "role": "frontend",
+  "section": "typescript",
+  "q": "any versus unknown: what's the difference?",
+  "tests": "Type safety habits.",
+  "format": "explain",
+  "ten": [
+   "any turns off checking",
+   "unknown forces you to narrow before use",
+   "use unknown for external data, then validate (zod or similar)"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-A11Y-01",
+  "role": "frontend",
+  "section": "html-a11y",
+  "q": "How do you make a web component accessible?",
+  "tests": "Accessibility is assessed in most UI rounds.",
+  "format": "framework",
+  "ten": [
+   "semantic HTML first (button, nav, label) before ARIA",
+   "keyboard support: focus order, Enter/Space, Escape, visible focus",
+   "labels and roles where semantics don't exist",
+   "test with a screen reader and automated tools (axe)"
+  ],
+  "flags": [
+   "div with onClick as a button"
+  ],
+  "follow": [
+   "How would you make a custom dropdown accessible?"
+  ],
+  "level": 1
+ },
+ {
+  "id": "FE-A11Y-02",
+  "role": "frontend",
+  "section": "html-a11y",
+  "q": "How do you build a modal dialog properly?",
+  "tests": "A common UI-round task.",
+  "format": "framework",
+  "ten": [
+   "use the native dialog element or role=dialog with aria-modal and a label",
+   "move focus in on open and trap it; Escape closes",
+   "return focus to the trigger on close",
+   "block background scroll and interaction"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "FE-A11Y-03",
+  "role": "frontend",
+  "section": "html-a11y",
+  "q": "Why does semantic HTML matter?",
+  "tests": "Fundamentals.",
+  "format": "explain",
+  "ten": [
+   "screen readers and keyboard users get meaning and behaviour for free",
+   "SEO",
+   "less JavaScript and ARIA to maintain",
+   "examples: button versus div, label for inputs, headings in order"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-CSS-01",
+  "role": "frontend",
+  "section": "css",
+  "q": "Explain the box model and box-sizing.",
+  "tests": "CSS basics.",
+  "format": "explain",
+  "ten": [
+   "content, padding, border, margin",
+   "content-box: width excludes padding and border; border-box includes them",
+   "why most resets use border-box",
+   "margin collapsing between blocks"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-CSS-02",
+  "role": "frontend",
+  "section": "css",
+  "q": "Flexbox versus grid: when do you use each?",
+  "tests": "Layout judgment.",
+  "format": "explain",
+  "ten": [
+   "flexbox: one dimension, content-driven (toolbars, rows of items)",
+   "grid: two dimensions, layout-driven (pages, cards)",
+   "they combine well",
+   "an example of each"
+  ],
+  "flags": [],
+  "follow": [
+   "Centre a div both ways, in two different ways."
+  ],
+  "level": 1
+ },
+ {
+  "id": "FE-CSS-03",
+  "role": "frontend",
+  "section": "css",
+  "q": "How does CSS specificity work, and how do you avoid specificity wars?",
+  "tests": "CSS architecture.",
+  "format": "explain",
+  "ten": [
+   "order: inline, IDs, classes and attributes, elements",
+   "later rules win at equal specificity; !important overrides",
+   "keep specificity low and flat (one class)",
+   "scoping with CSS Modules, utility classes or cascade layers"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-CSS-04",
+  "role": "frontend",
+  "section": "css",
+  "q": "What creates a stacking context, and why does z-index sometimes not work?",
+  "tests": "A classic CSS gotcha.",
+  "format": "explain",
+  "ten": [
+   "z-index only applies within the same stacking context",
+   "position with z-index, opacity below 1, transform and others create a new context",
+   "a child can't escape its parent's context",
+   "fix by restructuring or a portal"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "FE-CSS-05",
+  "role": "frontend",
+  "section": "css",
+  "q": "How do you build a responsive layout?",
+  "tests": "Responsive design.",
+  "format": "framework",
+  "ten": [
+   "mobile-first with media queries or container queries",
+   "fluid units (%, rem, clamp, fr)",
+   "responsive images (srcset, sizes)",
+   "test real devices and zoom"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-BR-01",
+  "role": "frontend",
+  "section": "browser",
+  "q": "What happens between typing a URL and seeing the page? Focus on the browser side.",
+  "tests": "Critical rendering path.",
+  "format": "explain",
+  "ten": [
+   "network: DNS, TCP, TLS, HTTP",
+   "parse HTML into the DOM, CSS into the CSSOM",
+   "render tree, layout, paint, composite",
+   "render-blocking CSS and scripts; defer and async",
+   "why the first paint can be slow"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-BR-02",
+  "role": "frontend",
+  "section": "browser",
+  "q": "What causes reflow and repaint, and how do you avoid layout thrashing?",
+  "tests": "Rendering performance.",
+  "format": "explain",
+  "ten": [
+   "reflow recalculates layout when geometry changes; repaint redraws pixels",
+   "reading layout (offsetHeight) after writes forces sync layout",
+   "batch reads then writes; requestAnimationFrame",
+   "animate transform and opacity (compositor only)"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "FE-BR-03",
+  "role": "frontend",
+  "section": "browser",
+  "q": "Cookies, localStorage, sessionStorage and IndexedDB: when do you use each?",
+  "tests": "Browser storage.",
+  "format": "explain",
+  "ten": [
+   "cookies: sent with requests; use HttpOnly, Secure, SameSite for sessions",
+   "localStorage: persistent, synchronous, small, readable by any script",
+   "sessionStorage: per tab",
+   "IndexedDB: large, async, structured",
+   "never store tokens where XSS can read them if avoidable"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-BR-04",
+  "role": "frontend",
+  "section": "browser",
+  "q": "Explain CORS.",
+  "tests": "A constant source of confusion.",
+  "format": "explain",
+  "ten": [
+   "browsers block cross-origin responses unless the server allows them",
+   "server sends Access-Control-Allow-Origin and related headers",
+   "preflight OPTIONS for non-simple requests",
+   "credentials need explicit allowance; it protects users, not servers"
+  ],
+  "flags": [
+   "thinks CORS is a server-side security control"
+  ],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-BR-05",
+  "role": "frontend",
+  "section": "browser",
+  "q": "How do you prevent XSS and CSRF?",
+  "tests": "Web security.",
+  "format": "explain",
+  "ten": [
+   "XSS: never insert untrusted HTML; frameworks escape by default; sanitise when you must; Content Security Policy",
+   "CSRF: SameSite cookies, CSRF tokens, checking origin",
+   "HttpOnly cookies limit token theft"
+  ],
+  "flags": [
+   "dangerouslySetInnerHTML with user data"
+  ],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "FE-RE-01",
+  "role": "frontend",
+  "section": "react",
+  "q": "How does React decide what to re-render? What role do keys play?",
+  "tests": "React fundamentals.",
+  "format": "explain",
+  "ten": [
+   "state or prop changes re-run the component; children re-render by default",
+   "reconciliation diffs the new element tree against the old one",
+   "keys give list items stable identity; index keys break state when the list reorders",
+   "memo, useMemo and useCallback skip work when inputs are equal"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-RE-02",
+  "role": "frontend",
+  "section": "react",
+  "q": "Explain useEffect: when it runs, cleanup, and common mistakes.",
+  "tests": "Hooks discipline.",
+  "format": "explain",
+  "ten": [
+   "runs after render when dependencies change; cleanup runs before the next effect and on unmount",
+   "missing dependencies cause stale values; extra ones cause loops",
+   "don't use effects for derived state or event handling",
+   "fetching in effects needs cancellation (AbortController) or a data library"
+  ],
+  "flags": [],
+  "follow": [
+   "Why does it run twice in development?"
+  ],
+  "level": 1
+ },
+ {
+  "id": "FE-RE-03",
+  "role": "frontend",
+  "section": "react",
+  "q": "When do you use useMemo, useCallback and React.memo, and when are they a waste?",
+  "tests": "Performance judgment.",
+  "format": "explain",
+  "ten": [
+   "memo skips re-rendering a child when props are equal",
+   "useCallback and useMemo keep references stable or skip expensive work",
+   "they cost memory and comparison; measure first with the Profiler",
+   "the React Compiler can do this automatically"
+  ],
+  "flags": [
+   "wraps everything in useMemo"
+  ],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "FE-RE-04",
+  "role": "frontend",
+  "section": "react",
+  "q": "How do you manage state in a React app? Local, context, a store, or server state?",
+  "tests": "Architecture.",
+  "format": "framework",
+  "ten": [
+   "local state by default; lift up when shared",
+   "context for low-frequency global values (theme, user)",
+   "server state in a fetching library (TanStack Query) with caching",
+   "a store (Zustand, Redux) for complex client state",
+   "URL as state for filters and pages"
+  ],
+  "flags": [
+   "everything in global state"
+  ],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "FE-RE-05",
+  "role": "frontend",
+  "section": "react",
+  "q": "Explain CSR, SSR, SSG and React Server Components, with trade-offs.",
+  "tests": "Rendering strategies: heavily asked in 2026.",
+  "format": "explain",
+  "ten": [
+   "CSR: browser renders everything; slower first paint, simple hosting",
+   "SSR: server renders HTML per request; fast first paint and SEO; hydration cost",
+   "SSG: HTML built ahead of time; fastest but static",
+   "Server Components: run on the server, send no JavaScript for those parts; mix with client components"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "FE-RE-06",
+  "role": "frontend",
+  "section": "react",
+  "q": "Controlled versus uncontrolled inputs: what's the difference?",
+  "tests": "Forms.",
+  "format": "explain",
+  "ten": [
+   "controlled: React state is the source of truth; value plus onChange",
+   "uncontrolled: DOM keeps the value; read with a ref or form data",
+   "trade-offs for validation and performance"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-PERF-01",
+  "role": "frontend",
+  "section": "performance",
+  "q": "A page is slow. How do you find out why and fix it?",
+  "tests": "Performance method.",
+  "format": "framework",
+  "ten": [
+   "measure: Lighthouse, Web Vitals (LCP, INP, CLS) from real users, DevTools Performance panel",
+   "network: bundle size, code splitting, compression, caching, image sizes",
+   "main thread: long tasks, heavy renders",
+   "fix the biggest measured problem and re-measure"
+  ],
+  "flags": [
+   "guesses without measuring"
+  ],
+  "follow": [
+   "What's INP?"
+  ],
+  "level": 2
+ },
+ {
+  "id": "FE-PERF-02",
+  "role": "frontend",
+  "section": "performance",
+  "q": "Explain Core Web Vitals and how to improve each.",
+  "tests": "Performance vocabulary.",
+  "format": "explain",
+  "ten": [
+   "LCP: largest content paint; improve with fast server, preloaded hero image, less render-blocking",
+   "INP: responsiveness; break up long tasks, less JavaScript",
+   "CLS: layout shift; reserve space for images and ads"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "FE-TOOL-01",
+  "role": "frontend",
+  "section": "tooling",
+  "q": "How do you test a frontend app?",
+  "tests": "Quality.",
+  "format": "framework",
+  "ten": [
+   "unit tests for logic",
+   "component tests with Testing Library, testing behaviour not implementation",
+   "end-to-end tests for key flows (Playwright)",
+   "visual or accessibility checks",
+   "mock the network at the boundary (MSW)"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-TOOL-02",
+  "role": "frontend",
+  "section": "tooling",
+  "q": "What does a bundler do, and what are tree shaking and code splitting?",
+  "tests": "Build tooling.",
+  "format": "explain",
+  "ten": [
+   "bundles modules and dependencies into files the browser loads",
+   "tree shaking removes unused exports (needs ES modules)",
+   "code splitting loads chunks on demand (dynamic import, route-based)",
+   "Vite, webpack, esbuild"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-UI-01",
+  "role": "frontend",
+  "section": "ui-coding",
+  "q": "Implement debounce(fn, wait).",
+  "tests": "The single most common frontend coding question.",
+  "format": "code",
+  "ten": [
+   "returns a function that resets a timer on each call",
+   "calls fn with the latest arguments and correct this after wait ms of quiet",
+   "clears the previous timer",
+   "mentions leading or trailing options and a cancel method"
+  ],
+  "flags": [],
+  "follow": [
+   "Now implement throttle."
+  ],
+  "level": 1
+ },
+ {
+  "id": "FE-UI-02",
+  "role": "frontend",
+  "section": "ui-coding",
+  "q": "Implement Promise.all.",
+  "tests": "Async fundamentals in code.",
+  "format": "code",
+  "ten": [
+   "returns a new promise",
+   "resolves with results in input order, not completion order",
+   "rejects on the first rejection",
+   "handles an empty array and non-promise values (Promise.resolve)"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ },
+ {
+  "id": "FE-UI-03",
+  "role": "frontend",
+  "section": "ui-coding",
+  "q": "Build an autocomplete (typeahead) component.",
+  "tests": "The classic UI round.",
+  "format": "code",
+  "ten": [
+   "debounced input and request",
+   "cancels or ignores stale responses (race conditions)",
+   "loading, empty and error states",
+   "keyboard navigation and ARIA (combobox, listbox, aria-activedescendant)",
+   "caching results"
+  ],
+  "flags": [],
+  "follow": [
+   "How would you scale this to millions of terms?"
+  ],
+  "level": 2
+ },
+ {
+  "id": "FE-UI-04",
+  "role": "frontend",
+  "section": "ui-coding",
+  "q": "Build a tabs component.",
+  "tests": "Component API and accessibility.",
+  "format": "code",
+  "ten": [
+   "clear props API (controlled and uncontrolled)",
+   "ARIA roles tablist, tab, tabpanel and aria-selected",
+   "arrow-key navigation",
+   "only the active panel shown"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-UI-05",
+  "role": "frontend",
+  "section": "ui-coding",
+  "q": "Build a sortable, paginated data table.",
+  "tests": "State handling in UI.",
+  "format": "code",
+  "ten": [
+   "sort by column with direction toggling",
+   "pagination state and page boundaries",
+   "derived data computed, not stored twice",
+   "accessible table markup with sort state announced"
+  ],
+  "flags": [],
+  "follow": [
+   "What changes if the data is server-side?"
+  ],
+  "level": 2
+ },
+ {
+  "id": "FE-UI-06",
+  "role": "frontend",
+  "section": "ui-coding",
+  "q": "Implement an EventEmitter with on, off, emit and once.",
+  "tests": "Classic JavaScript utility.",
+  "format": "code",
+  "ten": [
+   "map of event name to listeners",
+   "off removes the right listener",
+   "once removes itself after the first call",
+   "emit copies the listener list before calling"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 1
+ },
+ {
+  "id": "FE-UI-07",
+  "role": "frontend",
+  "section": "ui-coding",
+  "q": "Build an infinite-scrolling feed.",
+  "tests": "Performance-aware UI.",
+  "format": "code",
+  "ten": [
+   "IntersectionObserver on a sentinel instead of scroll events",
+   "cursor-based fetching, no duplicate requests in flight",
+   "loading and end-of-list states",
+   "virtualise long lists"
+  ],
+  "flags": [],
+  "follow": [],
+  "level": 2
+ }
+]

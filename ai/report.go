@@ -50,6 +50,11 @@ func finish(s *Session) (*Record, error) {
 
 // gradeSession grades a finished session without asking anything (used by the panel too).
 func gradeSession(s *Session) (*Record, string, Verdict) {
+	if len(s.R.Bank) > 0 {
+		if rec, md, v, ok := gradeBankSession(s); ok {
+			return rec, md, v
+		}
+	}
 	f := measure(s)
 	g, raw, err := grade(s, f)
 	if err != nil {
@@ -58,7 +63,7 @@ func gradeSession(s *Session) (*Record, string, Verdict) {
 			g.Scores[d.Key] = DimScore{Score: 2, Reason: "grader unavailable"}
 		}
 	}
-	v := decide(s.R, g, f, s.candidateText())
+	v := decide(s.R, g, f, s.candidateText(), func(limit func(string, int, string)) { roleplayCaps(s.R, s, f, limit) })
 	pat := ""
 	if s.R.Problem != nil {
 		pat = s.R.Problem.Pattern
@@ -93,6 +98,13 @@ func renderReport(s *Session, rec *Record, v Verdict) string {
 	for _, d := range s.R.Dims {
 		sc := rec.Grade.Scores[d.Key]
 		fmt.Fprintf(&b, "| %s | **%d**/4 | %s | %s |\n", d.Name, v.Final[d.Key], oneLine(sc.Evidence), oneLine(sc.Reason))
+	}
+	if s.R.Scenario != nil {
+		fmt.Fprintf(&b, "\n**Overall: %.0f/10.**", v.Mean*2.5)
+		if f := rec.Facts; f.FactsTotal > 0 {
+			fmt.Fprintf(&b, " Hidden facts uncovered: %d of %d.", f.FactsFound, f.FactsTotal)
+		}
+		b.WriteString("\n")
 	}
 	fmt.Fprintf(&b, "\nAverage %.2f. Pass needs every dimension at 3 or more (one 2 is tolerated only with 4s elsewhere).\n", v.Mean)
 	if len(v.Caps) > 0 {

@@ -68,6 +68,9 @@ type Profile struct {
 	Submissions    int                `json:"submissions"`
 	DaysBehind     int                `json:"daysBehind"` // vs one plan day per calendar day since you started
 	HintsAsked     int                `json:"hintsAsked"`
+
+	Roles []RoleReady `json:"roles"` // interview-answer readiness per target role
+	Comm  CommStats   `json:"comm"`  // daily communication reps and delivery
 }
 
 // capNeeds turns the interview rules that fire most into advice.
@@ -373,6 +376,18 @@ func (p *Profile) Brief() string {
 		n := min(4, len(p.RecentMistakes))
 		fmt.Fprintf(&b, "- Recent mistakes: %s.\n", strings.Join(p.RecentMistakes[:n], "; "))
 	}
+	for _, r := range p.Roles {
+		if r.Tried > 0 {
+			fmt.Fprintf(&b, "- %s interview answers: %d of %d tried, average %.1f/10, %d interview-ready from memory.\n", r.Name, r.Tried, r.Total, r.Average, r.Locked)
+		}
+	}
+	if c := p.Comm; c.Reps14 > 0 {
+		fmt.Fprintf(&b, "- Communication reps, last 14 days: %d on %d days, average answer %.1f/10 (the 14 days before: %.1f)", c.Reps14, c.DaysActive, c.AvgScore14, c.AvgScorePrev)
+		if c.WPM14 > 0 {
+			fmt.Fprintf(&b, ", %d words/min, %.1f fillers per 100 words", c.WPM14, c.Filler14)
+		}
+		b.WriteString(".\n")
+	}
 	return b.String()
 }
 
@@ -467,6 +482,7 @@ func weeklyReview(root string, l *LLM, c *Curriculum) (string, error) {
 	if r.Pace != "" {
 		fmt.Fprintf(&b, "**Pace:** %s\n", r.Pace)
 	}
+	b.WriteString(interviewWeek(root, p, now))
 	md := b.String()
 	_ = os.WriteFile(filepath.Join(root, "progress", "reviews", now.Format("2006-01-02")+".md"), []byte(md), 0o644)
 	activity.Add(root, activity.Event{Type: activity.Review, Detail: r.Summary, Notes: append(append([]string{}, r.Problems...), "Focus: "+strings.Join(focus, ", "))})
@@ -607,6 +623,7 @@ func (p *Profile) fromActivity(root string, now time.Time) {
 	if p.Submissions >= 5 && p.FirstTryRate >= 0.7 {
 		p.Strengths = append(p.Strengths, fmt.Sprintf("%.0f%% accepted on the first submission", p.FirstTryRate*100))
 	}
+	p.fromAnswers(root, events, now)
 }
 
 // InterviewBrief tells the interviewer which known weak spots to probe. It never makes the

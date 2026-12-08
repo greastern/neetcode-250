@@ -75,6 +75,9 @@ type Packs struct {
 	Domain     []DomainQ
 	Practical  []Practical
 	Loops      []Loop
+	Questions  []Question
+	Roles      RoleMap
+	Scenarios  []Scenario
 }
 
 func loadPacks() (*Packs, error) {
@@ -98,6 +101,9 @@ func loadPacks() (*Packs, error) {
 		if err := json.Unmarshal(b, f.into); err != nil {
 			return nil, fmt.Errorf("%s: %w", f.name, err)
 		}
+	}
+	if err := loadBank(p); err != nil {
+		return nil, err
 	}
 	return p, nil
 }

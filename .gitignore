@@ -32,3 +32,6 @@ interviews/train/
 .DS_Store
 .idea/
 !.run/
+
+# Python caches
+__pycache__/
